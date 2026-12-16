@@ -2,7 +2,7 @@ import { leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
 import { puzzles, starterPuzzles } from './puzzles.mjs';
 import { photos } from './photos.mjs';
 import { createBoard } from './board.mjs';
-import { connect, disconnect } from './tree-edits.mjs';
+import { connect, detach, disconnect } from './tree-edits.mjs';
 
 const limit = 6;
 const dayLength = 86400000;
@@ -72,7 +72,7 @@ const board = createBoard($('tree-board'), $('tree-lines'), $('board-items'), {
     board.focus(tree);
   },
   join: joinTrees,
-  disconnect: removeBracket,
+  disconnect: removeConnection,
   showPhoto(entry) {
     $('photo-title').textContent = entry.common;
     $('photo-scientific').textContent = entry.scientific;
@@ -109,9 +109,10 @@ function joinTrees(source, target) {
   }
 }
 
-function removeBracket(branch) {
-  const next = disconnect(forest, branch);
-  if (next) edit(next, branch[0]);
+function removeConnection(tree) {
+  const isBracket = Array.isArray(tree);
+  const next = isBracket ? disconnect(forest, tree) : detach(forest, tree);
+  if (next) edit(next, isBracket ? tree[0] : tree);
 }
 
 function save() {

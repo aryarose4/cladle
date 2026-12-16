@@ -14,9 +14,9 @@ Open <http://127.0.0.1:8787/>. With Python 3, `python3 -m http.server 8787 --bin
 
 ## Living World
 
-Species cards start in a circle. Drag the cards to rearrange them and drag between two dots to connect them with a bracket. All card and bracket dots remain available for editing. When an endpoint already belongs to a clade, dragging it onto another dot moves it beside that target and keeps the target's surrounding branches. Double-click or double-tap a bracket dot to remove its connection.
+Species cards start in a circle. Drag the cards to rearrange them and drag between two dots to connect them with a bracket. All card and bracket dots remain available for editing. When an endpoint already belongs to a clade, dragging it onto another dot moves it beside that target and keeps the target's surrounding branches. Double-click or double-tap a bracket dot to remove its connection. Do the same on a connected card's dot to detach just that card and reconnect its former sibling to the rest of the tree.
 
-With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a bracket dot to remove that bracket.
+With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a dot to remove its connection.
 
 Use a card's magnifying glass to view its photo. It appears when you hover or focus the card and stays visible on touchscreens. Click outside the photo or press Escape to close it.
 

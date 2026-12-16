@@ -218,6 +218,7 @@ export function createBoard(surface, lines, items, callbacks) {
 
   function addDot({ tree, x, y, mark }) {
     const isBracket = Array.isArray(tree);
+    const canDisconnect = isBracket || !state.forest.includes(tree);
     const dot = element('button', mark ? `tree-port ${mark}` : 'tree-port');
     dot.type = 'button';
     dot.dataset.port = cladeKey(tree);
@@ -288,7 +289,7 @@ export function createBoard(surface, lines, items, callbacks) {
       if (moved) {
         lastTap = null;
         if (target) callbacks.join(tree, dotTrees.get(target));
-      } else if (event.pointerType === 'touch' && isBracket && document.elementFromPoint(event.clientX, event.clientY) === dot) {
+      } else if (event.pointerType === 'touch' && canDisconnect && document.elementFromPoint(event.clientX, event.clientY) === dot) {
         const now = performance.now();
         if (lastTap && lastTap.dot === dot && now - lastTap.time < 400) {
           lastTap = null;
@@ -302,13 +303,13 @@ export function createBoard(surface, lines, items, callbacks) {
       });
     }
     dot.addEventListener('dblclick', () => {
-      if (isBracket && dot.isConnected) callbacks.disconnect(tree);
+      if (canDisconnect && dot.isConnected) callbacks.disconnect(tree);
     });
     dot.addEventListener('click', event => {
       if (event.detail === 0 && dot.isConnected) callbacks.select(tree);
     });
     dot.addEventListener('keydown', event => {
-      if (isBracket && (event.key === 'Delete' || event.key === 'Backspace')) {
+      if (canDisconnect && (event.key === 'Delete' || event.key === 'Backspace')) {
         event.preventDefault();
         callbacks.disconnect(tree);
       }

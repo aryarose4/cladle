@@ -1,5 +1,5 @@
 import assert from 'assert';
-import {connect, disconnect} from '../tree-edits.mjs';
+import {connect, detach, disconnect} from '../tree-edits.mjs';
 import {leafIds} from '../tree.mjs';
 
 const source = Object.freeze(['a', 'b']);
@@ -35,6 +35,17 @@ assert.strictEqual(detached[0][1], targetRoot);
 assert.strictEqual(detached[1], otherRoot);
 assert.deepStrictEqual(disconnect(forest, sourceRoot), [targetRoot, otherRoot, source, 'c']);
 assert.deepStrictEqual(disconnect([source], source), ['a', 'b']);
+
+const freedLeaf = detach([guess, otherRoot], 'a');
+assert.deepStrictEqual(freedLeaf, [[['b', 'c'], targetRoot], otherRoot, 'a']);
+assert.strictEqual(freedLeaf[0][1], targetRoot);
+assert.strictEqual(freedLeaf[1], otherRoot);
+assert.deepStrictEqual(detach([sourceRoot, otherRoot], 'c'), [source, otherRoot, 'c']);
+assert.deepStrictEqual(detach([source], 'a'), ['b', 'a']);
+assert.strictEqual(detach([source, 'c'], 'c'), null);
+assert.strictEqual(detach([source], 'missing'), null);
+assert.strictEqual(detach([sourceRoot], source), null);
+assert.deepStrictEqual(guess, [[['a', 'b'], 'c'], [['d', 'e'], 'f']]);
 
 assert.strictEqual(connect(forest, 'a', 'a'), null);
 assert.strictEqual(connect(forest, 'a', 'b'), null);

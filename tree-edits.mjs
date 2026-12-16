@@ -51,3 +51,9 @@ export function disconnect(forest, branch) {
   if (!Array.isArray(branch) || !parentsOf(forest).has(branch)) return null;
   return rewrite(forest, branch).concat(branch);
 }
+
+/** Free one leaf and promote its former sibling into the parent's place. */
+export function detach(forest, leaf) {
+  if (typeof leaf !== 'string' || !parentsOf(forest).get(leaf)) return null;
+  return rewrite(forest, leaf).concat(leaf);
+}
