@@ -30,4 +30,34 @@ export const extinctMammalPuzzles = [
       },
     ],
   },
+  {
+    id: 'dt-mammal-ground-sloths',
+    title: 'Ground sloths and their living cousins',
+    species: [
+      { id: 'dt-mammal-shasta-sloth', common: 'Shasta ground sloth', scientific: 'Nothrotheriops shastensis', extinct: true },
+      { id: 'dt-mammal-hoffmann-sloth', common: 'Hoffmann’s two-toed sloth', scientific: 'Choloepus hoffmanni' },
+      { id: 'dt-mammal-giant-anteater', common: 'Giant anteater', scientific: 'Myrmecophaga tridactyla' },
+      { id: 'dt-mammal-megatherium', common: 'Giant ground sloth', scientific: 'Megatherium americanum', extinct: true },
+      { id: 'dt-mammal-brown-throated-sloth', common: 'Brown-throated sloth', scientific: 'Bradypus variegatus' },
+      { id: 'dt-mammal-mylodon', common: 'Darwin’s ground sloth', scientific: 'Mylodon darwinii', extinct: true },
+    ],
+    answer: [
+      'dt-mammal-giant-anteater',
+      [
+        ['dt-mammal-hoffmann-sloth', 'dt-mammal-mylodon'],
+        ['dt-mammal-brown-throated-sloth', ['dt-mammal-megatherium', 'dt-mammal-shasta-sloth']],
+      ],
+    ],
+    explanation: 'Anteaters and sloths are the two living branches of Pilosa. Ancient mitochondrial DNA and fossil collagen place two-toed sloths on the same branch as Darwin’s ground sloth. Three-toed sloths fall on the branch that includes the giant and Shasta ground sloths, which share a more recent common ancestor with each other.',
+    source: {
+      label: 'Delsuc et al. (2019), sloth evolutionary history from ancient mitochondrial genomes',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/31178321/',
+    },
+    sources: [
+      {
+        label: 'Presslee et al. (2019), sloth relationships from ancient collagen',
+        url: 'https://www.nature.com/articles/s41559-019-0909-z',
+      },
+    ],
+  },
 ];

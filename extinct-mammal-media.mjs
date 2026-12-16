@@ -25,6 +25,51 @@ export const extinctMammalPhotos = {
     "url": "https://commons.wikimedia.org/wiki/File:Mammut_americanum_Sergiodlarosa.jpg",
     "kind": "Reconstruction",
     "caption": "Life restoration of an American mastodon."
+  },
+  "dt-mammal-mylodon": {
+    "src": "./assets/photos/dt-mammal-mylodon.png",
+    "creator": "Concavenator",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Mylodon_darwini_cropped.png",
+    "kind": "Reconstruction"
+  },
+  "dt-mammal-shasta-sloth": {
+    "src": "./assets/photos/dt-mammal-shasta-sloth.jpg",
+    "creator": "Nobu Tamura",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Nothrotheriops_NT_small.jpg",
+    "kind": "Reconstruction"
+  },
+  "dt-mammal-megatherium": {
+    "src": "./assets/photos/dt-mammal-megatherium.jpg",
+    "creator": "Nobu Tamura",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Megatherium_NT_small.jpg",
+    "kind": "Reconstruction"
+  },
+  "dt-mammal-brown-throated-sloth": {
+    "src": "./assets/photos/dt-mammal-brown-throated-sloth.jpg",
+    "creator": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Brown-throated_sloth_(Bradypus_variegatus)_female.jpg"
+  },
+  "dt-mammal-hoffmann-sloth": {
+    "src": "./assets/photos/dt-mammal-hoffmann-sloth.jpg",
+    "creator": "gailhampshire",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Hoffman%27s_Two-toed_Sloth._Choloepus_hoffmanni_(40178765305).jpg"
+  },
+  "dt-mammal-giant-anteater": {
+    "src": "./assets/photos/dt-mammal-giant-anteater.jpg",
+    "creator": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "url": "https://commons.wikimedia.org/wiki/File:Giant_Anteater.jpg"
   }
 };
 
@@ -68,4 +113,8 @@ export const extinctMammalFraming = {
   'dt-mammal-woolly': { fit: 'contain' },
   'dt-mammal-columbian': { fit: 'contain' },
   'dt-mammal-mastodon': { fit: 'contain' },
+  'dt-mammal-mylodon': { fit: 'contain' },
+  'dt-mammal-shasta-sloth': { fit: 'contain' },
+  'dt-mammal-megatherium': { fit: 'contain' },
+  'dt-mammal-giant-anteater': { fit: 'contain' },
 };
