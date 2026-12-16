@@ -1,3 +1,25 @@
 # Cladle
 
 Cladle is a daily game about reconstructing evolutionary trees. This standalone repository is the source for the game.
+
+## Play locally
+
+From this directory, serve the static files with any HTTP server. For example, use the Ruby installation from the website workspace.
+
+```sh
+ruby -run -e httpd -- --bind-address=127.0.0.1 --port=8787 .
+```
+
+Open <http://127.0.0.1:8787/>. With Python 3, `python3 -m http.server 8787 --bind 127.0.0.1` also works. The app uses relative URLs and can be served from a subdirectory or the root of a GitHub Pages project.
+
+## Living World
+
+Join pairs of species or groups until the tree is complete. Each submission marks the internal branches whose descendant species exactly match the answer. Branch order is interchangeable. The solution and a source appear after a win or six submissions.
+
+The preview rotates through five curated puzzles at midnight UTC. Each browser saves its own progress for each day. A public launch would need a longer puzzle calendar. The browser receives the answer data for scoring.
+
+## Content and checks
+
+- `puzzles.mjs` contains the rosters, rooted binary answers, explanations, and phylogeny sources. Each answer uses the same species IDs as its roster.
+- `photos.mjs` records the source and license of each image. Photo credits are available beside the species list. Each image retains its listed terms.
+- Run `node tests/tree.test.mjs` to check order-independent scoring and validation of tree inputs.

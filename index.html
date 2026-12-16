@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f0">
+  <title>Cladle · Daily phylogeny puzzle</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="brand">Cladle<span>.</span></div>
+      <button type="button" id="help-button" class="quiet">How to play</button>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <p class="mode">Living World <span id="date"></span></p>
+      <h1 id="title">Build the tree of life.</h1>
+      <p>Group today’s species by their most recent common ancestors.</p>
+    </section>
+    <div class="board">
+      <section class="panel" aria-labelledby="species-title">
+        <h2 id="species-title">Today’s species</h2>
+        <div id="species" class="species-list"></div>
+        <details id="credits" hidden>
+          <summary>Image credits</summary>
+          <ul id="credit-list"></ul>
+        </details>
+      </section>
+      <section class="panel workspace" aria-labelledby="tree-title">
+        <div class="tree-heading">
+          <h2 id="tree-title">Your tree</h2>
+          <p id="attempts" class="attempts"></p>
+        </div>
+        <p id="instructions">Select two species or groups to join.</p>
+        <div id="forest" class="forest"></div>
+        <div id="edit-actions" class="actions">
+          <button type="button" id="join">Join selected</button>
+          <button type="button" id="split" class="quiet">Split group</button>
+          <button type="button" id="undo" class="quiet">Undo</button>
+          <button type="button" id="reset" class="quiet">Reset tree</button>
+        </div>
+        <button type="button" id="submit" class="submit">Submit tree</button>
+        <p id="status" role="status"></p>
+        <section id="result" hidden aria-labelledby="result-title">
+          <h3 id="result-title">The evolutionary tree</h3>
+          <div id="solution"></div>
+          <p id="explanation"></p>
+          <a id="source">Phylogeny source</a>
+          <button type="button" id="share" class="quiet">Copy result</button>
+        </section>
+        <section id="history" hidden aria-labelledby="history-title">
+          <h3 id="history-title">Previous attempts</h3>
+          <div id="guesses"></div>
+        </section>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to play Cladle.</noscript>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li>Select two species or groups that share a recent common ancestor, then choose <strong>Join selected</strong>.</li>
+      <li>Keep joining until one tree contains every species. Use <strong>Split group</strong> to revise a selected group.</li>
+      <li>Submit your tree. Each marked branch contains exactly the same set of species as a branch in the answer.</li>
+    </ol>
+    <p>You have six attempts. The order of branches is interchangeable. A new puzzle starts at midnight UTC.</p>
+    <form method="dialog"><button>Play</button></form>
+  </dialog>
+</body>
+</html>
