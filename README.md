@@ -14,9 +14,11 @@ Open <http://127.0.0.1:8787/>. With Python 3, `python3 -m http.server 8787 --bin
 
 ## Living World
 
-Join pairs of species or groups until the tree is complete. Each submission marks the internal branches whose descendant species exactly match the answer. Branch order is interchangeable. The solution and a source appear after a win or six submissions.
+Drag species cards to arrange them and use the plus buttons between cards to add brackets. A bracket's center dot can connect that group to another card or bracket. Select any two endpoints to show a plus button for that pair. Keyboard players can move a focused card with the arrow keys and select endpoints with Enter or Space.
 
-The preview rotates through five curated puzzles at midnight UTC. Each browser saves its own progress for each day. A public launch would need a longer puzzle calendar. The browser receives the answer data for scoring.
+Each submission marks the internal branches whose descendant species exactly match the answer. Branch order is interchangeable. The solution and a source appear after a win or six submissions.
+
+The preview rotates through five curated puzzles at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** cycles through the deck in practice mode. **Daily puzzle** returns to the saved daily game. A public launch would need a longer puzzle calendar. The browser receives the answer data for scoring.
 
 ## Content and checks
 
