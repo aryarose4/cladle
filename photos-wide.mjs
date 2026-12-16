@@ -41,13 +41,6 @@ export const widePhotos = {
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
     url: 'https://commons.wikimedia.org/wiki/File:Aix_sponsa_(wood_duck).jpg',
   },
-  'wide-platypus': {
-    src: './assets/photos/wide-platypus.jpg',
-    creator: 'Dr. Philip Bethge',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Ornithorhynchus.jpg',
-  },
   'wide-stingray': {
     src: './assets/photos/wide-stingray.jpg',
     creator: 'Chris Taklis',

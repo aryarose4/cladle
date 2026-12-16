@@ -84,12 +84,12 @@ export const widePuzzles = [
     species: [
       { id: 'wide-stingray', common: 'Common stingray', scientific: 'Dasyatis pastinaca' },
       { id: 'wide-nautilus', common: 'Chambered nautilus', scientific: 'Nautilus pompilius' },
-      { id: 'junglefowl', common: 'Red junglefowl', scientific: 'Gallus gallus' },
+      { id: 'narrow-budgerigar', common: 'Budgerigar', scientific: 'Melopsittacus undulatus' },
       { id: 'octopus', common: 'Common octopus', scientific: 'Octopus vulgaris' },
       { id: 'koala', common: 'Koala', scientific: 'Phascolarctos cinereus' },
     ],
-    answer: [['wide-nautilus', 'octopus'], ['wide-stingray', ['junglefowl', 'koala']]],
-    explanation: 'An octopus and a koala both focus light with a lens, but their camera-type eyes evolved independently. The nautilus uses a lensless pinhole eye and is the octopus\'s closest relative here. The stingray belongs to the cartilaginous branch of jawed vertebrates. The junglefowl and koala belong to the bony branch.',
+    answer: [['wide-nautilus', 'octopus'], ['wide-stingray', ['narrow-budgerigar', 'koala']]],
+    explanation: 'An octopus and a koala both focus light with a lens, but their camera-type eyes evolved independently. The nautilus uses a lensless pinhole eye and is the octopus\'s closest relative here. The stingray belongs to the cartilaginous branch of jawed vertebrates. The budgerigar and koala belong to the bony branch.',
     source: { label: 'Molecular evidence for convergence in visual systems', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4652037/' },
     sources: [
       { label: 'Zhang et al. (2021), chambered nautilus genome and phylogeny', url: 'https://www.nature.com/articles/s41559-021-01448-6' },
@@ -102,13 +102,13 @@ export const widePuzzles = [
     broad: true,
     title: 'Eggs and live young',
     species: [
-      { id: 'wide-platypus', common: 'Platypus', scientific: 'Ornithorhynchus anatinus' },
+      { id: 'mammal-platypus', common: 'Platypus', scientific: 'Ornithorhynchus anatinus' },
       { id: 'alligator', common: 'American alligator', scientific: 'Alligator mississippiensis' },
       { id: 'wide-salmon', common: 'Atlantic salmon', scientific: 'Salmo salar' },
       { id: 'cat', common: 'Domestic cat', scientific: 'Felis catus' },
       { id: 'wide-wood-duck', common: 'Wood duck', scientific: 'Aix sponsa' },
     ],
-    answer: ['wide-salmon', [['wide-platypus', 'cat'], ['alligator', 'wide-wood-duck']]],
+    answer: ['wide-salmon', [['mammal-platypus', 'cat'], ['alligator', 'wide-wood-duck']]],
     explanation: 'The platypus lays eggs, as do the wood duck, alligator, and salmon. It shares a more recent ancestor with the live-bearing cat than with the other egg-layers because the two are mammals. The alligator and wood duck are both archosaurs. Salmon is a ray-finned fish, and the other four are tetrapods.',
     source: { label: 'Zhou et al. (2021), evolution of egg-laying mammals', url: 'https://www.nature.com/articles/s41586-020-03039-0' },
     sources: [

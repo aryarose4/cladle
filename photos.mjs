@@ -1,13 +1,29 @@
 import { mammalPhotos } from './photos-mammals.mjs';
+import { amphibianPhotos } from './photos-amphibians.mjs';
 import { narrowPhotos } from './photos-narrow.mjs';
 import { widePhotos } from './photos-wide.mjs';
 import { crocodilianPhotos } from './photos-crocodilians.mjs';
 
 export const photos = {
   ...mammalPhotos,
+  ...amphibianPhotos,
   ...narrowPhotos,
   ...widePhotos,
   ...crocodilianPhotos,
+  'narrow-chickadee': {
+    src: './assets/photos/narrow-chickadee.jpg',
+    creator: 'TRinaud',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Black-capped_chickadee_(Poecile_atricapillus)_2023.jpg',
+  },
+  'narrow-chinese-alligator': {
+    src: './assets/photos/narrow-chinese-alligator.jpg',
+    creator: 'Fritz Geller-Grimm',
+    license: 'CC BY-SA 2.5',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+    url: 'https://commons.wikimedia.org/wiki/File:Alligator_sinensis_fg01.JPG',
+  },
   'narrow-barley': {
     src: './assets/photos/narrow-barley.jpg',
     creator: 'Davidbena',

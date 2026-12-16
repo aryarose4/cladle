@@ -1,4 +1,5 @@
 import { mammalPuzzles } from './puzzles-mammals.mjs';
+import { amphibianPuzzles } from './puzzles-amphibians.mjs';
 import { narrowPuzzles } from './puzzles-narrow.mjs';
 import { widePuzzles } from './puzzles-wide.mjs';
 
@@ -170,4 +171,4 @@ export const starterPuzzles = [
   },
 ];
 
-export const puzzles = [...starterPuzzles, ...widePuzzles, ...narrowPuzzles, ...mammalPuzzles];
+export const puzzles = [...starterPuzzles, ...widePuzzles, ...narrowPuzzles, ...amphibianPuzzles, ...mammalPuzzles];
