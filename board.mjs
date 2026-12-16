@@ -95,29 +95,44 @@ export function createBoard(surface, lines, items, callbacks) {
   }
 
   function makeCard(entry, index) {
-    const card = element('button', 'tree-card');
-    card.type = 'button';
+    const card = element('div', 'tree-card');
     card.dataset.leaf = entry.id;
+    const handle = element('button', 'card-move');
+    handle.type = 'button';
+    card.append(handle);
     if (entry.photo) {
       const image = element('img', 'species-photo');
       image.src = entry.photo.src;
       image.alt = '';
       image.draggable = false;
-      image.addEventListener('error', () => image.remove());
-      card.append(image);
+      const zoom = element('button', 'photo-zoom');
+      zoom.type = 'button';
+      zoom.setAttribute('aria-label', `Enlarge photo of ${entry.common}`);
+      zoom.setAttribute('aria-haspopup', 'dialog');
+      const icon = svgElement('svg', { viewBox: '0 0 24 24', width: '17', height: '17', 'aria-hidden': 'true' });
+      icon.append(svgElement('circle', { cx: 10, cy: 10, r: 5.5 }),
+        svgElement('path', { d: 'M 14 14 L 20 20' }));
+      zoom.append(icon);
+      zoom.addEventListener('click', () => callbacks.showPhoto(entry));
+      image.addEventListener('error', () => {
+        image.remove();
+        zoom.remove();
+      });
+      handle.append(image);
+      card.append(zoom);
     }
     const name = element('span', 'card-name');
     name.append(element('strong', '', entry.common), element('i', '', entry.scientific));
-    card.append(name);
+    handle.append(name);
 
     let drag;
-    card.addEventListener('pointerdown', event => {
+    handle.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag) return;
       const point = cardPosition(entry.id, index);
       drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, moved: false };
-      card.setPointerCapture(event.pointerId);
+      handle.setPointerCapture(event.pointerId);
     });
-    card.addEventListener('pointermove', event => {
+    handle.addEventListener('pointermove', event => {
       if (!drag || event.pointerId !== drag.pointer) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
@@ -134,10 +149,10 @@ export function createBoard(surface, lines, items, callbacks) {
         callbacks.moved();
       }
     }
-    card.addEventListener('pointerup', release);
-    card.addEventListener('pointercancel', release);
-    card.addEventListener('lostpointercapture', release);
-    card.addEventListener('keydown', event => {
+    handle.addEventListener('pointerup', release);
+    handle.addEventListener('pointercancel', release);
+    handle.addEventListener('lostpointercapture', release);
+    handle.addEventListener('keydown', event => {
       const directions = { ArrowUp: [0, -16], ArrowDown: [0, 16], ArrowLeft: [-16, 0], ArrowRight: [16, 0] };
       const direction = directions[event.key];
       if (!direction) return;

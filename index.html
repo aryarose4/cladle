@@ -61,6 +61,18 @@
     </details>
     <noscript>Enable JavaScript to play Cladle.</noscript>
   </main>
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
+    <figure>
+      <img id="photo-preview" alt="">
+      <figcaption>
+        <strong id="photo-title"></strong>
+        <i id="photo-scientific"></i>
+      </figcaption>
+      <form method="dialog">
+        <button type="submit" class="photo-close" aria-label="Close enlarged photo">×</button>
+      </form>
+    </figure>
+  </dialog>
   <dialog id="help" aria-labelledby="help-title">
     <h2 id="help-title">How to play</h2>
     <ol>

@@ -49,7 +49,28 @@ const board = createBoard($('tree-board'), $('tree-lines'), $('board-items'), {
   },
   join: joinTrees,
   disconnect: removeBracket,
+  showPhoto(entry) {
+    $('photo-title').textContent = entry.common;
+    $('photo-scientific').textContent = entry.scientific;
+    $('photo-preview').alt = entry.common;
+    $('photo-preview').src = entry.photo.src;
+    $('photo-dialog').showModal();
+  },
   moved: save
+});
+
+const photoDialog = $('photo-dialog');
+let pressedBackdrop = false;
+photoDialog.addEventListener('pointerdown', event => {
+  pressedBackdrop = event.target === photoDialog;
+});
+photoDialog.addEventListener('click', event => {
+  if (pressedBackdrop && event.target === photoDialog) photoDialog.close();
+  pressedBackdrop = false;
+});
+photoDialog.addEventListener('close', () => {
+  pressedBackdrop = false;
+  if (!photoDialog.open) $('photo-preview').removeAttribute('src');
 });
 
 function joinTrees(source, target) {
