@@ -25,6 +25,17 @@ function place(item, x, y) {
   item.style.top = `${y}px`;
 }
 
+function bracketPoint(a, b, boxes, spacing) {
+  const y = (a.y + b.y) / 2;
+  let x = Math.min(a.x, b.x) - spacing;
+  // Keep the attachment dot clear of a card even when the branches cross behind it.
+  for (const box of boxes) {
+    if (y >= box.top - 10 && y <= box.bottom + 10
+        && x >= box.left - 10 && x <= box.right + 10) x = box.left - spacing;
+  }
+  return { x, y };
+}
+
 export function createBoard(surface, lines, items, callbacks) {
   const cards = new Map();
   const controls = element('div', 'board-controls');
@@ -44,7 +55,7 @@ export function createBoard(surface, lines, items, callbacks) {
     const margin = branchWidth * (state.roster.length - 1) + padding;
     const extent = Math.max(0, width - cardWidth - margin - padding);
     const crowded = extent < cardWidth * 2.7;
-    return { cardHeight, branchWidth, margin, extent, crowded, twoColumns: extent >= cardWidth + 8 };
+    return { cardWidth, cardHeight, branchWidth, margin, extent, crowded, twoColumns: extent >= cardWidth + 8 };
   }
 
   function initialPosition(index, layout) {
@@ -247,12 +258,15 @@ export function createBoard(surface, lines, items, callbacks) {
       leafPoints.set(entry.id, { x: point.x, y: point.y + layout.cardHeight / 2 });
     });
     lines.replaceChildren();
-    const leftmostCard = Math.min(...Array.from(leafPoints.values(), point => point.x));
+    const boxes = Array.from(leafPoints.values(), ({ x, y }) => ({
+      left: x, right: x + layout.cardWidth,
+      top: y - layout.cardHeight / 2, bottom: y + layout.cardHeight / 2
+    })).sort((a, b) => b.left - a.left);
     const dots = [];
     function trace(tree) {
       if (typeof tree === 'string') return leafPoints.get(tree);
       const [a, b] = tree.map(trace);
-      const point = { x: Math.min(leftmostCard, a.x, b.x) - layout.branchWidth, y: (a.y + b.y) / 2 };
+      const point = bracketPoint(a, b, boxes, layout.branchWidth);
       const mark = state.feedback.get(topologyKey(tree));
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
