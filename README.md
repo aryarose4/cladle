@@ -25,5 +25,6 @@ The preview rotates through nine curated puzzles at midnight UTC. Each browser s
 ## Content and checks
 
 - `puzzles.mjs` contains the rosters, rooted binary answers, explanations, and phylogeny sources. Each answer uses the same species IDs as its roster.
+- Build broader rounds around a relationship that rewards comparison, such as lookalike traits that evolved independently. Reserve mixed-kingdom rosters for puzzles about early evolutionary splits.
 - `photos.mjs` records the source and license of each image. Photo credits are available beside the species list. Each image retains its listed terms.
 - Run `node tests/tree.test.mjs` and `node tests/tree-edits.test.mjs` to check scoring, input validation, and branch edits.
