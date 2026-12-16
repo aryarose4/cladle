@@ -1,0 +1,51 @@
+export const refreshedPhotos = {
+  'amp-giant': {
+    src: './assets/photos/refresh-amp-giant.jpg',
+    creator: 'J. Patrick Fischer',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:2019_Andrias_japonicus_-_Ueno_Zoo.jpg',
+  },
+  'blue-whale': {
+    src: './assets/photos/refresh-blue-whale.jpg',
+    creator: 'NOAA Fisheries',
+    license: 'Public domain',
+    licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA',
+    url: 'https://commons.wikimedia.org/wiki/File:Blue_Whale_001_noaa_body_color_(cropped).jpg',
+  },
+  jelly: {
+    src: './assets/photos/refresh-jelly.jpg',
+    creator: 'W.carter',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Moon_jellyfish_at_Govik_beach_3.jpg',
+  },
+  'mammal-goat': {
+    src: './assets/photos/refresh-mammal-goat.jpg',
+    creator: 'Björn S...',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Domestic_Goat_-_Capra_aegagrus_hircus_(20705445689).jpg',
+  },
+  'narrow-hawk': {
+    src: './assets/photos/refresh-narrow-hawk.jpg',
+    creator: 'Perryprog',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Perched_juvenile_red-tailed_hawk_(Buteo_jamaicensis).jpg',
+  },
+  puma: {
+    src: './assets/photos/refresh-puma.jpg',
+    creator: 'Eric Kilby',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Cougar_Face_Closeup_(17061545801).jpg',
+  },
+  rice: {
+    src: './assets/photos/refresh-rice.jpg',
+    creator: 'Akhsan Bae',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Close_up_Padi.jpg',
+  },
+};
