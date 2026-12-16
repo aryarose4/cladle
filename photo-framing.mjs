@@ -6,5 +6,10 @@ export const photoFraming = {
   'narrow-eagle': { position: '50% 0%' },
   'narrow-ostrich': { fit: 'contain' },
   puma: { position: '50% 0%' },
-  'wide-flying-fox': { position: '50% 0%' },
+  'amp-firesalamander': { position: '50% 0%' },
+  'ss-colugo': { position: '50% 0%' },
+  'mammal-platypus': { position: '50% 100%' },
+  'flying-squirrel': { position: '50% 100%' },
 };
+
+
