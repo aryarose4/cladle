@@ -187,5 +187,54 @@ export const photos = {
     license: "Public domain",
     licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-USDA-ARS",
     url: "https://commons.wikimedia.org/wiki/File:Zea_mays.jpg"
-  }
+  },
+  'fly-agaric': {
+    src: './assets/photos/fly-agaric.jpg',
+    creator: 'Hans Hillewaert',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Amanita_muscaria_(fruiting_body).jpg',
+  },
+  'octopus': {
+    src: './assets/photos/octopus.jpg',
+    creator: 'Albert Kok',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Octopus2.jpg',
+  },
+  'monarch': {
+    src: './assets/photos/monarch.jpg',
+    creator: 'Simon Koopmann',
+    license: 'CC BY-SA 2.5',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+    url: 'https://commons.wikimedia.org/wiki/File:Danaus_plexippus.JPG',
+  },
+  'ginkgo': {
+    src: './assets/photos/ginkgo.jpg',
+    creator: 'Jakub Fry\u0161',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Ginko_biloba_leaves.jpg',
+  },
+  'bracken': {
+    src: './assets/photos/bracken.jpg',
+    creator: 'Aethonatic',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_-_16_June_2025.jpg',
+  },
+  'liverwort': {
+    src: './assets/photos/liverwort.jpg',
+    creator: 'Lakkahillo',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Marchantia_polymorpha.jpg',
+  },
+  'jelly': {
+    src: './assets/photos/jelly.jpg',
+    creator: 'Avery Jensen',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Baltic_Sea_Science_Center_9649_Aurelia_aurita_-_jellyfish.jpg',
+  },
 };
