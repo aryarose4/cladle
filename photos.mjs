@@ -127,10 +127,10 @@ export const photos = {
   },
   "dolphin": {
     src: "./assets/photos/dolphin.jpg",
-    creator: "Donald Hobern",
+    creator: "NOAA Photo Library",
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    url: "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_(26119751998).jpg"
+    url: "https://commons.wikimedia.org/wiki/File:Anim1072_-_Flickr_-_NOAA_Photo_Library.jpg"
   },
   "blue-whale": {
     src: "./assets/photos/blue-whale.jpg",
