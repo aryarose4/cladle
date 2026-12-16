@@ -75,5 +75,47 @@ export const photos = {
     license: "CC BY 3.0",
     licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
     url: "https://commons.wikimedia.org/wiki/File:Orangutan-bornean.jpg"
+  },
+  "lion": {
+    src: "./assets/photos/lion.jpg",
+    creator: "Haplochromis",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Panthera_leo%2C_male.jpg"
+  },
+  "leopard": {
+    src: "./assets/photos/leopard.jpg",
+    creator: "Rickard Holgersson",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    url: "https://commons.wikimedia.org/wiki/File:(Carnivora_Felidae)_Panthera_pardus_%E2%99%82%2C_Leopard_(33356167918).jpg"
+  },
+  "tiger": {
+    src: "./assets/photos/tiger.jpg",
+    creator: "Saurish25",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Panthera_tigris%2C_India%2C_2014.jpg"
+  },
+  "cheetah": {
+    src: "./assets/photos/cheetah.jpg",
+    creator: "cliff1066\u2122",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus).jpg"
+  },
+  "puma": {
+    src: "./assets/photos/puma.jpg",
+    creator: "Johanna",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Puma_concolor_in_captivity.jpeg"
+  },
+  "lynx": {
+    src: "./assets/photos/lynx.jpg",
+    creator: "Keith Williams",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Lynx_Canadensis.jpg"
   }
 };
