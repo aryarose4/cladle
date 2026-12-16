@@ -1,4 +1,8 @@
-export const puzzles = [
+import { mammalPuzzles } from './puzzles-mammals.mjs';
+import { narrowPuzzles } from './puzzles-narrow.mjs';
+import { widePuzzles } from './puzzles-wide.mjs';
+
+export const starterPuzzles = [
   {
     id: 'turtle-archosaurs',
     title: 'Birds, turtles, and their relatives',
@@ -165,3 +169,5 @@ export const puzzles = [
     ],
   },
 ];
+
+export const puzzles = [...starterPuzzles, ...widePuzzles, ...narrowPuzzles, ...mammalPuzzles];

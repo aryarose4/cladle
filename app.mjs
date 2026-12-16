@@ -1,5 +1,5 @@
 import { leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
-import { puzzles } from './puzzles.mjs';
+import { puzzles, starterPuzzles } from './puzzles.mjs';
 import { photos } from './photos.mjs';
 import { createBoard } from './board.mjs';
 import { connect, disconnect } from './tree-edits.mjs';
@@ -10,12 +10,36 @@ const startDay = Date.UTC(2026, 11, 16) / dayLength;
 const now = new Date();
 const day = Math.floor(now.getTime() / dayLength);
 const offset = day - startDay;
-const broadPuzzles = puzzles.filter(entry => entry.broad);
-const otherPuzzles = puzzles.filter(entry => !entry.broad);
-const practiceDeck = [...broadPuzzles, ...otherPuzzles];
-const [firstDaily, ...remainingDaily] = otherPuzzles;
-const dailyDeck = [firstDaily, ...broadPuzzles, ...remainingDaily];
-const dailyPuzzle = dailyDeck[((offset % dailyDeck.length) + dailyDeck.length) % dailyDeck.length];
+const starterWide = starterPuzzles.filter(entry => entry.broad);
+const starterNarrow = starterPuzzles.filter(entry => !entry.broad);
+const starterDaily = [starterNarrow[0], ...starterWide, ...starterNarrow.slice(1)];
+const starterSet = new Set(starterPuzzles);
+const additions = puzzles.filter(entry => !starterSet.has(entry));
+
+function orderPractice(entries, previous = []) {
+  const remaining = entries.slice();
+  const ordered = [];
+  while (remaining.length) {
+    const recent = [...previous, ...ordered].slice(-3).reverse()
+      .map(round => new Set(round.species.map(entry => entry.id)));
+    const preferWide = ordered.length % 2 === 0;
+    function cost(round) {
+      const overlap = recent.reduce((sum, species, i) => sum + (3 - i)
+        * round.species.filter(entry => species.has(entry.id)).length, 0);
+      return overlap + (Boolean(round.broad) === preferWide ? 0 : 2);
+    }
+    const next = remaining.reduce((best, candidate) => cost(candidate) < cost(best) ? candidate : best);
+    ordered.push(next);
+    remaining.splice(remaining.indexOf(next), 1);
+  }
+  return ordered;
+}
+
+const newRounds = orderPractice(additions, starterDaily);
+const practiceDeck = [...newRounds, ...orderPractice(starterPuzzles, newRounds)];
+const dailyPuzzle = offset < starterDaily.length
+  ? starterDaily[((offset % starterDaily.length) + starterDaily.length) % starterDaily.length]
+  : practiceDeck[(offset - starterDaily.length) % practiceDeck.length];
 let puzzle;
 let species;
 let roster;

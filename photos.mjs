@@ -1,4 +1,34 @@
+import { mammalPhotos } from './photos-mammals.mjs';
+import { narrowPhotos } from './photos-narrow.mjs';
+import { widePhotos } from './photos-wide.mjs';
+import { crocodilianPhotos } from './photos-crocodilians.mjs';
+
 export const photos = {
+  ...mammalPhotos,
+  ...narrowPhotos,
+  ...widePhotos,
+  ...crocodilianPhotos,
+  'narrow-barley': {
+    src: './assets/photos/narrow-barley.jpg',
+    creator: 'Davidbena',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Barley_spikes.jpg',
+  },
+  'narrow-pepper': {
+    src: './assets/photos/narrow-pepper.jpg',
+    creator: 'Paul Goyette',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Bell_pepper_cut_apart.jpg',
+  },
+  'narrow-sorghum': {
+    src: './assets/photos/narrow-sorghum.jpg',
+    creator: 'Steffen Bauer (saatpilot.de)',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Sorghum_bicolor_(sorghum,_milo),_seed_head_(SaatPilot).jpg',
+  },
   alligator: {
     src: './assets/photos/alligator.jpg',
     creator: 'Ianar\u00e9 S\u00e9vi',

@@ -22,7 +22,7 @@ Use a card's magnifying glass to view its photo. It appears when you hover or fo
 
 After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
-The preview rotates through nine curated puzzles at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts with the broader puzzles and then cycles through the rest of the deck in practice mode. **Daily puzzle** returns to the saved daily game. A public launch would need a longer puzzle calendar. The browser receives the answer data for scoring.
+The preview rotates through a curated deck at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** mixes broader and narrower rounds, favoring species that have appeared less recently. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
 
 ## Content and checks
 
