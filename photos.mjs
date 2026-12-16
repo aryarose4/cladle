@@ -152,5 +152,40 @@ export const photos = {
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     url: "https://commons.wikimedia.org/wiki/File:Bos_taurus_09.2026_(2).jpg"
+  },
+  "tomato": {
+    src: "./assets/photos/tomato.jpg",
+    creator: "Filo g\u00e8n'",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum_-_Fruits.jpg"
+  },
+  "potato": {
+    src: "./assets/photos/potato.jpg",
+    creator: "Wikipedia/Thomas Springer",
+    license: "CC0 1.0",
+    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Solanum_tuberosum_Up_to_date.jpg"
+  },
+  "cabbage": {
+    src: "./assets/photos/cabbage.jpg",
+    creator: "Elrond",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Rotkohl_(Brassica_oleracea_convar).JPG"
+  },
+  "rice": {
+    src: "./assets/photos/rice.jpg",
+    creator: "Debdas Gain",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Oryza_sativa_(Asian_rice)-_Plants.jpg"
+  },
+  "corn": {
+    src: "./assets/photos/corn.jpg",
+    creator: "Keith Weller, USDA Agricultural Research Service",
+    license: "Public domain",
+    licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-USDA-ARS",
+    url: "https://commons.wikimedia.org/wiki/File:Zea_mays.jpg"
   }
 };
