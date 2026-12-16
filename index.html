@@ -27,11 +27,16 @@
           <h2 id="tree-title">Build a tree</h2>
           <p id="attempts" class="attempts"></p>
         </div>
-        <p id="instructions">Drag from one dot to another to connect them. Double-click a bracket dot to remove it.</p>
+        <p id="instructions">Drag from one dot to another to connect them.</p>
         <div id="tree-board" class="tree-board" aria-label="Tree board" role="group">
           <svg id="tree-lines" class="tree-lines" aria-hidden="true"></svg>
           <div id="board-items"></div>
         </div>
+        <p class="board-note">Double-click a bracket to delete it. On touch, double-tap its dot.</p>
+        <ul id="feedback-key" class="feedback-key" hidden>
+          <li class="complete">Correct clade</li>
+          <li class="partial">Right species, different splits</li>
+        </ul>
         <div id="edit-actions" class="actions">
           <button type="button" id="undo" class="quiet">Undo</button>
           <button type="button" id="reset" class="quiet">Reset tree</button>
@@ -42,7 +47,7 @@
           <h3 id="result-title">The evolutionary tree</h3>
           <div id="solution"></div>
           <p id="explanation"></p>
-          <a id="source">Phylogeny source</a>
+          <ul id="sources"></ul>
           <button type="button" id="share" class="quiet">Copy result</button>
         </section>
         <section id="history" hidden aria-labelledby="history-title">

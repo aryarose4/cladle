@@ -88,6 +88,7 @@ export const puzzles = [
   },
   {
     id: 'animals-plants-fungi',
+    broad: true,
     title: 'Animals, plants, and fungi',
     species: [
       { id: 'fly-agaric', common: 'Fly agaric', scientific: 'Amanita muscaria' },
@@ -99,7 +100,7 @@ export const puzzles = [
     ],
     answer: [['corn', 'cabbage'], ['fly-agaric', ['cat', ['alligator', 'junglefowl']]]],
     explanation: 'Animals and fungi belong to a group called Opisthokonta. The fly agaric shares a more recent ancestor with the animals than with maize or cabbage. Among these animals, the alligator and junglefowl share the archosaur branch.',
-    source: { label: 'Burki et al. (2020), eukaryote phylogeny', url: 'https://doi.org/10.1016/j.tree.2019.08.008' },
+    source: { label: 'Burki et al. (2020), eukaryote phylogeny', url: 'https://pubmed.ncbi.nlm.nih.gov/31606140/' },
     sources: [
       { label: 'Angiosperm Phylogeny Group (2016), flowering plant relationships', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4' },
       { label: 'Crawford et al. (2012), turtle and archosaur relationships', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/' },
@@ -107,6 +108,7 @@ export const puzzles = [
   },
   {
     id: 'land-plant-lineages',
+    broad: true,
     title: 'Liverworts, ferns, and seed plants',
     species: [
       { id: 'ginkgo', common: 'Ginkgo', scientific: 'Ginkgo biloba' },
@@ -118,7 +120,7 @@ export const puzzles = [
     ],
     answer: ['liverwort', ['bracken', ['ginkgo', ['corn', ['tomato', 'cabbage']]]]],
     explanation: 'The liverwort represents a bryophyte lineage outside the vascular plants. Bracken is a vascular plant that reproduces by spores. Ginkgo and the three flowering plants belong to the seed plant branch. Among the flowering plants shown, tomato and cabbage are both eudicots.',
-    source: { label: 'One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6872490/' },
+    source: { label: 'One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny', url: 'https://www.nature.com/articles/s41586-019-1693-2' },
     sources: [
       { label: 'Ran et al. (2018), seed plant phylogeny', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/' },
       { label: 'Angiosperm Phylogeny Group (2016), flowering plant relationships', url: 'https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4' },
@@ -126,6 +128,7 @@ export const puzzles = [
   },
   {
     id: 'animal-body-plans',
+    broad: true,
     title: 'Jellies, mollusks, insects, and vertebrates',
     species: [
       { id: 'octopus', common: 'Common octopus', scientific: 'Octopus vulgaris' },
@@ -144,6 +147,7 @@ export const puzzles = [
   },
   {
     id: 'wings-and-flippers',
+    broad: true,
     title: 'Wings and flippers',
     species: [
       { id: 'orca', common: 'Orca', scientific: 'Orcinus orca' },

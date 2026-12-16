@@ -1,8 +1,6 @@
-import { cladeKey, leafIds } from './tree.mjs';
+import { cladeKey, leafIds, topologyKey } from './tree.mjs';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
-const cardHeight = 64;
-const rowHeight = 76;
 const padding = 12;
 
 function clamp(value, min, max) {
@@ -39,32 +37,40 @@ export function createBoard(surface, lines, items, callbacks) {
   function dimensions() {
     const width = surface.clientWidth;
     const compact = width < 420;
-    const cardWidth = cards.values().next().value.offsetWidth;
-    const branchWidth = compact ? 13 : 23;
+    const card = cards.values().next().value;
+    const cardWidth = card.offsetWidth;
+    const cardHeight = card.offsetHeight;
+    const branchWidth = compact ? 12 : 23;
     const margin = branchWidth * (state.roster.length - 1) + padding;
-    return { compact, branchWidth, margin, extent: Math.max(0, width - cardWidth - margin - padding) };
+    const extent = Math.max(0, width - cardWidth - margin - padding);
+    const crowded = extent < cardWidth * 2.7;
+    return { cardHeight, branchWidth, margin, extent, crowded, twoColumns: extent >= cardWidth + 8 };
   }
 
   function initialPosition(index, layout) {
     const count = state.roster.length;
     const angleAt = i => -5 * Math.PI / 12 + i * 2 * Math.PI / count;
     const angle = angleAt(index);
-    const radius = Math.min(200, layout.extent / 2);
-    const centerY = (surface.clientHeight - cardHeight) / 2;
-    const x = layout.extent ? 0.5 + Math.cos(angle) * radius / layout.extent : 0.5;
-    if (layout.compact || layout.extent < 160) {
-      // Stagger the two sides of the circle when full-width cards would overlap.
-      const order = state.roster.map((_, i) => i).sort((a, b) => Math.sin(angleAt(a)) - Math.sin(angleAt(b)));
-      return { x, y: padding + order.indexOf(index) * rowHeight };
+    const radius = Math.min(225, layout.extent / 2);
+    const centerY = (surface.clientHeight - layout.cardHeight) / 2;
+    const row = layout.cardHeight + 12;
+    if (layout.crowded) {
+      const onRight = i => Math.cos(angleAt(i)) >= 0;
+      const right = onRight(index);
+      const order = state.roster.map((_, i) => i)
+        .filter(i => !layout.twoColumns || onRight(i) === right)
+        .sort((a, b) => Math.sin(angleAt(a)) - Math.sin(angleAt(b)));
+      const offset = layout.twoColumns ? (right ? -16 : 16) : 0;
+      return { x: Number(right), y: centerY + (order.indexOf(index) - (order.length - 1) / 2) * row + offset };
     }
-    return { x, y: centerY + Math.sin(angle) * radius };
+    return { x: 0.5 + Math.cos(angle) * radius / layout.extent, y: centerY + Math.sin(angle) * radius };
   }
 
   function cardPosition(id, index, layout = dimensions()) {
     const point = state.positions[id] || initialPosition(index, layout);
     return {
       x: layout.margin + point.x * layout.extent,
-      y: clamp(point.y, padding, surface.clientHeight - cardHeight - padding)
+      y: clamp(point.y, padding, surface.clientHeight - layout.cardHeight - padding)
     };
   }
 
@@ -72,7 +78,7 @@ export function createBoard(surface, lines, items, callbacks) {
     const layout = dimensions();
     state.positions[id] = {
       x: layout.extent ? clamp((x - layout.margin) / layout.extent, 0, 1) : 0.5,
-      y: clamp(y, padding, surface.clientHeight - cardHeight - padding)
+      y: clamp(y, padding, surface.clientHeight - layout.cardHeight - padding)
     };
     draw(false);
   }
@@ -145,13 +151,14 @@ export function createBoard(surface, lines, items, callbacks) {
     connection = null;
   }
 
-  function addDot({ tree, x, y, correct }) {
+  function addDot({ tree, x, y, mark }) {
     const isBracket = Array.isArray(tree);
-    const dot = element('button', correct ? 'tree-port correct' : 'tree-port');
+    const dot = element('button', mark ? `tree-port ${mark}` : 'tree-port');
     dot.type = 'button';
     dot.dataset.port = cladeKey(tree);
     dot.dataset.kind = isBracket ? 'bracket' : 'card';
-    dot.setAttribute('aria-label', `${isBracket ? 'Bracket' : 'Card'} connection for ${nameOf(tree)}${correct ? ', correct clade' : ''}`);
+    const hint = mark === 'complete' ? ', correct clade' : mark === 'partial' ? ', right species, different splits' : '';
+    dot.setAttribute('aria-label', `${isBracket ? 'Bracket' : 'Card'} connection for ${nameOf(tree)}${hint}`);
     dot.setAttribute('aria-pressed', state.selection === tree);
     dotTrees.set(dot, tree);
     place(dot, x, y);
@@ -226,36 +233,43 @@ export function createBoard(surface, lines, items, callbacks) {
     if (!state) return;
     clearConnection();
     const layout = dimensions();
+    const count = state.roster.length;
+    const rows = layout.twoColumns ? Math.ceil(count / 2) : count;
+    const height = layout.crowded
+      ? rows * (layout.cardHeight + 12) + (layout.twoColumns ? 48 : 16)
+      : Math.min(450, layout.extent) + layout.cardHeight + 2 * padding;
+    surface.style.height = `${height}px`;
     const leafPoints = new Map();
     state.roster.forEach((entry, index) => {
       const card = cards.get(entry.id);
       const point = cardPosition(entry.id, index, layout);
       place(card, point.x, point.y);
-      leafPoints.set(entry.id, { x: point.x, y: point.y + cardHeight / 2 });
+      leafPoints.set(entry.id, { x: point.x, y: point.y + layout.cardHeight / 2 });
     });
     lines.replaceChildren();
-    const active = state.matched;
-
+    const leftmostCard = Math.min(...Array.from(leafPoints.values(), point => point.x));
     const dots = [];
     function trace(tree) {
       if (typeof tree === 'string') return leafPoints.get(tree);
       const [a, b] = tree.map(trace);
-      const point = { x: Math.min(a.x, b.x) - layout.branchWidth, y: (a.y + b.y) / 2 };
-      const correct = active.includes(cladeKey(tree));
+      const point = { x: Math.min(leftmostCard, a.x, b.x) - layout.branchWidth, y: (a.y + b.y) / 2 };
+      const mark = state.feedback.get(topologyKey(tree));
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
       const bracket = svgElement('path', {
-        class: ['tree-line', correct ? 'correct' : '', state.finished ? '' : 'editable'].join(' '),
+        class: state.finished ? 'tree-line' : 'tree-line editable',
         d: `M ${a.x} ${a.y} H ${point.x} M ${point.x} ${high} V ${low} M ${point.x} ${b.y} H ${b.x}`
       });
       if (!state.finished) bracket.addEventListener('dblclick', () => callbacks.disconnect(tree));
       lines.append(bracket);
-      if (state.finished) {
+      if (state.finished && mark) {
         lines.append(svgElement('circle', {
-          class: correct ? 'tree-dot correct' : 'tree-dot',
-          cx: point.x, cy: point.y, r: correct ? 5 : 3
+          class: `tree-ring ${mark}`, cx: point.x, cy: point.y, r: 9
         }));
-      } else dots.push({ tree, ...point, correct });
+      }
+      if (state.finished) {
+        lines.append(svgElement('circle', { class: 'tree-dot', cx: point.x, cy: point.y, r: 4 }));
+      } else dots.push({ tree, ...point, mark });
       return point;
     }
 
@@ -283,7 +297,6 @@ export function createBoard(surface, lines, items, callbacks) {
       if (changedRoster) {
         cards.forEach(card => card.remove());
         cards.clear();
-        surface.style.height = `${state.roster.length * rowHeight + 2 * padding}px`;
         state.roster.forEach((entry, index) => {
           const card = makeCard(entry, index);
           cards.set(entry.id, card);

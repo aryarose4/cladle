@@ -1,4 +1,4 @@
-import { cladeKey, leafIds, scoreTree } from './tree.mjs';
+import { leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
 import { puzzles } from './puzzles.mjs';
 import { photos } from './photos.mjs';
 import { createBoard } from './board.mjs';
@@ -10,7 +10,12 @@ const startDay = Date.UTC(2026, 11, 16) / dayLength;
 const now = new Date();
 const day = Math.floor(now.getTime() / dayLength);
 const offset = day - startDay;
-const dailyIndex = ((offset % puzzles.length) + puzzles.length) % puzzles.length;
+const broadPuzzles = puzzles.filter(entry => entry.broad);
+const otherPuzzles = puzzles.filter(entry => !entry.broad);
+const practiceDeck = [...broadPuzzles, ...otherPuzzles];
+const [firstDaily, ...remainingDaily] = otherPuzzles;
+const dailyDeck = [firstDaily, ...broadPuzzles, ...remainingDaily];
+const dailyPuzzle = dailyDeck[((offset % dailyDeck.length) + dailyDeck.length) % dailyDeck.length];
 let puzzle;
 let species;
 let roster;
@@ -100,20 +105,20 @@ function renderCredits() {
   $('credits').hidden = !$('credit-list').childElementCount;
 }
 
-function diagram(tree, matched, isRoot = true) {
+function diagram(tree, feedback) {
   if (typeof tree === 'string') return node('span', 'tip', species.get(tree).common);
   const branch = node('div', 'branch');
-  if (!isRoot && matched && matched.includes(cladeKey(tree))) {
-    branch.classList.add('matched');
-    const badge = node('span', 'match-mark', '✓');
+  const mark = feedback && feedback.get(topologyKey(tree));
+  if (mark) {
+    const badge = node('span', `match-mark ${mark}`, mark === 'complete' ? '✓' : '•');
     badge.setAttribute('role', 'img');
-    badge.setAttribute('aria-label', 'Correct clade');
+    badge.setAttribute('aria-label', mark === 'complete' ? 'Correct clade' : 'Right species, different splits');
     branch.append(badge);
   }
   const children = node('ul', 'branches');
   for (const child of tree) {
     const item = node('li');
-    item.append(diagram(child, matched, false));
+    item.append(diagram(child, feedback));
     children.append(item);
   }
   branch.append(children);
@@ -128,16 +133,23 @@ function won(score) {
   return score && score.correct === score.total;
 }
 
+function describeScore(score) {
+  const full = `${score.complete.length} of ${score.total} clades fully correct`;
+  return score.partial.length ? `${full}, ${score.partial.length} with the right species` : full;
+}
+
 function render() {
   const score = lastScore();
   const finished = won(score) || guesses.length === limit;
   $('attempts').textContent = `${guesses.length} / ${limit} attempts`;
-  let instructions = 'Drag from one dot to another to connect them. Double-click a bracket dot to remove it.';
+  let instructions = 'Drag from one dot to another to connect them.';
   if (finished) instructions = 'Your final submission';
   else if (selection !== null) instructions = 'Activate another dot to connect it.';
   else if (forest.length === 1) instructions = 'Submit your tree or drag between dots to revise its branches.';
   $('instructions').textContent = instructions;
-  board.render({ roster, names, positions, forest, selection, finished, matched: score ? score.matched : [] });
+  const feedback = score ? submittedFeedback(guesses[guesses.length - 1], score) : new Map();
+  board.render({ roster, names, positions, forest, selection, finished, feedback });
+  $('feedback-key').hidden = !score;
   $('edit-actions').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
   $('reset').disabled = forest.every(tree => typeof tree === 'string');
@@ -148,8 +160,12 @@ function render() {
   if (finished) {
     $('solution').replaceChildren(diagram(puzzle.answer));
     $('explanation').textContent = puzzle.explanation;
-    $('source').href = puzzle.source.url;
-    $('source').textContent = puzzle.source.label;
+    const sources = [puzzle.source, ...(puzzle.sources || [])];
+    $('sources').replaceChildren(...sources.map(source => {
+      const item = node('li');
+      item.append(link(source.label, source.url));
+      return item;
+    }));
   }
   renderHistory();
 }
@@ -159,8 +175,8 @@ function renderHistory() {
   guesses.forEach((guess, index) => {
     const score = scoreTree(guess, puzzle.answer);
     const details = node('details');
-    details.append(node('summary', '', `Attempt ${index + 1} · ${score.correct} of ${score.total} clades correct`),
-      diagram(guess, score.matched));
+    details.append(node('summary', '', `Attempt ${index + 1} · ${describeScore(score)}`),
+      diagram(guess, submittedFeedback(guess, score)));
     $('guesses').append(details);
   });
 }
@@ -198,14 +214,15 @@ function announceScore(score) {
   if (!score) return;
   $('status').textContent = won(score)
     ? `Tree solved in ${guesses.length} ${guesses.length === 1 ? 'attempt' : 'attempts'}.`
-    : `${score.correct} of ${score.total} clades correct.${guesses.length === limit ? ' All six attempts used.' : ''}`;
+    : `${describeScore(score)}.${guesses.length === limit ? ' All six attempts used.' : ''}`;
 }
 
 $('share').addEventListener('click', async () => {
   const score = lastScore();
   const rows = guesses.map(guess => {
     const result = scoreTree(guess, puzzle.answer);
-    return '🟩'.repeat(result.correct) + '⬜'.repeat(result.total - result.correct);
+    return '🟩'.repeat(result.complete.length) + '🟨'.repeat(result.partial.length)
+      + '⬜'.repeat(result.total - result.correct);
   });
   const label = practice ? `Practice · ${puzzle.title}` : now.toISOString().slice(0, 10);
   const heading = `Cladle · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
@@ -231,8 +248,8 @@ const dateLabel = new Intl.DateTimeFormat('en', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
 }).format(now);
 
-function openPuzzle(index, isPractice) {
-  puzzle = puzzles[index];
+function openPuzzle(nextPuzzle, isPractice) {
+  puzzle = nextPuzzle;
   practice = isPractice;
   key = `cladle:v1:${day}:${puzzle.id}`;
   roster = puzzle.species.map(entry => ({ ...entry, photo: photos[entry.id] }));
@@ -276,11 +293,12 @@ function openPuzzle(index, isPractice) {
 }
 
 $('new-puzzle').addEventListener('click', () => {
-  openPuzzle((puzzles.indexOf(puzzle) + 1) % puzzles.length, true);
+  const nextIndex = practice ? (practiceDeck.indexOf(puzzle) + 1) % practiceDeck.length : 0;
+  openPuzzle(practiceDeck[nextIndex], true);
   $('status').textContent = `Practice puzzle loaded. ${puzzle.title}.`;
 });
 $('daily-puzzle').addEventListener('click', () => {
-  openPuzzle(dailyIndex, false);
+  openPuzzle(dailyPuzzle, false);
   $('new-puzzle').focus();
 });
-openPuzzle(dailyIndex, false);
+openPuzzle(dailyPuzzle, false);

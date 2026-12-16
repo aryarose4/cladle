@@ -2,6 +2,12 @@ function keyFromLeaves(leaves) {
   return JSON.stringify(leaves.slice().sort());
 }
 
+/** Describe a tree without depending on the left-to-right order of children. */
+export function topologyKey(tree) {
+  if (typeof tree === 'string') return JSON.stringify(tree);
+  return `[${tree.map(topologyKey).sort().join(',')}]`;
+}
+
 function inspectTree(tree, clades) {
   const ids = new Set();
   const branches = new Set();
@@ -22,7 +28,7 @@ function inspectTree(tree, clades) {
     branches.add(node);
     const leaves = visit(node[0], false).concat(visit(node[1], false));
     if (!isRoot && clades) {
-      clades.add(keyFromLeaves(leaves));
+      clades.set(keyFromLeaves(leaves), topologyKey(node));
     }
     return leaves;
   }
@@ -42,8 +48,8 @@ export function cladeKey(tree) {
 
 /** Count the proper internal clades shared by two trees on the same leaves. */
 export function scoreTree(guess, answer) {
-  const guessedClades = new Set();
-  const answerClades = new Set();
+  const guessedClades = new Map();
+  const answerClades = new Map();
   const guessedLeaves = inspectTree(guess, guessedClades);
   const answerLeaves = inspectTree(answer, answerClades);
 
@@ -51,9 +57,25 @@ export function scoreTree(guess, answer) {
     throw new TypeError('Guess and answer must contain the same leaf IDs');
   }
 
-  const matched = Array.from(guessedClades)
+  const matched = Array.from(guessedClades.keys())
     .filter(key => answerClades.has(key))
     .sort();
 
-  return {correct: matched.length, total: answerClades.size, matched};
+  const complete = matched.filter(key => guessedClades.get(key) === answerClades.get(key));
+  const partial = matched.filter(key => guessedClades.get(key) !== answerClades.get(key));
+  return {correct: matched.length, total: answerClades.size, matched, complete, partial};
+}
+
+/** Mark the submitted versions of clades so edits never inherit stale feedback. */
+export function submittedFeedback(guess, score) {
+  const feedback = new Map();
+  function visit(tree) {
+    if (typeof tree === 'string') return;
+    const key = cladeKey(tree);
+    if (score.complete.includes(key)) feedback.set(topologyKey(tree), 'complete');
+    else if (score.partial.includes(key)) feedback.set(topologyKey(tree), 'partial');
+    tree.forEach(visit);
+  }
+  visit(guess);
+  return feedback;
 }

@@ -18,9 +18,9 @@ Species cards start in a circle. Drag the cards to rearrange them and drag betwe
 
 With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a bracket dot to remove that bracket.
 
-Each submission marks the internal branches whose descendant species exactly match the answer. Branch order is interchangeable. The solution and a source appear after a win or six submissions.
+After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
-The preview rotates through five curated puzzles at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** cycles through the deck in practice mode. **Daily puzzle** returns to the saved daily game. A public launch would need a longer puzzle calendar. The browser receives the answer data for scoring.
+The preview rotates through nine curated puzzles at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts with the broader puzzles and then cycles through the rest of the deck in practice mode. **Daily puzzle** returns to the saved daily game. A public launch would need a longer puzzle calendar. The browser receives the answer data for scoring.
 
 ## Content and checks
 
