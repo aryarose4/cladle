@@ -117,5 +117,40 @@ export const photos = {
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
     url: "https://commons.wikimedia.org/wiki/File:Lynx_Canadensis.jpg"
+  },
+  "orca": {
+    src: "./assets/photos/orca.jpg",
+    creator: "Wolfgang H\u00e4gele",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Orcas.jpg"
+  },
+  "dolphin": {
+    src: "./assets/photos/dolphin.jpg",
+    creator: "Donald Hobern",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_(26119751998).jpg"
+  },
+  "blue-whale": {
+    src: "./assets/photos/blue-whale.jpg",
+    creator: "NOAA National Marine Fisheries Service",
+    license: "Public domain",
+    licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA",
+    url: "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg"
+  },
+  "hippo": {
+    src: "./assets/photos/hippo.jpg",
+    creator: "Paul Harrison",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Pygmy_Hippo_Toronto_Zoo.jpg"
+  },
+  "cattle": {
+    src: "./assets/photos/cattle.jpg",
+    creator: "DidierFy",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Bos_taurus_09.2026_(2).jpg"
   }
 };
