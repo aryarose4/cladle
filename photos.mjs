@@ -188,12 +188,26 @@ export const photos = {
     licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-USDA-ARS",
     url: "https://commons.wikimedia.org/wiki/File:Zea_mays.jpg"
   },
-  'fly-agaric': {
-    src: './assets/photos/fly-agaric.jpg',
-    creator: 'Hans Hillewaert',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Amanita_muscaria_(fruiting_body).jpg',
+  'sugar-glider': {
+    src: './assets/photos/sugar-glider.jpg',
+    creator: 'Ben Jobson',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Petaurus_breviceps_479420499.jpg',
+  },
+  'flying-squirrel': {
+    src: './assets/photos/flying-squirrel.jpg',
+    creator: 'Laszlo Ilyes (laszlo-photo)',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Flying_squirrel.jpg',
+  },
+  'koala': {
+    src: './assets/photos/koala.jpg',
+    creator: 'David Iliff',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg',
   },
   'octopus': {
     src: './assets/photos/octopus.jpg',
