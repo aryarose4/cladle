@@ -1,10 +1,7 @@
 import { cladeKey, leafIds } from './tree.mjs';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
-const cardWidth = 156;
 const cardHeight = 64;
-const sideMargin = 112;
-const branchWidth = 21;
 const rowHeight = 76;
 const padding = 12;
 
@@ -30,45 +27,51 @@ function place(item, x, y) {
   item.style.top = `${y}px`;
 }
 
-function fork(a, b) {
-  return { x: Math.min(a.x, b.x) - branchWidth, y: (a.y + b.y) / 2 };
-}
-
-function bindControl(button, activate) {
-  button.addEventListener('click', () => {
-    if (button.isConnected) activate();
-  });
-  button.addEventListener('touchend', event => {
-    if (event.changedTouches.length !== 1 || event.touches.length) return;
-    const { clientX, clientY } = event.changedTouches[0];
-    if (button.isConnected && button.contains(document.elementFromPoint(clientX, clientY))) {
-      event.preventDefault();
-      activate();
-    }
-  }, { passive: false });
-}
-
 export function createBoard(surface, lines, items, callbacks) {
   const cards = new Map();
   const controls = element('div', 'board-controls');
   items.append(controls);
+  const dotTrees = new Map();
   let state;
+  let connection;
+  let lastTap;
 
-  function extent() {
-    return Math.max(0, surface.clientWidth - cardWidth - sideMargin - 8);
+  function dimensions() {
+    const width = surface.clientWidth;
+    const compact = width < 420;
+    const cardWidth = cards.values().next().value.offsetWidth;
+    const branchWidth = compact ? 13 : 23;
+    const margin = branchWidth * (state.roster.length - 1) + padding;
+    return { compact, branchWidth, margin, extent: Math.max(0, width - cardWidth - margin - padding) };
   }
 
-  function cardPosition(id, index) {
-    const point = state.positions[id] || { x: 0.7, y: padding + index * rowHeight };
+  function initialPosition(index, layout) {
+    const count = state.roster.length;
+    const angleAt = i => -5 * Math.PI / 12 + i * 2 * Math.PI / count;
+    const angle = angleAt(index);
+    const radius = Math.min(200, layout.extent / 2);
+    const centerY = (surface.clientHeight - cardHeight) / 2;
+    const x = layout.extent ? 0.5 + Math.cos(angle) * radius / layout.extent : 0.5;
+    if (layout.compact || layout.extent < 160) {
+      // Stagger the two sides of the circle when full-width cards would overlap.
+      const order = state.roster.map((_, i) => i).sort((a, b) => Math.sin(angleAt(a)) - Math.sin(angleAt(b)));
+      return { x, y: padding + order.indexOf(index) * rowHeight };
+    }
+    return { x, y: centerY + Math.sin(angle) * radius };
+  }
+
+  function cardPosition(id, index, layout = dimensions()) {
+    const point = state.positions[id] || initialPosition(index, layout);
     return {
-      x: sideMargin + point.x * extent(),
+      x: layout.margin + point.x * layout.extent,
       y: clamp(point.y, padding, surface.clientHeight - cardHeight - padding)
     };
   }
 
   function moveCard(id, x, y) {
+    const layout = dimensions();
     state.positions[id] = {
-      x: extent() ? clamp((x - sideMargin) / extent(), 0, 1) : 1,
+      x: layout.extent ? clamp((x - layout.margin) / layout.extent, 0, 1) : 0.5,
       y: clamp(y, padding, surface.clientHeight - cardHeight - padding)
     };
     draw(false);
@@ -91,12 +94,10 @@ export function createBoard(surface, lines, items, callbacks) {
     card.append(name);
 
     let drag;
-    let suppressClick = false;
     card.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag) return;
       const point = cardPosition(entry.id, index);
       drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, moved: false };
-      suppressClick = false;
       card.setPointerCapture(event.pointerId);
     });
     card.addEventListener('pointermove', event => {
@@ -109,9 +110,9 @@ export function createBoard(surface, lines, items, callbacks) {
     });
     function release(event) {
       if (!drag || event.pointerId !== drag.pointer) return;
-      suppressClick = drag.moved;
+      const moved = drag.moved;
       drag = null;
-      if (suppressClick) {
+      if (moved) {
         draw();
         callbacks.moved();
       }
@@ -119,13 +120,6 @@ export function createBoard(surface, lines, items, callbacks) {
     card.addEventListener('pointerup', release);
     card.addEventListener('pointercancel', release);
     card.addEventListener('lostpointercapture', release);
-    card.addEventListener('click', event => {
-      if (suppressClick && event.detail) {
-        suppressClick = false;
-        return;
-      }
-      if (state.forest.includes(entry.id) && !state.finished) callbacks.select(entry.id);
-    });
     card.addEventListener('keydown', event => {
       const directions = { ArrowUp: [0, -16], ArrowDown: [0, 16], ArrowLeft: [-16, 0], ArrowRight: [16, 0] };
       const direction = directions[event.key];
@@ -143,80 +137,141 @@ export function createBoard(surface, lines, items, callbacks) {
     return leafIds(tree).map(id => state.names.get(id)).join(', ');
   }
 
+  function clearConnection() {
+    if (!connection) return;
+    connection.line.remove();
+    if (connection.target) connection.target.classList.remove('drop-target');
+    connection.source.classList.remove('connecting');
+    connection = null;
+  }
+
+  function addDot({ tree, x, y, correct }) {
+    const isBracket = Array.isArray(tree);
+    const dot = element('button', correct ? 'tree-port correct' : 'tree-port');
+    dot.type = 'button';
+    dot.dataset.port = cladeKey(tree);
+    dot.dataset.kind = isBracket ? 'bracket' : 'card';
+    dot.setAttribute('aria-label', `${isBracket ? 'Bracket' : 'Card'} connection for ${nameOf(tree)}${correct ? ', correct clade' : ''}`);
+    dot.setAttribute('aria-pressed', state.selection === tree);
+    dotTrees.set(dot, tree);
+    place(dot, x, y);
+    controls.append(dot);
+
+    dot.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || connection) return;
+      dot.setPointerCapture(event.pointerId);
+      const line = svgElement('path', { class: 'connection-preview' });
+      lines.append(line);
+      connection = {
+        pointer: event.pointerId, source: dot, line, target: null, moved: false,
+        startX: event.clientX, startY: event.clientY
+      };
+    });
+    function targetAt(event) {
+      const hit = document.elementFromPoint(event.clientX, event.clientY);
+      const target = hit && hit.closest('.tree-port');
+      return target !== dot && dotTrees.has(target) ? target : null;
+    }
+    dot.addEventListener('pointermove', event => {
+      if (!connection || event.pointerId !== connection.pointer) return;
+      if (!connection.moved
+          && Math.hypot(event.clientX - connection.startX, event.clientY - connection.startY) < 5) return;
+      connection.moved = true;
+      dot.classList.add('connecting');
+      const target = targetAt(event);
+      if (connection.target) connection.target.classList.remove('drop-target');
+      connection.target = target;
+      if (target) target.classList.add('drop-target');
+      const rectangle = lines.getBoundingClientRect();
+      const endX = target ? parseFloat(target.style.left) : event.clientX - rectangle.left;
+      const endY = target ? parseFloat(target.style.top) : event.clientY - rectangle.top;
+      connection.line.setAttribute('d', `M ${x} ${y} L ${endX} ${endY}`);
+    });
+    dot.addEventListener('pointerup', event => {
+      if (!connection || event.pointerId !== connection.pointer) return;
+      const moved = connection.moved;
+      const target = moved && targetAt(event);
+      clearConnection();
+      if (moved) {
+        lastTap = null;
+        if (target) callbacks.join(tree, dotTrees.get(target));
+      } else if (event.pointerType === 'touch' && isBracket && document.elementFromPoint(event.clientX, event.clientY) === dot) {
+        const now = performance.now();
+        if (lastTap && lastTap.dot === dot && now - lastTap.time < 400) {
+          lastTap = null;
+          callbacks.disconnect(tree);
+        } else lastTap = { dot, time: now };
+      }
+    });
+    for (const eventType of ['pointercancel', 'lostpointercapture']) {
+      dot.addEventListener(eventType, event => {
+        if (connection && connection.pointer === event.pointerId) clearConnection();
+      });
+    }
+    dot.addEventListener('dblclick', () => {
+      if (isBracket && dot.isConnected) callbacks.disconnect(tree);
+    });
+    dot.addEventListener('click', event => {
+      if (event.detail === 0 && dot.isConnected) callbacks.select(tree);
+    });
+    dot.addEventListener('keydown', event => {
+      if (isBracket && (event.key === 'Delete' || event.key === 'Backspace')) {
+        event.preventDefault();
+        callbacks.disconnect(tree);
+      }
+    });
+  }
+
   function draw(updateControls = true) {
     if (!state) return;
+    clearConnection();
+    const layout = dimensions();
     const leafPoints = new Map();
     state.roster.forEach((entry, index) => {
       const card = cards.get(entry.id);
-      const point = cardPosition(entry.id, index);
+      const point = cardPosition(entry.id, index, layout);
       place(card, point.x, point.y);
-      card.setAttribute('aria-pressed', state.selection.includes(entry.id));
       leafPoints.set(entry.id, { x: point.x, y: point.y + cardHeight / 2 });
     });
     lines.replaceChildren();
     const active = state.matched;
 
-    function trace(tree, isRoot) {
+    const dots = [];
+    function trace(tree) {
       if (typeof tree === 'string') return leafPoints.get(tree);
-      const [a, b] = tree.map(child => trace(child, false));
-      const point = fork(a, b);
+      const [a, b] = tree.map(trace);
+      const point = { x: Math.min(a.x, b.x) - layout.branchWidth, y: (a.y + b.y) / 2 };
       const correct = active.includes(cladeKey(tree));
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
-      lines.append(svgElement('path', {
-        class: correct ? 'tree-line correct' : 'tree-line',
+      const bracket = svgElement('path', {
+        class: ['tree-line', correct ? 'correct' : '', state.finished ? '' : 'editable'].join(' '),
         d: `M ${a.x} ${a.y} H ${point.x} M ${point.x} ${high} V ${low} M ${point.x} ${b.y} H ${b.x}`
-      }));
-      if (!isRoot || state.finished) {
+      });
+      if (!state.finished) bracket.addEventListener('dblclick', () => callbacks.disconnect(tree));
+      lines.append(bracket);
+      if (state.finished) {
         lines.append(svgElement('circle', {
           class: correct ? 'tree-dot correct' : 'tree-dot',
           cx: point.x, cy: point.y, r: correct ? 5 : 3
         }));
-      }
+      } else dots.push({ tree, ...point, correct });
       return point;
     }
 
-    const roots = state.forest.map(tree => ({ tree, ...trace(tree, true) }));
+    state.forest.forEach(trace);
     if (!updateControls) {
       controls.hidden = true;
       return;
     }
     controls.replaceChildren();
+    dotTrees.clear();
+    lastTap = null;
     controls.hidden = false;
     if (state.finished) return;
 
-    for (const endpoint of roots) {
-      const { tree, x, y } = endpoint;
-      if (typeof tree === 'string') continue;
-      const correct = active.includes(cladeKey(tree));
-      const port = element('button', correct ? 'tree-port correct' : 'tree-port', '●');
-      port.type = 'button';
-      port.dataset.port = cladeKey(tree);
-      port.setAttribute('aria-label', `Select bracket for ${nameOf(tree)}${correct ? ', correct clade' : ''}`);
-      port.setAttribute('aria-pressed', state.selection.includes(tree));
-      bindControl(port, () => callbacks.select(tree));
-      place(port, x, y);
-      controls.append(port);
-    }
-
-    function addJoin(a, b) {
-      const join = element('button', 'tree-join', '+');
-      join.type = 'button';
-      join.setAttribute('aria-label', `Join ${nameOf(a.tree)} with ${nameOf(b.tree)}`);
-      join.title = join.getAttribute('aria-label');
-      bindControl(join, () => callbacks.join(a.tree, b.tree));
-      const point = fork(a, b);
-      place(join, point.x, point.y);
-      controls.append(join);
-    }
-
-    if (state.selection.length === 2) {
-      const [a, b] = state.selection.map(tree => roots.find(root => root.tree === tree));
-      addJoin(a, b);
-    } else if (state.selection.length === 0) {
-      roots.sort((a, b) => a.y - b.y || a.x - b.x);
-      for (let i = 1; i < roots.length; i++) addJoin(roots[i - 1], roots[i]);
-    }
+    leafPoints.forEach((point, tree) => addDot({ tree, ...point }));
+    dots.forEach(addDot);
   }
 
   new ResizeObserver(() => draw()).observe(surface);
@@ -238,10 +293,8 @@ export function createBoard(surface, lines, items, callbacks) {
       draw();
     },
     focus(tree) {
-      const candidate = typeof tree === 'string' ? cards.get(tree)
-        : Array.from(controls.querySelectorAll('[data-port]'))
-          .find(button => button.dataset.port === cladeKey(tree));
-      if (candidate) candidate.focus({ preventScroll: true });
+      const candidate = Array.from(dotTrees).find(([, value]) => value === tree);
+      if (candidate) candidate[0].focus({ preventScroll: true });
     }
   };
 }

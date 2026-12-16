@@ -25,10 +25,12 @@ button:disabled { cursor: default; opacity: .55; }
 .workspace { min-width: 0; }
 .tree-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .attempts { color: var(--muted); font-variant-numeric: tabular-nums; }
-.tree-board { position: relative; width: 100%; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); overflow: hidden; }
+.tree-board { position: relative; width: 100%; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); overflow: hidden; container-type: inline-size; }
 .tree-lines, #board-items { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .tree-line { fill: none; stroke: #89988d; stroke-width: 2; }
 .tree-line.correct { stroke: var(--green); }
+.tree-line.editable { pointer-events: stroke; }
+.connection-preview { fill: none; stroke: var(--green); stroke-width: 2; stroke-dasharray: 5 3; }
 .tree-dot { fill: #89988d; }
 .tree-dot.correct { fill: var(--green); }
 #board-items > * { pointer-events: auto; }
@@ -40,11 +42,16 @@ button:disabled { cursor: default; opacity: .55; }
 .species-photo { flex: none; width: 42px; height: 42px; object-fit: cover; border-radius: .25rem; }
 .card-name, .tree-card i { display: block; font-size: 13px; line-height: 1.1; overflow-wrap: anywhere; }
 .tree-card i { color: var(--muted); font-weight: 400; }
-.tree-port, .tree-join { position: absolute; transform: translate(-50%, -50%); min-width: 28px; min-height: 28px; padding: 0; border-radius: 50%; touch-action: manipulation; }
-.tree-port { background: white; color: var(--green); border: 2px solid var(--green); }
-.tree-join { background: var(--green); color: white; border: 2px solid white; }
-.tree-port[aria-pressed="true"], .tree-card[aria-pressed="true"] { background: var(--pale); outline: 3px solid var(--green); outline-offset: 2px; }
-.tree-port.correct { background: var(--green); color: white; }
+.tree-port { position: absolute; display: grid; place-items: center; width: 25px; height: 25px; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); touch-action: none; cursor: crosshair; }
+.tree-port::after { content: ""; width: 11px; height: 11px; border: 2px solid var(--green); border-radius: 50%; background: white; pointer-events: none; }
+.tree-port[data-kind="bracket"]::after { background: var(--green); }
+.tree-port.correct::after { box-shadow: 0 0 0 3px #aad0b7; }
+.tree-port[aria-pressed="true"]::after, .tree-port.connecting::after, .tree-port.drop-target::after { background: #b9e1c6; box-shadow: 0 0 0 4px #cbe7d3; }
+@container (width < 420px) {
+  .tree-card { width: 116px; gap: 4px; }
+  .species-photo { width: 30px; height: 30px; }
+  .card-name, .tree-card i { font-size: 12px; }
+}
 .branch { position: relative; }
 .branches { list-style: none; margin: 0; padding: 0 0 0 .8rem; }
 .branches > li { position: relative; padding: .2rem 0 .2rem .65rem; }

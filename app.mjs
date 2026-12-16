@@ -2,6 +2,7 @@ import { cladeKey, leafIds, scoreTree } from './tree.mjs';
 import { puzzles } from './puzzles.mjs';
 import { photos } from './photos.mjs';
 import { createBoard } from './board.mjs';
+import { connect, disconnect } from './tree-edits.mjs';
 
 const limit = 6;
 const dayLength = 86400000;
@@ -22,7 +23,7 @@ const $ = id => document.getElementById(id);
 let forest = [];
 let guesses = [];
 let undoStack = [];
-let selection = [];
+let selection = null;
 
 function validForest(value) {
   if (!Array.isArray(value) || !value.length) return false;
@@ -33,23 +34,35 @@ function validForest(value) {
 
 const board = createBoard($('tree-board'), $('tree-lines'), $('board-items'), {
   select(tree) {
-    selection = selection.includes(tree)
-      ? selection.filter(item => item !== tree)
-      : [...selection.slice(-1), tree];
+    if (selection !== null && selection !== tree) {
+      joinTrees(selection, tree);
+      return;
+    }
+    selection = selection === tree ? null : tree;
     render();
     board.focus(tree);
   },
-  join(a, b) {
-    const [left, right] = [forest.indexOf(a), forest.indexOf(b)].sort((m, n) => m - n);
-    if (left < 0 || left === right) return;
-    const next = forest.slice();
-    const branch = [forest[left], forest[right]];
-    next[left] = branch;
-    next.splice(right, 1);
-    edit(next, branch);
-  },
+  join: joinTrees,
+  disconnect: removeBracket,
   moved: save
 });
+
+function joinTrees(source, target) {
+  const result = connect(forest, source, target);
+  if (result) {
+    edit(result.forest, result.branch);
+  } else {
+    selection = null;
+    render();
+    board.focus(target);
+    $('status').textContent = 'Choose two separate branches that do not already share a bracket.';
+  }
+}
+
+function removeBracket(branch) {
+  const next = disconnect(forest, branch);
+  if (next) edit(next, branch[0]);
+}
 
 function save() {
   if (practice) return;
@@ -119,15 +132,13 @@ function render() {
   const score = lastScore();
   const finished = won(score) || guesses.length === limit;
   $('attempts').textContent = `${guesses.length} / ${limit} attempts`;
-  let instructions = 'Drag the cards to arrange them. Click a + to connect two cards or brackets.';
+  let instructions = 'Drag from one dot to another to connect them. Double-click a bracket dot to remove it.';
   if (finished) instructions = 'Your final submission';
-  else if (forest.length === 1) instructions = 'Submit your tree, or select its center dot to split it.';
-  else if (selection.length === 1) instructions = 'Select another card or bracket to connect it.';
-  else if (selection.length === 2) instructions = 'Click the + between the selected points to connect them.';
+  else if (selection !== null) instructions = 'Activate another dot to connect it.';
+  else if (forest.length === 1) instructions = 'Submit your tree or drag between dots to revise its branches.';
   $('instructions').textContent = instructions;
   board.render({ roster, names, positions, forest, selection, finished, matched: score ? score.matched : [] });
   $('edit-actions').hidden = finished;
-  $('split').disabled = selection.length !== 1 || !Array.isArray(selection[0]);
   $('undo').disabled = undoStack.length === 0;
   $('reset').disabled = forest.every(tree => typeof tree === 'string');
   $('submit').disabled = forest.length !== 1;
@@ -157,22 +168,17 @@ function renderHistory() {
 function edit(next, focus = next[0]) {
   undoStack.push(forest);
   forest = next;
-  selection = [];
+  selection = null;
+  $('status').textContent = '';
   save();
   render();
   board.focus(focus);
 }
 
-$('split').addEventListener('click', () => {
-  const next = forest.slice();
-  const [group] = selection;
-  next.splice(forest.indexOf(group), 1, ...group);
-  edit(next, group[0]);
-});
 $('reset').addEventListener('click', () => edit(initialForest()));
 $('undo').addEventListener('click', () => {
   forest = undoStack.pop();
-  selection = [];
+  selection = null;
   save();
   render();
   board.focus(forest[0]);
@@ -180,7 +186,7 @@ $('undo').addEventListener('click', () => {
 $('submit').addEventListener('click', () => {
   guesses.push(forest[0]);
   const score = lastScore();
-  selection = [];
+  selection = null;
   save();
   render();
   if (won(score) || guesses.length === limit) $('share').focus();
@@ -235,7 +241,7 @@ function openPuzzle(index, isPractice) {
   forest = initialForest();
   positions = Object.create(null);
   guesses = [];
-  selection = [];
+  selection = null;
   undoStack = [];
   if (!practice) {
     try {
