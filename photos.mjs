@@ -3,6 +3,8 @@ import { amphibianPhotos } from './photos-amphibians.mjs';
 import { narrowPhotos } from './photos-narrow.mjs';
 import { widePhotos } from './photos-wide.mjs';
 import { crocodilianPhotos } from './photos-crocodilians.mjs';
+import { narrowSizePhotos } from './photos-size-narrow.mjs';
+import { starterSizePhotos } from './photos-size-starters.mjs';
 
 export const photos = {
   ...mammalPhotos,
@@ -10,6 +12,36 @@ export const photos = {
   ...narrowPhotos,
   ...widePhotos,
   ...crocodilianPhotos,
+  ...narrowSizePhotos,
+  ...starterSizePhotos,
+  'mammal-goat': {
+    src: './assets/photos/mammal-goat.jpg',
+    creator: 'David J. Stang',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Capra_hircus_1zz.jpg',
+  },
+  'mammal-gray-wolf': {
+    src: './assets/photos/mammal-gray-wolf.jpg',
+    creator: 'Derek Bakken',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Gray_wolf_(Canis_Lupis).jpg',
+  },
+  'mammal-sea-otter': {
+    src: './assets/photos/mammal-sea-otter.jpg',
+    creator: 'Marshal Hedin',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg',
+  },
+  'mammal-harbor-seal': {
+    src: './assets/photos/mammal-harbor-seal.jpg',
+    creator: 'Tewy',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Harbor_Seal_(Phoca_vitulina)_01.jpg',
+  },
   'narrow-chickadee': {
     src: './assets/photos/narrow-chickadee.jpg',
     creator: 'TRinaud',
