@@ -40,5 +40,40 @@ export const photos = {
     license: 'CC BY 3.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
     url: 'https://commons.wikimedia.org/wiki/File:Felis_catus.jpg'
+  },
+  "human": {
+    src: "./assets/photos/human.jpg",
+    creator: "NASA/Bill Stafford",
+    license: "Public domain",
+    licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA",
+    url: "https://commons.wikimedia.org/wiki/File:Jsc2023e047050_alt_(cropped).jpg"
+  },
+  "chimpanzee": {
+    src: "./assets/photos/chimpanzee.jpg",
+    creator: "Hans Hillewaert",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Pan_troglodytes_(male).jpg"
+  },
+  "bonobo": {
+    src: "./assets/photos/bonobo.jpg",
+    creator: "Hans Hillewaert",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Pan_paniscus_(female).jpg"
+  },
+  "gorilla": {
+    src: "./assets/photos/gorilla.jpg",
+    creator: "cliff1066\u2122",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Western_Lowland_Gorila_(Gorilla_gorilla).jpg"
+  },
+  "orangutan": {
+    src: "./assets/photos/orangutan.jpg",
+    creator: "Julielangford",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Orangutan-bornean.jpg"
   }
 };
