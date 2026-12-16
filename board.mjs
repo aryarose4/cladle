@@ -25,6 +25,36 @@ function place(item, x, y) {
   item.style.top = `${y}px`;
 }
 
+function ringRadius(points, radiusX, cardWidth, cardHeight) {
+  let radiusY = Math.min(radiusX, 225);
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const dx = Math.abs(points[i].x - points[j].x) * radiusX;
+      if (dx >= cardWidth + padding) continue;
+      const dy = Math.abs(points[i].y - points[j].y);
+      radiusY = Math.max(radiusY, (cardHeight + padding) / dy);
+    }
+  }
+  return radiusY;
+}
+
+function scrollDuringDrag(getY, update) {
+  const margin = 64;
+  let frame;
+  function scroll() {
+    const y = getY();
+    let step = 0;
+    if (y < margin) step = -clamp((margin - y) / 3, 0, 22);
+    else if (y > window.innerHeight - margin) step = clamp((y - window.innerHeight + margin) / 3, 0, 22);
+    const before = window.scrollY;
+    if (step) window.scrollBy(0, step);
+    if (window.scrollY !== before) update();
+    frame = requestAnimationFrame(scroll);
+  }
+  frame = requestAnimationFrame(scroll);
+  return () => cancelAnimationFrame(frame);
+}
+
 function bracketPoint(a, b, boxes, spacing) {
   const y = (a.y + b.y) / 2;
   let x = Math.min(a.x, b.x) - spacing;
@@ -44,6 +74,7 @@ export function createBoard(surface, lines, items, callbacks) {
   let state;
   let connection;
   let lastTap;
+  let ringPoints = [];
 
   function dimensions() {
     const width = surface.clientWidth;
@@ -54,27 +85,26 @@ export function createBoard(surface, lines, items, callbacks) {
     const branchWidth = compact ? 12 : 23;
     const margin = branchWidth * (state.roster.length - 1) + padding;
     const extent = Math.max(0, width - cardWidth - margin - padding);
-    const crowded = extent < cardWidth * 2.7;
-    return { cardWidth, cardHeight, branchWidth, margin, extent, crowded, twoColumns: extent >= cardWidth + 8 };
+    const radiusX = Math.min(225 + Math.max(0, ringPoints.length - 6) * 20, extent / 2);
+    const radiusY = ringRadius(ringPoints, radiusX, cardWidth, cardHeight);
+    const crowded = compact || radiusY > 395;
+    return { cardWidth, cardHeight, branchWidth, margin, extent, crowded, radiusX, radiusY, twoColumns: extent >= cardWidth + 8 };
   }
 
   function initialPosition(index, layout) {
-    const count = state.roster.length;
-    const angleAt = i => -5 * Math.PI / 12 + i * 2 * Math.PI / count;
-    const angle = angleAt(index);
-    const radius = Math.min(225, layout.extent / 2);
+    const point = ringPoints[index];
     const centerY = (surface.clientHeight - layout.cardHeight) / 2;
     const row = layout.cardHeight + 12;
     if (layout.crowded) {
-      const onRight = i => Math.cos(angleAt(i)) >= 0;
+      const onRight = i => ringPoints[i].x >= 0;
       const right = onRight(index);
       const order = state.roster.map((_, i) => i)
         .filter(i => !layout.twoColumns || onRight(i) === right)
-        .sort((a, b) => Math.sin(angleAt(a)) - Math.sin(angleAt(b)));
+        .sort((a, b) => ringPoints[a].y - ringPoints[b].y);
       const offset = layout.twoColumns ? (right ? -16 : 16) : 0;
       return { x: Number(right), y: centerY + (order.indexOf(index) - (order.length - 1) / 2) * row + offset };
     }
-    return { x: 0.5 + Math.cos(angle) * radius / layout.extent, y: centerY + Math.sin(angle) * radius };
+    return { x: 0.5 + point.x * layout.radiusX / layout.extent, y: centerY + point.y * layout.radiusY };
   }
 
   function cardPosition(id, index, layout = dimensions()) {
@@ -126,25 +156,33 @@ export function createBoard(surface, lines, items, callbacks) {
     handle.append(name);
 
     let drag;
+    function followCard() {
+      const dx = drag.clientX - drag.x;
+      const dy = drag.clientY - drag.y + window.scrollY - drag.scrollY;
+      moveCard(entry.id, drag.point.x + dx, drag.point.y + dy);
+    }
     handle.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || drag) return;
+      if (!event.isPrimary || event.button !== 0 || drag) return;
       const point = cardPosition(entry.id, index);
-      drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, moved: false };
+      drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, scrollY: window.scrollY };
       handle.setPointerCapture(event.pointerId);
     });
     handle.addEventListener('pointermove', event => {
       if (!drag || event.pointerId !== drag.pointer) return;
-      const dx = event.clientX - drag.x;
-      const dy = event.clientY - drag.y;
-      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-      drag.moved = true;
-      moveCard(entry.id, drag.point.x + dx, drag.point.y + dy);
+      drag.clientX = event.clientX;
+      drag.clientY = event.clientY;
+      if (!drag.stopScroll) {
+        if (Math.hypot(drag.clientX - drag.x, drag.clientY - drag.y) < 5) return;
+        drag.stopScroll = scrollDuringDrag(() => drag.clientY, followCard);
+      }
+      followCard();
     });
     function release(event) {
       if (!drag || event.pointerId !== drag.pointer) return;
-      const moved = drag.moved;
+      const stopScroll = drag.stopScroll;
+      if (stopScroll) stopScroll();
       drag = null;
-      if (moved) {
+      if (stopScroll) {
         draw();
         callbacks.moved();
       }
@@ -172,6 +210,7 @@ export function createBoard(surface, lines, items, callbacks) {
   function clearConnection() {
     if (!connection) return;
     connection.line.remove();
+    if (connection.stopScroll) connection.stopScroll();
     if (connection.target) connection.target.classList.remove('drop-target');
     connection.source.classList.remove('connecting');
     connection = null;
@@ -191,7 +230,7 @@ export function createBoard(surface, lines, items, callbacks) {
     controls.append(dot);
 
     dot.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || connection) return;
+      if (!event.isPrimary || event.button !== 0 || connection) return;
       dot.setPointerCapture(event.pointerId);
       const line = svgElement('path', { class: 'connection-preview' });
       lines.append(line);
@@ -203,22 +242,43 @@ export function createBoard(surface, lines, items, callbacks) {
     function targetAt(event) {
       const hit = document.elementFromPoint(event.clientX, event.clientY);
       const target = hit && hit.closest('.tree-port');
-      return target !== dot && dotTrees.has(target) ? target : null;
+      if (dotTrees.has(target)) return target === dot ? null : target;
+      if (!hit || !surface.contains(hit)) return null;
+      let nearest = null;
+      let radius = 20;
+      for (const candidate of dotTrees.keys()) {
+        if (candidate === dot) continue;
+        const rect = candidate.getBoundingClientRect();
+        const distance = Math.hypot(event.clientX - rect.left - rect.width / 2,
+          event.clientY - rect.top - rect.height / 2);
+        if (distance < radius) {
+          nearest = candidate;
+          radius = distance;
+        }
+      }
+      return nearest;
     }
-    dot.addEventListener('pointermove', event => {
-      if (!connection || event.pointerId !== connection.pointer) return;
-      if (!connection.moved
-          && Math.hypot(event.clientX - connection.startX, event.clientY - connection.startY) < 5) return;
-      connection.moved = true;
+    function followConnection() {
       dot.classList.add('connecting');
-      const target = targetAt(event);
+      const target = targetAt(connection);
       if (connection.target) connection.target.classList.remove('drop-target');
       connection.target = target;
       if (target) target.classList.add('drop-target');
       const rectangle = lines.getBoundingClientRect();
-      const endX = target ? parseFloat(target.style.left) : event.clientX - rectangle.left;
-      const endY = target ? parseFloat(target.style.top) : event.clientY - rectangle.top;
+      const endX = target ? parseFloat(target.style.left) : connection.clientX - rectangle.left;
+      const endY = target ? parseFloat(target.style.top) : connection.clientY - rectangle.top;
       connection.line.setAttribute('d', `M ${x} ${y} L ${endX} ${endY}`);
+    }
+    dot.addEventListener('pointermove', event => {
+      if (!connection || event.pointerId !== connection.pointer) return;
+      connection.clientX = event.clientX;
+      connection.clientY = event.clientY;
+      if (!connection.moved) {
+        if (Math.hypot(event.clientX - connection.startX, event.clientY - connection.startY) < 5) return;
+        connection.moved = true;
+        connection.stopScroll = scrollDuringDrag(() => connection.clientY, followConnection);
+      }
+      followConnection();
     });
     dot.addEventListener('pointerup', event => {
       if (!connection || event.pointerId !== connection.pointer) return;
@@ -263,7 +323,7 @@ export function createBoard(surface, lines, items, callbacks) {
     const rows = layout.twoColumns ? Math.ceil(count / 2) : count;
     const height = layout.crowded
       ? rows * (layout.cardHeight + 12) + (layout.twoColumns ? 48 : 16)
-      : Math.min(450, layout.extent) + layout.cardHeight + 2 * padding;
+      : 2 * layout.radiusY + layout.cardHeight + 2 * padding;
     surface.style.height = `${height}px`;
     const leafPoints = new Map();
     state.roster.forEach((entry, index) => {
@@ -324,6 +384,10 @@ export function createBoard(surface, lines, items, callbacks) {
       const changedRoster = !state || state.roster !== next.roster;
       state = next;
       if (changedRoster) {
+        ringPoints = state.roster.map((_, i) => {
+          const angle = -5 * Math.PI / 12 + i * 2 * Math.PI / state.roster.length;
+          return { x: Math.cos(angle), y: Math.sin(angle) };
+        });
         cards.forEach(card => card.remove());
         cards.clear();
         state.roster.forEach((entry, index) => {
