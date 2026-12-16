@@ -1,6 +1,7 @@
 import { leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
 import { puzzles, starterPuzzles } from './puzzles.mjs';
 import { photos } from './photos.mjs';
+import { photoFraming } from './photo-framing.mjs';
 import { createBoard } from './board.mjs';
 import { connect, detach, disconnect } from './tree-edits.mjs';
 
@@ -298,7 +299,11 @@ function openPuzzle(nextPuzzle, isPractice) {
   puzzle = nextPuzzle;
   practice = isPractice;
   key = `cladle:v1:${day}:${puzzle.id}`;
-  roster = puzzle.species.map(entry => ({ ...entry, photo: photos[entry.id] }));
+  roster = puzzle.species.map(entry => ({
+    ...entry,
+    photo: photos[entry.id],
+    framing: photoFraming[entry.id],
+  }));
   species = new Map(roster.map(entry => [entry.id, entry]));
   names = new Map(roster.map(entry => [entry.id, entry.common]));
   forest = initialForest();

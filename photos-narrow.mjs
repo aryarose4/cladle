@@ -55,11 +55,4 @@ export const narrowPhotos = {
     licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
     url: 'https://commons.wikimedia.org/wiki/File:BaldEagle_%28Haliaeetus_leucocephalus%29.jpg',
   },
-  'narrow-hawk': {
-    src: './assets/photos/narrow-hawk.jpg',
-    creator: 'Walter Siegmund',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Buteo_jamaicensis_8293.JPG',
-  },
 };

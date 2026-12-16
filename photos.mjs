@@ -5,6 +5,7 @@ import { widePhotos } from './photos-wide.mjs';
 import { crocodilianPhotos } from './photos-crocodilians.mjs';
 import { narrowSizePhotos } from './photos-size-narrow.mjs';
 import { starterSizePhotos } from './photos-size-starters.mjs';
+import { refreshedPhotos } from './photos-refresh.mjs';
 
 export const photos = {
   ...mammalPhotos,
@@ -14,13 +15,7 @@ export const photos = {
   ...crocodilianPhotos,
   ...narrowSizePhotos,
   ...starterSizePhotos,
-  'mammal-goat': {
-    src: './assets/photos/mammal-goat.jpg',
-    creator: 'David J. Stang',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Capra_hircus_1zz.jpg',
-  },
+  ...refreshedPhotos,
   'mammal-gray-wolf': {
     src: './assets/photos/mammal-gray-wolf.jpg',
     creator: 'Derek Bakken',
@@ -36,11 +31,11 @@ export const photos = {
     url: 'https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg',
   },
   'mammal-harbor-seal': {
-    src: './assets/photos/mammal-harbor-seal.jpg',
-    creator: 'Tewy',
-    license: 'CC BY-SA 3.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Harbor_Seal_(Phoca_vitulina)_01.jpg',
+    src: './assets/photos/refresh-harbor-seal.jpg',
+    creator: 'Christian David',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: "https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
   },
   'narrow-chickadee': {
     src: './assets/photos/narrow-chickadee.jpg',
@@ -162,18 +157,18 @@ export const photos = {
     url: "https://commons.wikimedia.org/wiki/File:Panthera_leo%2C_male.jpg"
   },
   "leopard": {
-    src: "./assets/photos/leopard.jpg",
-    creator: "Rickard Holgersson",
-    license: "CC0 1.0",
-    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-    url: "https://commons.wikimedia.org/wiki/File:(Carnivora_Felidae)_Panthera_pardus_%E2%99%82%2C_Leopard_(33356167918).jpg"
+    src: "./assets/photos/refresh-leopard.jpg",
+    creator: "Charles J. Sharp",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Leopard_panthera_pardus.jpg"
   },
   "tiger": {
-    src: "./assets/photos/tiger.jpg",
-    creator: "Saurish25",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    url: "https://commons.wikimedia.org/wiki/File:Panthera_tigris%2C_India%2C_2014.jpg"
+    src: "./assets/photos/refresh-tiger.jpg",
+    creator: "Koshy Koshy",
+    license: "CC BY 2.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+    url: "https://commons.wikimedia.org/wiki/File:Male_Tiger_Ranthambhore.jpg"
   },
   "cheetah": {
     src: "./assets/photos/cheetah.jpg",
@@ -181,13 +176,6 @@ export const photos = {
     license: "CC BY 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
     url: "https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus).jpg"
-  },
-  "puma": {
-    src: "./assets/photos/puma.jpg",
-    creator: "Johanna",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    url: "https://commons.wikimedia.org/wiki/File:Puma_concolor_in_captivity.jpeg"
   },
   "lynx": {
     src: "./assets/photos/lynx.jpg",
@@ -204,18 +192,11 @@ export const photos = {
     url: "https://commons.wikimedia.org/wiki/File:Orcas.jpg"
   },
   "dolphin": {
-    src: "./assets/photos/dolphin.jpg",
-    creator: "NOAA Photo Library",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    url: "https://commons.wikimedia.org/wiki/File:Anim1072_-_Flickr_-_NOAA_Photo_Library.jpg"
-  },
-  "blue-whale": {
-    src: "./assets/photos/blue-whale.jpg",
-    creator: "NOAA National Marine Fisheries Service",
-    license: "Public domain",
-    licenseUrl: "https://commons.wikimedia.org/wiki/Template:PD-USGov-NOAA",
-    url: "https://commons.wikimedia.org/wiki/File:Balaenoptera_musculus_NOAA.jpg"
+    src: "./assets/photos/refresh-dolphin.jpg",
+    creator: "Giles Laurent",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    url: "https://commons.wikimedia.org/wiki/File:010_Atlantic_bottlenose_dolphin_jumping_at_Pelican_point_Photo_by_Giles_Laurent.jpg"
   },
   "hippo": {
     src: "./assets/photos/hippo.jpg",
@@ -251,13 +232,6 @@ export const photos = {
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     url: "https://commons.wikimedia.org/wiki/File:Rotkohl_(Brassica_oleracea_convar).JPG"
-  },
-  "rice": {
-    src: "./assets/photos/rice.jpg",
-    creator: "Debdas Gain",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    url: "https://commons.wikimedia.org/wiki/File:Oryza_sativa_(Asian_rice)-_Plants.jpg"
   },
   "corn": {
     src: "./assets/photos/corn.jpg",
@@ -309,11 +283,11 @@ export const photos = {
     url: 'https://commons.wikimedia.org/wiki/File:Ginko_biloba_leaves.jpg',
   },
   'bracken': {
-    src: './assets/photos/bracken.jpg',
-    creator: 'Aethonatic',
-    license: 'CC0 1.0',
-    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_-_16_June_2025.jpg',
+    src: './assets/photos/refresh-bracken.jpg',
+    creator: 'Suntooooth',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_(northern_bracken_fern)_2024-06-25.jpg',
   },
   'liverwort': {
     src: './assets/photos/liverwort.jpg',
@@ -321,12 +295,5 @@ export const photos = {
     license: 'CC BY-SA 3.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     url: 'https://commons.wikimedia.org/wiki/File:Marchantia_polymorpha.jpg',
-  },
-  'jelly': {
-    src: './assets/photos/jelly.jpg',
-    creator: 'Avery Jensen',
-    license: 'CC BY-SA 4.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Baltic_Sea_Science_Center_9649_Aurelia_aurita_-_jellyfish.jpg',
   },
 };

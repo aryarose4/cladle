@@ -34,13 +34,6 @@ export const amphibianPhotos = {
     licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
     url: 'https://commons.wikimedia.org/wiki/File:RanaTemporaria.jpg',
   },
-  'amp-giant': {
-    src: './assets/photos/amp-giant.jpg',
-    creator: "Notafly",
-    license: 'CC BY-SA 3.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:AndriasJaponicus.JPG',
-  },
   'amp-hellbender': {
     src: './assets/photos/amp-hellbender.jpg',
     creator: "U.S. Geological Survey",

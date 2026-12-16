@@ -135,6 +135,10 @@ export function createBoard(surface, lines, items, callbacks) {
       image.src = entry.photo.src;
       image.alt = '';
       image.draggable = false;
+      if (entry.framing) {
+        if (entry.framing.position) image.style.objectPosition = entry.framing.position;
+        if (entry.framing.fit) image.style.objectFit = entry.framing.fit;
+      }
       const zoom = element('button', 'photo-zoom');
       zoom.type = 'button';
       zoom.setAttribute('aria-label', `Enlarge photo of ${entry.common}`);

@@ -14,11 +14,11 @@ export const crocodilianPhotos = {
     url: 'https://commons.wikimedia.org/wiki/File:Crocodylus_porosus_-_Daintree_River.jpg',
   },
   'narrow-caiman': {
-    src: './assets/photos/narrow-caiman.jpg',
-    creator: 'Bernard DUPONT',
-    license: 'CC BY-SA 2.0',
-    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
-    url: 'https://commons.wikimedia.org/wiki/File:Spectacled_Caiman_(Caiman_crocodilus)_(7087153127).jpg',
+    src: './assets/photos/refresh-caiman.jpg',
+    creator: 'gailhampshire',
+    license: 'CC BY 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Caiman_crocodilus._Spectacled_Caiman_(28288541767).jpg',
   },
   'narrow-tomistoma': {
     src: './assets/photos/narrow-tomistoma.jpg',
