@@ -33,6 +33,10 @@ for (const puzzle of deepTimePuzzles) {
 }
 
 let fossils = 0;
+for (const id of knownSpecies) {
+  checkImage(deepTimePhotos[id] || photos[id]);
+  assert(galleries[id] && galleries[id].length > 0, `Missing alternate image for ${id}`);
+}
 for (const [id, images] of Object.entries(galleries)) {
   assert(knownSpecies.has(id), id);
   const paths = new Set([(deepTimePhotos[id] || photos[id]).src]);
