@@ -8,7 +8,9 @@ const dinosaurs = dinosaurPuzzles.map(puzzle => ({
   species: puzzle.species.map(entry => ({ ...entry, extinct: true })),
 }));
 
-export const deepTimePuzzles = [...dinosaurs, ...extinctMammalPuzzles];
+export const deepTimePuzzles = dinosaurs
+  .flatMap((puzzle, index) => [puzzle, extinctMammalPuzzles[index]].filter(Boolean))
+  .concat(extinctMammalPuzzles.slice(dinosaurs.length));
 export const deepTimePhotos = { ...dinosaurPhotos, ...extinctMammalPhotos };
 export const deepTimeGalleries = { ...dinosaurGalleries, ...extinctMammalGalleries };
 export const deepTimeFraming = { ...dinosaurFraming, ...extinctMammalFraming };

@@ -193,7 +193,8 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
     if (entry.extinct) {
       const mark = element('span', 'extinct-mark', ' †');
       mark.title = 'Extinct';
-      mark.setAttribute('aria-label', 'Extinct');
+      mark.setAttribute('aria-hidden', 'true');
+      handle.setAttribute('aria-label', `${entry.common}, ${entry.scientific}, extinct`);
       title.append(mark);
     }
     name.append(title, element('i', '', entry.scientific));
