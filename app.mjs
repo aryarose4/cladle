@@ -266,7 +266,9 @@ function render() {
   $('feedback-key').hidden = !score || solution;
   $('edit-actions').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
-  $('reset').disabled = forest.every(tree => typeof tree === 'string');
+  const hasBranches = forest.some(Array.isArray);
+  $('untangle').disabled = !hasBranches;
+  $('reset').disabled = !hasBranches;
   $('submit').disabled = forest.length !== 1;
   $('submit').hidden = finished;
   $('result').hidden = !finished;
@@ -293,23 +295,31 @@ function renderHistory() {
   });
 }
 
-function edit(next, focus = next[0]) {
-  undoStack.push(forest);
+function edit(next, focus = next[0], nextPositions = positions) {
+  undoStack.push(nextPositions === positions ? { forest } : { forest, positions });
   forest = next;
+  positions = nextPositions;
   selection = null;
   $('status').textContent = '';
   save();
   render();
-  board.focus(focus);
+  if (focus !== null) board.focus(focus);
 }
 
 $('reset').addEventListener('click', () => edit(initialForest()));
+$('untangle').addEventListener('click', () => {
+  const next = board.untangle();
+  if (next) edit(forest, null, next);
+  $('status').textContent = next ? 'Branches untangled.' : 'The branches are already clear.';
+});
 $('tree-view-toggle').addEventListener('click', () => {
   showingSolution = !showingSolution;
   render();
 });
 $('undo').addEventListener('click', () => {
-  forest = undoStack.pop();
+  const previous = undoStack.pop();
+  forest = previous.forest;
+  if (previous.positions) positions = previous.positions;
   selection = null;
   save();
   render();

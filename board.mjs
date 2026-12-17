@@ -1,4 +1,6 @@
 import { cladeKey, leafIds, topologyKey } from './tree.mjs';
+import { bracketPoint, cardBoxes, layoutOverlaps } from './board-geometry.mjs';
+import { untangleCards } from './untangle.mjs';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const padding = 12;
@@ -65,17 +67,6 @@ function scrollDuringDrag(viewport, getPointer, update) {
   }
   frame = requestAnimationFrame(scroll);
   return () => cancelAnimationFrame(frame);
-}
-
-function bracketPoint(a, b, boxes, spacing) {
-  const y = (a.y + b.y) / 2;
-  let x = Math.min(a.x, b.x) - spacing;
-  // Keep the attachment dot clear of a card even when the branches cross behind it.
-  for (const box of boxes) {
-    if (y >= box.top - 10 && y <= box.bottom + 10
-        && x >= box.left - 10 && x <= box.right + 10) x = box.left - spacing;
-  }
-  return { x, y };
 }
 
 function treeDepth(tree) {
@@ -167,12 +158,53 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   function moveCard(id, x, y) {
     const layout = dimensions();
     const positionX = clamp(x, layout.margin, surface.clientWidth - layout.cardWidth - padding);
-    state.positions[id] = {
-      x: layout.extent ? clamp((positionX - layout.margin) / layout.extent, 0, 1) : 0,
-      extraX: Math.max(0, positionX - layout.margin - layout.extent),
-      y: clamp(y, padding, surface.clientHeight - layout.cardHeight - padding)
-    };
+    state.positions[id] = savedPosition(positionX, clamp(y, padding, surface.clientHeight - layout.cardHeight - padding), layout);
     draw(false);
+  }
+
+  function savedPosition(x, y, layout) {
+    return {
+      x: layout.extent ? clamp((x - layout.margin) / layout.extent, 0, 1) : 0,
+      extraX: Math.max(0, x - layout.margin - layout.extent),
+      y,
+    };
+  }
+
+  function untangle() {
+    const layout = dimensions();
+    const { cardWidth, cardHeight, branchWidth } = layout;
+    const points = new Map(state.roster.map(({ id }, index) => [id, cardPosition(id, index, layout)]));
+    function overlaps(forest, positions) {
+      const centers = new Map(Array.from(positions, ([id, point]) => [
+        id, { x: point.x, y: point.y + cardHeight / 2 },
+      ]));
+      return layoutOverlaps(forest, centers, cardWidth, cardHeight, branchWidth);
+    }
+    if (!overlaps(state.forest, points)) return null;
+
+    const rowGap = cardHeight + padding;
+    let ordered = untangleCards(Array.from(points.keys()), points, rowGap, padding);
+    if (overlaps(state.forest, ordered)) {
+      ordered = untangleCards(state.forest, points, rowGap, padding);
+      for (const tree of state.forest) {
+        if (typeof tree === 'string') continue;
+        const component = new Map(leafIds(tree).map(id => [id, ordered.get(id)]));
+        if (!overlaps([tree], component)) continue;
+        // Line up just this clade if its original x positions still cause crossings.
+        const xValues = Array.from(component.values(), point => point.x).sort((a, b) => a - b);
+        const x = xValues[Math.floor(xValues.length / 2)];
+        for (const point of component.values()) point.x = x;
+      }
+    }
+
+    const updated = Object.assign(Object.create(null), state.positions);
+    for (const [id, point] of ordered) {
+      const original = points.get(id);
+      if (point.x !== original.x || point.y !== original.y) {
+        updated[id] = savedPosition(point.x, point.y, layout);
+      }
+    }
+    return updated;
   }
 
   function makeCard(entry, index) {
@@ -416,10 +448,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
       card.querySelector('.card-move').disabled = state.finished;
     });
     lines.replaceChildren();
-    const boxes = Array.from(leafPoints.values(), ({ x, y }) => ({
-      left: x, right: x + layout.cardWidth,
-      top: y - layout.cardHeight / 2, bottom: y + layout.cardHeight / 2
-    })).sort((a, b) => b.left - a.left);
+    const boxes = cardBoxes(leafPoints, layout.cardWidth, layout.cardHeight);
     const dots = [];
     const labels = [];
     function trace(tree) {
@@ -481,6 +510,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   }).observe(viewport);
 
   return {
+    untangle,
     render(next) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;
