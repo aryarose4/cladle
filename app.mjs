@@ -7,6 +7,8 @@ import { connect, detach, disconnect } from './tree-edits.mjs';
 import { deepTimePhotos, deepTimeFraming } from './deep-time.mjs';
 import { galleries } from './galleries.mjs';
 import { cladeLabels } from './clade-labels.mjs';
+import { fullPhotos } from './full-photos.mjs';
+import { enablePhotoHover } from './photo-hover.mjs';
 
 const limit = 6;
 const dayLength = 86400000;
@@ -28,6 +30,7 @@ let practice = false;
 let key;
 const initialForest = () => puzzle.species.map(entry => entry.id);
 const $ = id => document.getElementById(id);
+const hidePhotoHover = enablePhotoHover($('board-items'), $('hover-preview'));
 let forest = [];
 let guesses = [];
 let undoStack = [];
@@ -78,8 +81,10 @@ const photoDialog = $('photo-dialog');
 let pressedBackdrop = false;
 let slides = [];
 let photoIndex = 0;
+let photoRequest = 0;
 
 function showPhoto(entry) {
+  hidePhotoHover();
   slides = entry.images.map(image => ({ species: entry, image }));
   photoIndex = 0;
   if (!slides.length) return;
@@ -89,10 +94,18 @@ function showPhoto(entry) {
 
 function renderPhoto() {
   const { species, image } = slides[photoIndex];
+  const request = ++photoRequest;
   $('photo-title').textContent = species.common;
   $('photo-scientific').textContent = species.scientific;
   $('photo-preview').alt = image.caption || `${image.kind} of ${species.common}`;
   $('photo-preview').src = image.src;
+  if (fullPhotos[image.src]) {
+    const detailedImage = new Image();
+    detailedImage.addEventListener('load', () => {
+      if (request === photoRequest && photoDialog.open) $('photo-preview').src = detailedImage.src;
+    });
+    detailedImage.src = fullPhotos[image.src];
+  }
   $('photo-detail').textContent = [`${photoIndex + 1} of ${slides.length}`, image.kind, image.caption]
     .filter(Boolean).join(' · ');
   $('photo-credit').replaceChildren(...mediaCredit(image));
@@ -122,7 +135,10 @@ photoDialog.addEventListener('click', event => {
 });
 photoDialog.addEventListener('close', () => {
   pressedBackdrop = false;
-  if (!photoDialog.open) $('photo-preview').removeAttribute('src');
+  if (!photoDialog.open) {
+    photoRequest++;
+    $('photo-preview').removeAttribute('src');
+  }
 });
 
 function joinTrees(source, target) {
@@ -345,6 +361,7 @@ const dateLabel = new Intl.DateTimeFormat('en', {
 }).format(now);
 
 function openPuzzle(nextPuzzle, isPractice) {
+  hidePhotoHover();
   puzzle = nextPuzzle;
   practice = isPractice;
   key = `cladle:v1:${day}:${puzzle.id}`;

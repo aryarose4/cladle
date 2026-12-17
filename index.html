@@ -28,7 +28,6 @@
         </select>
         <span id="date"></span>
       </p>
-      <p id="extinct-key" class="board-note" hidden>† Extinct species</p>
     </section>
       <section class="panel workspace" aria-labelledby="tree-title">
         <div class="tree-heading">
@@ -49,7 +48,10 @@
         </div>
         <div id="accessible-solution" class="visually-hidden" hidden></div>
         <div class="board-footer">
-          <p id="edit-note" class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card. On touch, double-tap the dot.</p>
+          <div class="board-notes">
+            <p id="edit-note" class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card.</p>
+            <p id="extinct-key" class="board-note" hidden>† Extinct species</p>
+          </div>
           <div class="board-zoom" role="group" aria-label="Board zoom">
             <button type="button" id="zoom-out" class="quiet" aria-label="Zoom out">−</button>
             <output id="zoom-value" aria-label="Board zoom level">100%</output>
@@ -82,6 +84,7 @@
     </details>
     <noscript>Enable JavaScript to play Cladle.</noscript>
   </main>
+  <div id="hover-preview" class="photo-hover" aria-hidden="true" hidden><img alt=""></div>
   <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
     <figure>
       <div class="photo-slide">
@@ -103,14 +106,10 @@
   <dialog id="help" aria-labelledby="help-title">
     <h2 id="help-title">How to play</h2>
     <ol>
-      <li>Standard uses broadly familiar species. Expert adds less familiar species and close-relative puzzles. Both modes can include extinct species.</li>
-      <li>Drag species cards to rearrange them. You can also focus a card and move it with the arrow keys.</li>
-      <li>Zoom out for more room to arrange the cards. Open a card image and use the gallery arrows to see more images of that species.</li>
-      <li>Drag from one card or bracket dot to another. Drop onto a dot inside an existing clade to insert a branch there.</li>
-      <li>Double-click or double-tap a bracket dot to remove the bracket. Do the same on a connected card’s dot to detach that card. With a keyboard, use Enter or Space on two dots to connect them and Delete to remove a connection.</li>
-      <li>Submit your tree. Each marked branch contains exactly the same set of species as a branch in the answer.</li>
+      <li>Drag between card or bracket dots to connect them.</li>
+      <li>Double-click a bracket to delete it or a card’s dot to detach the card.</li>
+      <li>Submit your tree. <strong>Green</strong> means the group and all its splits are correct. <strong>Yellow</strong> means the group has the right species, with some splits still to fix.</li>
     </ol>
-    <p>You have six attempts. The order of branches is interchangeable. A new puzzle starts at midnight UTC.</p>
     <form method="dialog"><button>Play</button></form>
   </dialog>
 </body>

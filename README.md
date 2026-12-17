@@ -20,7 +20,7 @@ With a keyboard, use the arrow keys to move a focused card. Activate two dots wi
 
 Zoom out with the buttons at the bottom right to reveal more space to arrange the cards. Scroll the view to reach cards outside the visible area when you zoom back in.
 
-Use a card's magnifying glass to open its image gallery. It appears when you hover or focus the card and stays visible on touchscreens. For species with multiple images, use the arrow buttons or arrow keys to browse them. Click outside the image or press Escape to close it.
+Hover over a card for half a second to preview a larger image, or use its magnifying glass to open the full gallery. The magnifying glass also appears on keyboard focus and touchscreens. The gallery loads a higher-resolution image when one is available. For species with multiple images, use the gallery arrows to browse them.
 
 **Standard** uses broadly familiar species across several families. **Expert** adds less familiar species, close relatives within a family or genus, and several all-bird rounds. Both modes can include extinct species, which use a dagger on their cards and licensed reconstructions in place of photographs. Their galleries may include fossil photographs. Each mode has its own daily puzzle and saved progress.
 
