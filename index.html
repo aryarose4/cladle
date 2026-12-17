@@ -38,7 +38,7 @@
             <button type="button" id="tree-view-toggle" class="quiet" aria-controls="tree-viewport" hidden>Show My Arrangement</button>
           </div>
         </div>
-        <p id="instructions">Drag from one dot to another to connect them.</p>
+        <p id="instructions">Drag between dots to connect species.  Double-click to detach</p>
         <div id="tree-viewport" class="tree-viewport" aria-label="Tree view" role="region" tabindex="0">
           <div id="tree-stage" class="tree-stage">
             <div id="tree-board" class="tree-board" aria-label="Tree board" role="group">
@@ -50,7 +50,6 @@
         <div id="accessible-solution" class="visually-hidden" hidden></div>
         <div class="board-footer">
           <div class="board-notes">
-            <p id="edit-note" class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card.</p>
             <p id="extinct-key" class="board-note" hidden>† Extinct species</p>
           </div>
           <div class="board-zoom" role="group" aria-label="Board zoom">
@@ -79,10 +78,10 @@
           <div id="guesses"></div>
         </section>
       </section>
-    <details id="credits" hidden>
-      <summary>Image credits</summary>
+    <section id="credits" hidden aria-labelledby="credits-title">
+      <h3 id="credits-title">Image credits</h3>
       <ul id="credit-list"></ul>
-    </details>
+    </section>
     <noscript>Enable JavaScript to play Cladle.</noscript>
   </main>
   <div id="hover-preview" class="photo-hover" aria-hidden="true" hidden><img alt=""></div>

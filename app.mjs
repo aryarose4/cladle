@@ -198,12 +198,11 @@ function mediaCredit(image, label = 'Image source') {
 function renderCredits() {
   $('credit-list').replaceChildren();
   for (const entry of roster) {
-    for (const image of entry.images) {
-      const credit = node('li');
-      const label = entry.images.length === 1 ? entry.common : `${entry.common} · ${image.caption || image.kind}`;
-      credit.append(...mediaCredit(image, label));
-      $('credit-list').append(credit);
-    }
+    const image = entry.images[0];
+    const credit = node('li');
+    const label = entry.images.length === 1 ? entry.common : `${entry.common} · ${image.caption || image.kind}`;
+    credit.append(...mediaCredit(image, label));
+    $('credit-list').append(credit);
   }
   $('credits').hidden = !$('credit-list').childElementCount;
 }
@@ -248,10 +247,8 @@ function render() {
   const finished = won(score) || guesses.length === limit;
   const solution = finished && showingSolution;
   $('attempts').textContent = `${guesses.length} / ${limit} attempts`;
-  let instructions = 'Drag from one dot to another to connect them.';
+  let instructions = 'Drag between dots to connect species.  Double-click to detach';
   if (finished) instructions = solution ? 'Solution' : 'Your final arrangement';
-  else if (selection !== null) instructions = 'Activate another dot to connect it.';
-  else if (forest.length === 1) instructions = 'Submit your tree or drag between dots to revise its branches.';
   $('instructions').textContent = instructions;
   const feedback = solution ? new Map() : retainedFeedback(forest, guesses, puzzle.answer);
   const viewport = $('tree-viewport');
@@ -267,7 +264,6 @@ function render() {
   accessibleSolution.hidden = !solution;
   accessibleSolution.replaceChildren();
   if (solution) accessibleSolution.append(diagram(puzzle.answer, null, solutionLabels));
-  $('edit-note').hidden = finished;
   $('feedback-key').hidden = !score || solution;
   $('edit-actions').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
@@ -426,7 +422,6 @@ function openPuzzle(nextPuzzle, isPractice) {
   $('extinct-key').hidden = !roster.some(entry => entry.extinct);
   $('date').textContent = practice ? 'Practice' : displayDate(selectedDate);
   $('status').textContent = '';
-  $('credits').open = false;
   const shareText = $('share-text');
   if (shareText) shareText.remove();
   renderCredits();
