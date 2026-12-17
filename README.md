@@ -20,7 +20,7 @@ New connections can nudge nearby cards to clear overlaps and crossings. The layo
 
 With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a dot to remove its connection.
 
-Scroll the wheel, pinch, or use the buttons in the lower-right corner to zoom. Drag the grid to pan. With the board focused, the arrow keys pan and `+` and `−` zoom.
+Scroll the wheel, pinch, or use the buttons in the lower-right corner to zoom. Drag the grid to pan. The cards start near the center of the board. Zoom all the way out to see its boundary. With the board focused, the arrow keys pan and `+` and `−` zoom.
 
 Hover over a card for half a second to preview a larger image, or use its magnifying glass to open the full gallery. The magnifying glass also appears on keyboard focus and touchscreens. The gallery loads a higher-resolution image when one is available. For species with multiple images, use the gallery arrows to browse them.
 

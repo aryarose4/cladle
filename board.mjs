@@ -61,8 +61,10 @@ function panDuringDrag(viewport, camera, getPointer, update) {
     const dx = edgeStep(clientX, bounds.left, bounds.right);
     const dy = edgeStep(clientY, Math.max(0, bounds.top), Math.min(window.innerHeight, bounds.bottom));
     if (dx || dy) {
+      const before = camera.get();
       camera.translate(-dx, -dy);
-      update();
+      const after = camera.get();
+      if (before.x !== after.x || before.y !== after.y) update();
     }
     frame = requestAnimationFrame(step);
   }
@@ -88,6 +90,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   let finishCardDrag;
   let animation;
   let bounds;
+  let world;
   const camera = createCamera(viewport, surface, {
     editing: () => Boolean(connection || finishCardDrag),
     interrupt() {
@@ -97,6 +100,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       overview = false;
     },
     changed: callbacks.zoomed,
+    world: () => world,
   });
 
   function dimensions() {
@@ -112,7 +116,14 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const { radiusX, radiusY } = ringRadii(ringPoints, preferredX, cardWidth, cardHeight);
     const width = state.solution ? visibleWidth : Math.max(visibleWidth, 2 * radiusX + cardWidth + 2 * margin);
     const extent = Math.max(1, width - cardWidth - 2 * margin);
-    return { width, cardWidth, cardHeight, branchWidth, margin, extent, radiusX, radiusY };
+    const size = cardWidth * 100;
+    const origin = size / 2 - width / 2;
+    const originY = size / 2 - radiusY - cardHeight / 2 - padding;
+    return {
+      width, cardWidth, cardHeight, branchWidth, margin, extent, radiusX, radiusY, origin, originY,
+      world: { left: 0, top: 0, right: size, bottom: size },
+      minX: margin, minY: padding, maxX: size - cardWidth - padding, maxY: size - cardHeight - padding,
+    };
   }
 
   function initialPosition(index, layout) {
@@ -123,22 +134,24 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   function cardPosition(id, index, layout = dimensions()) {
     const point = state.positions[id] || initialPosition(index, layout);
     return {
-      x: layout.margin + point.x * layout.extent + (point.extraX || 0),
-      y: Math.max(padding, point.y),
+      x: clamp(layout.origin + layout.margin + point.x * layout.extent + (point.extraX || 0), layout.minX, layout.maxX),
+      y: clamp(layout.originY + point.y, layout.minY, layout.maxY),
     };
   }
 
   function moveCard(id, x, y) {
     const layout = dimensions();
-    state.positions[id] = savedPosition(Math.max(x, layout.margin), Math.max(y, padding), layout, true);
+    state.positions[id] = savedPosition(x, y, layout, true);
     draw(false);
   }
 
   function savedPosition(x, y, layout, manual = false) {
+    const localX = clamp(x, layout.minX, layout.maxX) - layout.origin - layout.margin;
+    const fraction = clamp(localX / layout.extent, 0, 1);
     return {
-      x: layout.extent ? clamp((x - layout.margin) / layout.extent, 0, 1) : 0,
-      extraX: Math.max(0, x - layout.margin - layout.extent),
-      y,
+      x: fraction,
+      extraX: localX - fraction * layout.extent,
+      y: clamp(y, layout.minY, layout.maxY) - layout.originY,
       manual,
     };
   }
@@ -147,7 +160,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const layout = dimensions();
     const points = cardPositions(layout);
     const manualIds = new Set(Object.keys(state.positions).filter(id => state.positions[id].manual));
-    const arranged = arrangeConnection(branch, points, manualIds, { ...layout, minX: layout.margin, minY: padding, forest });
+    const arranged = arrangeConnection(branch, points, manualIds, { ...layout, forest });
     let updated = state.positions;
     arranged.forEach((point, id) => {
       const previous = points.get(id);
@@ -171,8 +184,9 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     if (!overlaps(state.forest, points)) return null;
 
     const rowGap = cardHeight + 8;
-    let ordered = untangleCards(Array.from(points.keys()), points, rowGap, padding);
-    const cladeLayout = untangleCards(state.forest, points, rowGap, padding);
+    const top = clamp(bounds.top, layout.minY, layout.maxY - (points.size - 1) * rowGap);
+    let ordered = untangleCards(Array.from(points.keys()), points, rowGap, top, layout.maxY);
+    const cladeLayout = untangleCards(state.forest, points, rowGap, top, layout.maxY);
     if (overlaps(state.forest, ordered)) {
       ordered = cladeLayout;
       for (const tree of state.forest) {
@@ -191,7 +205,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const rightX = leftX + cardWidth + 8;
     const staggered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, {
       x: index % 2 ? rightX : leftX,
-      y: padding + index * cardHeight * 0.64,
+      y: top + index * cardHeight * 0.64,
     }]));
     function fittedScale(candidate) {
       const entries = Array.from(candidate.values());
@@ -209,14 +223,18 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       ordered = staggered;
     } else if (tangled) {
       const x = Math.max(layout.margin, centerX);
-      ordered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, { x, y: padding + index * rowGap }]));
+      ordered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, { x, y: top + index * rowGap }]));
     }
 
+    const xs = Array.from(ordered.values(), point => point.x);
+    const ys = Array.from(ordered.values(), point => point.y);
+    const dx = clamp(0, layout.minX - Math.min(...xs), layout.maxX - Math.max(...xs));
+    const dy = clamp(0, layout.minY - Math.min(...ys), layout.maxY - Math.max(...ys));
     const updated = Object.assign(Object.create(null), state.positions);
     for (const [id, point] of ordered) {
       const original = points.get(id);
-      if (point.x !== original.x || point.y !== original.y) {
-        updated[id] = savedPosition(point.x, point.y, layout, state.positions[id] && state.positions[id].manual);
+      if (point.x + dx !== original.x || point.y + dy !== original.y) {
+        updated[id] = savedPosition(point.x + dx, point.y + dy, layout, state.positions[id] && state.positions[id].manual);
       }
     }
     return updated;
@@ -237,10 +255,13 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const root = state.forest[0];
     const depth = treeDepth(root);
     const diagramWidth = Math.min(layout.width, layout.cardWidth + 2 * padding + depth * 96);
-    const x = (layout.width + diagramWidth) / 2 - layout.cardWidth - padding;
+    const x = layout.origin + (layout.width + diagramWidth) / 2 - layout.cardWidth - padding;
+    const ids = leafIds(root);
+    const rowHeight = layout.cardHeight + 26;
+    const y = (layout.world.bottom - (ids.length - 1) * rowHeight - layout.cardHeight) / 2;
     return {
       branchWidth: (diagramWidth - layout.cardWidth - 2 * padding) / depth,
-      positions: new Map(leafIds(root).map((id, index) => [id, { x, y: padding + index * (layout.cardHeight + 26) }])),
+      positions: new Map(ids.map((id, index) => [id, { x, y: y + index * rowHeight }])),
     };
   }
 
@@ -468,6 +489,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     clearConnection();
     surface.toggleAttribute('data-solution', state.solution);
     const layout = dimensions();
+    world = layout.world;
     const solution = state.solution ? solutionLayout(layout) : null;
     const positions = preview || (solution ? solution.positions : cardPositions(layout));
     bounds = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
@@ -537,8 +559,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         }));
       });
     }
-    surface.style.width = `${Math.max(layout.width, bounds.right + padding)}px`;
-    surface.style.height = `${bounds.bottom + padding}px`;
+    surface.style.width = `${layout.world.right}px`;
+    surface.style.height = `${layout.world.bottom}px`;
     if (preview) {
       const points = new Map(leafPoints);
       dots.forEach(point => points.set(point.tree, point));
@@ -561,7 +583,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     for (const { name, x, y } of labels) {
       const label = element('span', 'clade-label', name);
       place(label, x + 7, y);
-      label.style.maxWidth = `${layout.width - x - 10}px`;
+      label.style.maxWidth = `${layout.origin + layout.width - x - 10}px`;
       controls.append(label);
     }
     if (state.finished) return;

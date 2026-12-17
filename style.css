@@ -77,14 +77,7 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
   overflow: clip;
   border-radius: .4rem;
   box-shadow: inset 0 0 0 1px var(--line);
-  background-color: var(--board);
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-subdivision) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-subdivision) 1px, transparent 1px);
-  background-size: var(--grid-step, 30px) var(--grid-step, 30px), var(--grid-step, 30px) var(--grid-step, 30px),
-    var(--grid-half-step, 15px) var(--grid-half-step, 15px), var(--grid-half-step, 15px) var(--grid-half-step, 15px);
-  background-position: var(--grid-x, 0px) var(--grid-y, 0px);
+  background: var(--surface);
   container-type: inline-size;
   cursor: grab;
   touch-action: none;
@@ -92,6 +85,23 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 }
 .tree-viewport.panning { cursor: grabbing; }
 .tree-stage { position: absolute; inset: 0; }
+.tree-stage::before {
+  content: '';
+  position: absolute;
+  left: var(--grid-x, 0px);
+  top: var(--grid-y, 0px);
+  width: var(--world-size, 0px);
+  height: var(--world-size, 0px);
+  box-shadow: inset 0 0 0 1px var(--control-line);
+  pointer-events: none;
+  background-color: var(--board);
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-subdivision) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-subdivision) 1px, transparent 1px);
+  background-size: var(--grid-step, 30px) var(--grid-step, 30px), var(--grid-step, 30px) var(--grid-step, 30px),
+    var(--grid-half-step, 15px) var(--grid-half-step, 15px), var(--grid-half-step, 15px) var(--grid-half-step, 15px);
+}
 .tree-board { position: absolute; top: 0; left: 0; transform-origin: top left; }
 .tree-lines, #board-items { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .tree-lines { overflow: visible; }

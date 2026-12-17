@@ -1,7 +1,7 @@
 import { leafIds } from './tree.mjs';
 
 /** Minimize order inversions subject to contiguous clades, then fit vertical positions. */
-export function untangleCards(forest, points, rowGap, top) {
+export function untangleCards(forest, points, rowGap, top, bottom = Infinity) {
   const ids = forest.flatMap(leafIds);
   ids.sort((a, b) => points.get(a).y - points.get(b).y ||
     points.get(a).x - points.get(b).x || (a < b ? -1 : a > b ? 1 : 0));
@@ -62,11 +62,13 @@ export function untangleCards(forest, points, rowGap, top) {
     }
   });
   const result = new Map();
+  const maxOffset = bottom - (order.length - 1) * rowGap;
   let i = 0;
   blocks.forEach(block => {
     for (let j = 0; j < block.count; j++, i++) {
       const id = order[i];
-      result.set(id, {x: points.get(id).x, y: Math.max(top, block.sum / block.count) + i * rowGap});
+      const offset = Math.max(top, Math.min(maxOffset, block.sum / block.count));
+      result.set(id, {x: points.get(id).x, y: offset + i * rowGap});
     }
   });
   return result;

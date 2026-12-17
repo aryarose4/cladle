@@ -490,7 +490,7 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
               positions[id] = {
                 x: point.x,
                 y: point.y,
-                extraX: Number.isFinite(point.extraX) && point.extraX > 0 ? point.extraX : 0,
+                extraX: Number.isFinite(point.extraX) ? point.extraX : 0,
                 manual: point.manual !== false,
               };
             }

@@ -39,6 +39,9 @@ const compact = new Map([['a', {x: 8, y: 0}], ['b', {x: 9, y: 2}]]);
 assert.deepStrictEqual(Array.from(untangleCards([['a','b']], compact, 10, -100).values()).map(p => p.y), [-4, 6]);
 assert.deepStrictEqual(Array.from(untangleCards([['a','b']], compact, 10, 5).values()).map(p => p.y), [5, 15]);
 assert.deepStrictEqual(untangleCards([], new Map(), 20, 0), new Map());
+const bottomEdge = new Map([['a', { x: 100, y: 851 }], ['b', { x: 100, y: 853 }]]);
+assert.deepStrictEqual(Array.from(untangleCards([['a', 'b']], bottomEdge, 30, 0, 860).values())
+  .map(point => point.y), [830, 860]);
 
 const branchPoints = order => new Map(order.map((id, i) => [id, { x: 100, y: 20 + i * 24 }]));
 assert(layoutOverlaps(forest, branchPoints(['a', 'e', 'c', 'f', 'b', 'd']), 18, 18, 12));

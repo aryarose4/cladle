@@ -1,20 +1,44 @@
-const minScale = 0.15;
 const maxScale = 3.2;
 const gridStep = 30;
+const gutter = 16;
 
 export function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-export function createCamera(viewport, surface, { editing, interrupt, changed }) {
+export function createCamera(viewport, surface, { editing, interrupt, changed, world }) {
   const zoomControls = viewport.querySelector('.board-zoom');
   const pointers = new Map();
   let panPointer;
   let pinching = false;
   let view = { x: 0, y: 0, scale: 1 };
 
+  function minimumScale(bounds = world()) {
+    if (!bounds) return 0.15;
+    return Math.max(0.01, Math.min(1,
+      (viewport.clientWidth - 2 * gutter) / (bounds.right - bounds.left),
+      (zoomControls.offsetTop - 2 * gutter) / (bounds.bottom - bounds.top)));
+  }
+
+  function constrainOffset(offset, worldSize, viewportSize) {
+    if (worldSize <= viewportSize) return (viewportSize - worldSize) / 2;
+    return clamp(offset, viewportSize - worldSize, 0);
+  }
+
   function set(next) {
-    view = next;
+    const bounds = world();
+    const minimum = minimumScale(bounds);
+    const actualScale = clamp(next.scale, minimum, maxScale);
+    if (bounds) {
+      const width = bounds.right * actualScale;
+      const height = bounds.bottom * actualScale;
+      view = {
+        x: constrainOffset(next.x, width, viewport.clientWidth),
+        y: constrainOffset(next.y, height, viewport.clientHeight),
+        scale: actualScale,
+      };
+      viewport.style.setProperty('--world-size', `${width}px`);
+    } else view = next;
     const { x, y, scale } = view;
     surface.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
     const spacing = gridStep * scale / 2 ** Math.floor(Math.log2(scale));
@@ -24,7 +48,7 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
     grid.setProperty('--grid-step', `${spacing}px`);
     grid.setProperty('--grid-half-step', `${spacing / 2}px`);
     grid.setProperty('--grid-fade', (spacing - gridStep) / gridStep);
-    changed(scale <= minScale, scale >= maxScale);
+    changed(scale <= minimum, scale >= maxScale);
   }
 
   function translate(dx, dy) {
@@ -42,7 +66,7 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
   }
 
   function zoom(factor, from, to = from) {
-    const scale = clamp(view.scale * factor, minScale, maxScale);
+    const scale = clamp(view.scale * factor, minimumScale(), maxScale);
     const ratio = scale / view.scale;
     set({ x: to.x - (from.x - view.x) * ratio, y: to.y - (from.y - view.y) * ratio, scale });
   }
@@ -53,11 +77,10 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
   }
 
   function fit(bounds, max = 1) {
-    const gutter = 16;
     const height = zoomControls.offsetTop;
     const scale = clamp(Math.min(max,
       (viewport.clientWidth - 2 * gutter) / (bounds.right - bounds.left),
-      (height - 2 * gutter) / (bounds.bottom - bounds.top)), minScale, maxScale);
+      (height - 2 * gutter) / (bounds.bottom - bounds.top)), minimumScale(), maxScale);
     return {
       x: (viewport.clientWidth - (bounds.left + bounds.right) * scale) / 2,
       y: (height - (bounds.top + bounds.bottom) * scale) / 2,
