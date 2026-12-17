@@ -137,7 +137,7 @@ const expert = [
       ['Anura', 'amp-firebelly', ['Hyloidea', 'amp-toad', 'amp-treefrog']]]],
   ['two-toed-and-three-toed', 'Sloths and elephants across deep time', [sloth, placental, elephant],
     'The giant ground sloth shares a more recent ancestor with the brown-throated sloth than with Hoffmann’s two-toed sloth. On the other branch, the woolly mammoth and Asian elephant share a more recent ancestor with each other than either does with the manatee.',
-    [null, ['Tethytheria', 'mammal-manatee', ['Elephantidae', 'mammal-asian-elephant', 'dt-mammal-woolly']],
+    [null, ['Paenungulata', 'mammal-manatee', ['Elephantidae', 'mammal-asian-elephant', 'dt-mammal-woolly']],
       ['Pilosa', 'dt-mammal-giant-anteater',
         ['Folivora', 'dt-mammal-hoffmann-sloth', ['Megatherioidea', 'dt-mammal-brown-throated-sloth', 'dt-mammal-megatherium']]]]],
   ['duck-shorebird', 'Two routes to a life near water', [bird, currentWaterfowl, shorebird],
