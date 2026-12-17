@@ -60,6 +60,8 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .panel h2 { font-size: 1.2rem; }
 .workspace { min-width: 0; }
 .tree-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.tree-heading-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: .4rem .75rem; }
+.tree-heading-actions button { padding: .3rem .55rem; font-size: .875rem; }
 .attempts { color: var(--muted); font-variant-numeric: tabular-nums; }
 .tree-viewport { position: relative; width: 100%; overflow: auto; background: var(--board); border-radius: .4rem; container-type: inline-size; }
 .tree-stage { position: relative; overflow: hidden; }
@@ -84,6 +86,7 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .card-move { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 5px; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--control-line); border-radius: .4rem; touch-action: none; cursor: grab; user-select: none; }
 .tree-card:active { z-index: 1; }
 .card-move:active { cursor: grabbing; }
+.card-move:disabled { opacity: 1; cursor: default; }
 .photo-zoom { position: absolute; top: 8px; right: 8px; width: 27px; height: 27px; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--ink); opacity: 0; pointer-events: none; }
 .photo-zoom svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .tree-card:hover .photo-zoom, .tree-card:focus-within .photo-zoom { opacity: 1; pointer-events: auto; }
@@ -96,6 +99,22 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .species-photo { flex: none; width: 100%; height: 72px; object-fit: cover; border-radius: .25rem; }
 .card-name, .tree-card i { display: block; font-size: 12px; line-height: 1.12; overflow-wrap: anywhere; }
 .tree-card i { color: var(--muted); font-weight: 400; }
+[data-solution] .tree-card { width: 168px; height: 76px; }
+[data-solution] .card-move { flex-direction: row; align-items: center; gap: .45rem; }
+[data-solution] .species-photo { width: 54px; height: 54px; }
+[data-solution] .photo-zoom { top: 8px; left: 34px; right: auto; width: 22px; height: 22px; }
+.clade-label {
+  position: absolute;
+  transform: translateY(-50%);
+  padding: 0 .2rem;
+  border-radius: .2rem;
+  background: var(--board);
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
 .extinct-mark { color: var(--muted); }
 .tree-port { position: absolute; display: grid; place-items: center; width: 25px; height: 25px; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); touch-action: none; cursor: crosshair; }
 .tree-port::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--branch); pointer-events: none; }
@@ -106,6 +125,9 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
   .card-move { gap: 3px; padding: 4px; }
   .species-photo { height: 55px; }
   .card-name, .tree-card i { font-size: 11px; }
+  [data-solution] .tree-card { width: 122px; height: 64px; }
+  [data-solution] .species-photo { width: 40px; height: 44px; }
+  [data-solution] .photo-zoom { left: 22px; }
 }
 .branch { position: relative; }
 .branches { list-style: none; margin: 0; padding: 0 0 0 .8rem; line-height: 1.4; }
@@ -120,7 +142,7 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 #status { margin: .65rem 0 0; font-weight: 600; }
 #status:empty { display: none; }
 #result, #history { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
-#solution { margin-bottom: .8rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #sources { padding-left: 1.2rem; }
 #share { display: block; margin-top: .75rem; }
 .share-text { width: 100%; min-height: 8rem; margin-top: .65rem; font: inherit; }

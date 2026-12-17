@@ -78,6 +78,10 @@ function bracketPoint(a, b, boxes, spacing) {
   return { x, y };
 }
 
+function treeDepth(tree) {
+  return Array.isArray(tree) ? 1 + Math.max(...tree.map(treeDepth)) : 0;
+}
+
 export function createBoard({ viewport, stage, surface, lines, items }, callbacks) {
   const cards = new Map();
   const controls = element('div', 'board-controls');
@@ -91,19 +95,23 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   let baseHeight = 0;
   let extraWidth = 0;
   let extraHeight = 0;
+  let solutionHeight = 0;
+  let viewScroll = {};
 
   function sizeView(layout) {
     const width = viewport.offsetWidth;
     const visibleWidth = Math.ceil(width / Math.min(scale, 1));
     const visibleHeight = Math.ceil(baseHeight / Math.min(scale, 1));
-    extraWidth = Math.max(extraWidth, visibleWidth - width);
-    extraHeight = Math.max(extraHeight, visibleHeight - baseHeight);
-    for (const position of Object.values(state.positions)) {
-      extraWidth = Math.max(extraWidth, position.extraX || 0);
-      extraHeight = Math.max(extraHeight, position.y + layout.cardHeight + padding + 2 - baseHeight);
+    if (!state.solution) {
+      extraWidth = Math.max(extraWidth, visibleWidth - width);
+      extraHeight = Math.max(extraHeight, visibleHeight - baseHeight);
+      for (const position of Object.values(state.positions)) {
+        extraWidth = Math.max(extraWidth, position.extraX || 0);
+        extraHeight = Math.max(extraHeight, position.y + layout.cardHeight + padding + 2 - baseHeight);
+      }
     }
-    const worldWidth = width + extraWidth;
-    const worldHeight = baseHeight + extraHeight;
+    const worldWidth = state.solution ? visibleWidth : width + extraWidth;
+    const worldHeight = state.solution ? Math.max(visibleHeight, solutionHeight) : baseHeight + extraHeight;
     surface.style.width = `${worldWidth}px`;
     surface.style.height = `${worldHeight}px`;
     surface.style.transform = `scale(${scale})`;
@@ -129,7 +137,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
     const radiusX = Math.min(225 + Math.max(0, ringPoints.length - 6) * 20, extent / 2);
     const radiusY = ringRadius(ringPoints, radiusX, cardWidth, cardHeight);
     const crowded = compact || radiusY > 395;
-    return { cardWidth, cardHeight, branchWidth, margin, extent, crowded, radiusX, radiusY, twoColumns: extent >= cardWidth + 8 };
+    return { width, cardWidth, cardHeight, branchWidth, margin, extent, crowded, radiusX, radiusY, twoColumns: extent >= cardWidth + 8 };
   }
 
   function initialPosition(index, layout) {
@@ -216,7 +224,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
       moveCard(entry.id, drag.point.x + cursor.x - drag.origin.x, drag.point.y + cursor.y - drag.origin.y);
     }
     handle.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || drag) return;
+      if (state.finished || !event.isPrimary || event.button !== 0 || drag) return;
       const point = cardPosition(entry.id, index);
       drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, origin: boardPoint(event) };
       handle.setPointerCapture(event.pointerId);
@@ -245,6 +253,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
     handle.addEventListener('pointercancel', release);
     handle.addEventListener('lostpointercapture', release);
     handle.addEventListener('keydown', event => {
+      if (state.finished) return;
       const directions = { ArrowUp: [0, -16], ArrowDown: [0, 16], ArrowLeft: [-16, 0], ArrowRight: [16, 0] };
       const direction = directions[event.key];
       if (!direction) return;
@@ -373,19 +382,38 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   function draw(updateControls = true) {
     if (!state) return;
     clearConnection();
+    surface.toggleAttribute('data-solution', state.solution);
     const layout = dimensions();
     const count = state.roster.length;
     const rows = layout.twoColumns ? Math.ceil(count / 2) : count;
     baseHeight = Math.ceil(layout.crowded
       ? rows * (layout.cardHeight + 12) + (layout.twoColumns ? 48 : 16)
       : 2 * layout.radiusY + layout.cardHeight + 2 * padding);
+    const solutionRows = new Map();
+    const rowSpacing = layout.cardHeight + 30;
+    let solutionX;
+    let solutionBranchWidth;
+    if (state.solution) {
+      const root = state.forest[0];
+      const depth = treeDepth(root);
+      const diagramWidth = Math.min(layout.width, layout.cardWidth + 2 * padding + depth * 96);
+      solutionBranchWidth = (diagramWidth - layout.cardWidth - 2 * padding) / depth;
+      solutionX = (layout.width + diagramWidth) / 2 - layout.cardWidth - padding;
+      leafIds(root).forEach((id, index) => solutionRows.set(id, padding + index * rowSpacing));
+      solutionHeight = 2 * padding + count * rowSpacing - 30 + 2;
+      baseHeight = Math.min(solutionHeight, 660);
+    }
     sizeView(layout);
     const leafPoints = new Map();
     state.roster.forEach((entry, index) => {
       const card = cards.get(entry.id);
-      const point = cardPosition(entry.id, index, layout);
+      const point = state.solution
+        ? { x: solutionX, y: solutionRows.get(entry.id) }
+        : cardPosition(entry.id, index, layout);
       place(card, point.x, point.y);
-      leafPoints.set(entry.id, { x: point.x, y: point.y + layout.cardHeight / 2 });
+      const y = point.y + layout.cardHeight / 2;
+      leafPoints.set(entry.id, { x: point.x, y, firstY: y, lastY: y });
+      card.querySelector('.card-move').disabled = state.finished;
     });
     lines.replaceChildren();
     const boxes = Array.from(leafPoints.values(), ({ x, y }) => ({
@@ -393,11 +421,14 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
       top: y - layout.cardHeight / 2, bottom: y + layout.cardHeight / 2
     })).sort((a, b) => b.left - a.left);
     const dots = [];
+    const labels = [];
     function trace(tree) {
       if (typeof tree === 'string') return leafPoints.get(tree);
       const [a, b] = tree.map(trace);
-      const point = bracketPoint(a, b, boxes, layout.branchWidth);
-      const mark = state.feedback.get(topologyKey(tree));
+      const point = state.solution
+        ? { x: Math.min(a.x, b.x) - solutionBranchWidth, y: (a.lastY + b.firstY) / 2, firstY: a.firstY, lastY: b.lastY }
+        : bracketPoint(a, b, boxes, layout.branchWidth);
+      const mark = !state.solution && state.feedback.get(topologyKey(tree));
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
       const bracket = svgElement('path', {
@@ -413,6 +444,8 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
       }
       if (state.finished) {
         lines.append(svgElement('circle', { class: 'tree-dot', cx: point.x, cy: point.y, r: 4 }));
+        const name = state.solution && state.labels.get(cladeKey(tree));
+        if (name) labels.push({ name, ...point });
       } else dots.push({ tree, ...point, mark });
       return point;
     }
@@ -426,6 +459,14 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
     dotTrees.clear();
     lastTap = null;
     controls.hidden = false;
+    if (state.solution) controls.setAttribute('aria-hidden', 'true');
+    else controls.removeAttribute('aria-hidden');
+    for (const { name, x, y } of labels) {
+      const label = element('span', 'clade-label', name);
+      place(label, x + 7, y);
+      label.style.maxWidth = `${layout.width - x - 10}px`;
+      controls.append(label);
+    }
     if (state.finished) return;
 
     leafPoints.forEach((point, tree) => addDot({ tree, ...point }));
@@ -442,8 +483,11 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   return {
     render(next) {
       const changedRoster = !state || state.roster !== next.roster;
+      const changedView = !changedRoster && state.solution !== next.solution;
+      if (changedView) viewScroll[Number(state.solution)] = [viewport.scrollLeft / scale, viewport.scrollTop / scale];
       state = next;
       if (changedRoster) {
+        viewScroll = {};
         extraWidth = 0;
         extraHeight = 0;
         ringPoints = state.roster.map((_, i) => {
@@ -459,9 +503,10 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
         });
       }
       draw();
-      if (changedRoster) {
-        viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
-        viewport.scrollTop = 0;
+      if (changedRoster || changedView) {
+        const previous = viewScroll[Number(state.solution)];
+        viewport.scrollLeft = previous ? previous[0] * scale : state.solution ? 0 : (viewport.scrollWidth - viewport.clientWidth) / 2;
+        viewport.scrollTop = previous ? previous[1] * scale : 0;
       }
     },
     setScale(next) {

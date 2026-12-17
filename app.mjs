@@ -1,4 +1,4 @@
-import { leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
+import { cladeKey, leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
 import { puzzles, starterPuzzles } from './puzzles.mjs';
 import { photos } from './photos.mjs';
 import { photoFraming } from './photo-framing.mjs';
@@ -6,6 +6,11 @@ import { createBoard } from './board.mjs';
 import { connect, detach, disconnect } from './tree-edits.mjs';
 import { deepTimePuzzles, deepTimePhotos, deepTimeFraming } from './deep-time.mjs';
 import { galleries } from './galleries.mjs';
+import { starterCladeLabels } from './clade-labels-starter.mjs';
+import { addedCladeLabels } from './clade-labels-living.mjs';
+import { extinctCladeLabels } from './clade-labels-extinct.mjs';
+
+const cladeLabels = { ...starterCladeLabels, ...addedCladeLabels, ...extinctCladeLabels };
 
 const limit = 6;
 const dayLength = 86400000;
@@ -70,6 +75,8 @@ let forest = [];
 let guesses = [];
 let undoStack = [];
 let selection = null;
+let showingSolution = true;
+let solutionLabels = new Map();
 
 function validForest(value) {
   if (!Array.isArray(value) || !value.length) return false;
@@ -219,9 +226,11 @@ function renderCredits() {
   $('credits').hidden = !$('credit-list').childElementCount;
 }
 
-function diagram(tree, feedback) {
+function diagram(tree, feedback, labels) {
   if (typeof tree === 'string') return node('span', 'tip', species.get(tree).common);
   const branch = node('div', 'branch');
+  const name = labels && labels.get(cladeKey(tree));
+  if (name) branch.append(node('span', '', name));
   const mark = feedback && feedback.get(topologyKey(tree));
   if (mark) {
     const badge = node('span', `match-mark ${mark}`, mark === 'complete' ? '✓' : '•');
@@ -232,7 +241,7 @@ function diagram(tree, feedback) {
   const children = node('ul', 'branches');
   for (const child of tree) {
     const item = node('li');
-    item.append(diagram(child, feedback));
+    item.append(diagram(child, feedback, labels));
     children.append(item);
   }
   branch.append(children);
@@ -255,15 +264,29 @@ function describeScore(score) {
 function render() {
   const score = lastScore();
   const finished = won(score) || guesses.length === limit;
+  const solution = finished && showingSolution;
   $('attempts').textContent = `${guesses.length} / ${limit} attempts`;
   let instructions = 'Drag from one dot to another to connect them.';
-  if (finished) instructions = 'Your final submission';
+  if (finished) instructions = solution ? 'Solution' : 'Your final arrangement';
   else if (selection !== null) instructions = 'Activate another dot to connect it.';
   else if (forest.length === 1) instructions = 'Submit your tree or drag between dots to revise its branches.';
   $('instructions').textContent = instructions;
   const feedback = score ? submittedFeedback(guesses[guesses.length - 1], score) : new Map();
-  board.render({ roster, names, positions, forest, selection, finished, feedback });
-  $('feedback-key').hidden = !score;
+  const viewport = $('tree-viewport');
+  viewport.setAttribute('aria-label', solution ? 'Solution tree' : 'Tree view');
+  board.render({
+    roster, names, positions, forest: solution ? [puzzle.answer] : forest,
+    selection, finished, feedback, solution, labels: solutionLabels,
+  });
+  const toggle = $('tree-view-toggle');
+  toggle.hidden = !finished;
+  toggle.textContent = solution ? 'Show my arrangement' : 'Show solution';
+  const accessibleSolution = $('accessible-solution');
+  accessibleSolution.hidden = !solution;
+  accessibleSolution.replaceChildren();
+  if (solution) accessibleSolution.append(diagram(puzzle.answer, null, solutionLabels));
+  $('edit-note').hidden = finished;
+  $('feedback-key').hidden = !score || solution;
   $('edit-actions').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
   $('reset').disabled = forest.every(tree => typeof tree === 'string');
@@ -272,8 +295,6 @@ function render() {
   $('result').hidden = !finished;
   $('history').hidden = guesses.length === 0;
   if (finished) {
-    $('solution').replaceChildren(diagram(puzzle.answer));
-    $('explanation').textContent = puzzle.explanation;
     const sources = [puzzle.source, ...(puzzle.sources || [])];
     $('sources').replaceChildren(...sources.map(source => {
       const item = node('li');
@@ -306,6 +327,10 @@ function edit(next, focus = next[0]) {
 }
 
 $('reset').addEventListener('click', () => edit(initialForest()));
+$('tree-view-toggle').addEventListener('click', () => {
+  showingSolution = !showingSolution;
+  render();
+});
 $('undo').addEventListener('click', () => {
   forest = undoStack.pop();
   selection = null;
@@ -319,7 +344,7 @@ $('submit').addEventListener('click', () => {
   selection = null;
   save();
   render();
-  if (won(score) || guesses.length === limit) $('share').focus();
+  if (won(score) || guesses.length === limit) $('tree-view-toggle').focus();
   else board.focus(forest[0]);
   announceScore(score);
 });
@@ -380,6 +405,9 @@ function openPuzzle(nextPuzzle, isPractice) {
   guesses = [];
   selection = null;
   undoStack = [];
+  showingSolution = true;
+  solutionLabels = new Map((cladeLabels[puzzle.id] || [])
+    .map(({ members, name }) => [JSON.stringify(members.slice().sort()), name]));
   if (!practice) {
     try {
       const saved = JSON.parse(localStorage.getItem(key));

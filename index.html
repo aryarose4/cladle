@@ -33,7 +33,10 @@
       <section class="panel workspace" aria-labelledby="tree-title">
         <div class="tree-heading">
           <h2 id="tree-title">Build the family tree</h2>
-          <p id="attempts" class="attempts"></p>
+          <div class="tree-heading-actions">
+            <p id="attempts" class="attempts"></p>
+            <button type="button" id="tree-view-toggle" class="quiet" aria-controls="tree-viewport" hidden>Show my arrangement</button>
+          </div>
         </div>
         <p id="instructions">Drag from one dot to another to connect them.</p>
         <div id="tree-viewport" class="tree-viewport" aria-label="Tree view" role="region" tabindex="0">
@@ -44,8 +47,9 @@
             </div>
           </div>
         </div>
+        <div id="accessible-solution" class="visually-hidden" hidden></div>
         <div class="board-footer">
-          <p class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card. On touch, double-tap the dot.</p>
+          <p id="edit-note" class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card. On touch, double-tap the dot.</p>
           <div class="board-zoom" role="group" aria-label="Board zoom">
             <button type="button" id="zoom-out" class="quiet" aria-label="Zoom out">−</button>
             <output id="zoom-value" aria-label="Board zoom level">100%</output>
@@ -63,9 +67,7 @@
         <button type="button" id="submit" class="submit">Submit tree</button>
         <p id="status" role="status"></p>
         <section id="result" hidden aria-labelledby="result-title">
-          <h3 id="result-title">The evolutionary tree</h3>
-          <div id="solution"></div>
-          <p id="explanation"></p>
+          <h3 id="result-title">Sources</h3>
           <ul id="sources"></ul>
           <button type="button" id="share" class="quiet">Copy result</button>
         </section>
