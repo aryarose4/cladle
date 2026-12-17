@@ -47,6 +47,28 @@ let selection = null;
 let showingSolution = true;
 let solutionLabels = new Map();
 
+let connectionHintTimer;
+let hasConnected = false;
+const connectionHint = document.createElement('p');
+connectionHint.className = 'connection-hint';
+connectionHint.setAttribute('role', 'status');
+connectionHint.hidden = true;
+connectionHint.textContent = 'Drag between the dots to connect species.';
+$('tree-viewport').append(connectionHint);
+function hideConnectionHint() {
+  clearTimeout(connectionHintTimer);
+  connectionHint.hidden = true;
+  $('tree-viewport').classList.remove('show-connection-hint');
+}
+function startConnectionHint() {
+  hideConnectionHint();
+  if (!puzzle || hasConnected) return;
+  connectionHintTimer = setTimeout(() => {
+    connectionHint.hidden = false;
+    $('tree-viewport').classList.add('show-connection-hint');
+  }, 20000);
+}
+
 function validForest(value) {
   if (!Array.isArray(value) || !value.length) return false;
   const ids = value.flatMap(leafIds);
@@ -173,7 +195,7 @@ function removeConnection(tree) {
 
 function save() {
   if (practice) return;
-  const progress = JSON.stringify({ forest, guesses, positions });
+  const progress = JSON.stringify({ forest, guesses, positions, hasConnected });
   memory.set(key, progress);
   try {
     localStorage.setItem(key, progress);
@@ -435,6 +457,8 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
       if (saved && validForest(saved.forest) && Array.isArray(saved.guesses)
           && saved.guesses.length <= limit) {
         saved.guesses.forEach(guess => scoreTree(guess, puzzle.answer));
+        hasConnected = saved.hasConnected === true || saved.guesses.length > 0
+          || saved.forest.some(Array.isArray);
         forest = saved.forest;
         guesses = saved.guesses;
         if (saved.positions && typeof saved.positions === 'object') {
@@ -455,6 +479,7 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
       // Storage can be unavailable or contain data from an old build.
     }
   }
+  startConnectionHint();
   $('extinct-key').hidden = !roster.some(entry => entry.extinct);
   $('date').textContent = practice ? 'Practice' : displayDate(selectedDate);
   $('status').textContent = '';

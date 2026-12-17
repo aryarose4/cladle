@@ -174,3 +174,9 @@ dialog::backdrop { background: var(--backdrop); }
 dialog li + li { margin-top: .5rem; }
 @media (max-width: 25rem) { .page { padding: 1rem .5rem 2rem; } .masthead { flex-wrap: wrap; } .header-actions { justify-content: flex-start; } .panel { padding: .5rem; } .masthead button { padding: .4rem; } }
 
+
+/* Delayed first-connection guidance; drop-shadow uses Gaussian blur. */
+.connection-hint { position: sticky; bottom: 1rem; left: 1rem; width: fit-content; max-width: calc(100% - 2rem); margin: 0 auto 1rem; padding: .65rem .9rem; border-radius: .6rem; background: var(--paper, #fff); color: var(--ink, #222); box-shadow: 0 2px 12px #0002; pointer-events: none; z-index: 5; }
+.show-connection-hint .tree-port[data-kind="card"] { animation: connection-hint-glow 1.2s ease-in-out 2; }
+@keyframes connection-hint-glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 7px #33b6b0) drop-shadow(0 0 13px #33b6b0); } }
+@media (prefers-reduced-motion: reduce) { .show-connection-hint .tree-port[data-kind="card"] { animation: none; filter: drop-shadow(0 0 5px #33b6b0); } }
