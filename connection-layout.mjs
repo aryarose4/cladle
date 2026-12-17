@@ -19,6 +19,15 @@ export function arrangeConnection(branch, points, manualIds, layout) {
   }
   ids.forEach(id => current.set(id, withinBounds(points.get(id))));
 
+  function movementWeight(id) {
+    if (id === anchor) return 10000;
+    // Dragging a loose card earlier shouldn't pull the established tree
+    // across the board when the player inserts that card into it.
+    if (nestedPair && id === branch[0]) return 1;
+    if (manualIds.has(id)) return 48;
+    return nestedPair || !joined.has(id) ? 4 : 1;
+  }
+
   function score() {
     let cost = 0;
     const centers = new Map();
@@ -27,9 +36,7 @@ export function arrangeConnection(branch, points, manualIds, layout) {
       centers.set(id, { x: point.x, y: point.y + cardHeight / 2 });
       if (affected.has(id)) {
         const original = targets.get(id);
-        const weight = id === anchor ? 10000 : manualIds.has(id) ? 48
-          : !joined.has(id) || (nestedPair && id === branch[1]) ? 4 : 1;
-        cost += weight * ((point.x - original.x) ** 2 + (point.y - original.y) ** 2);
+        cost += movementWeight(id) * ((point.x - original.x) ** 2 + (point.y - original.y) ** 2);
       }
       for (let i = index + 1; i < entries.length; i++) {
         const [other, neighbor] = entries[i];
@@ -59,35 +66,61 @@ export function arrangeConnection(branch, points, manualIds, layout) {
   const rowGap = cardHeight + clearance;
   const columnGap = cardWidth + clearance;
 
-  // Move a new pair together around its established target, scoring travel
-  // from the player's original positions rather than the alignment seed.
-  if (nestedPair && !manualIds.has(branch[0])) {
+  // Try inserting on both sides of the target. A clear row on the far
+  // side can cost more travel than opening a gap between existing cards.
+  if (nestedPair) {
     const [source, target] = branch;
-    let best = new Map(current);
+    const initial = new Map(current);
+    let best = initial;
     const destination = points.get(target);
     const start = points.get(source);
-    const rows = new Set([start.y, destination.y - rowGap, destination.y + rowGap]);
+    const insertions = new Set([start.y, destination.y - rowGap, destination.y + rowGap]);
+    const rows = new Set(insertions);
     points.forEach((point, id) => {
       if (!joined.has(id)) rows.add(point.y - rowGap).add(point.y + rowGap);
     });
-    function pairScore(cost) {
-      // The source is joining the target's lane. Measure the extra horizontal
-      // move from that lane so a tiny lane change does not force a long detour.
-      const { x } = current.get(source);
-      return [cost[0], cost[1] - (x - start.x) ** 2 + (x - destination.x) ** 2];
+    const neighbors = ids.filter(id => !joined.has(id))
+      .sort((a, b) => Math.abs(points.get(a).y - destination.y) - Math.abs(points.get(b).y - destination.y));
+
+    // Sweep away from the target. Only propagate a push when the previous
+    // card runs into another one, and stop as soon as there's enough slack.
+    function makeRoom(inserted, direction) {
+      const pushed = [inserted];
+      for (const id of neighbors) {
+        const point = initial.get(id);
+        if (direction * (point.y - destination.y) <= 0) continue;
+        let y = point.y;
+        for (const obstacle of pushed) {
+          if (Math.abs(obstacle.x - point.x) >= columnGap) continue;
+          const limit = obstacle.y + direction * rowGap;
+          if (direction * (limit - y) > 0) y = limit;
+        }
+        if (y === point.y) continue;
+        if (y < minY || y > maxY || id === anchor) return false;
+        const moved = { x: point.x, y };
+        current.set(id, moved);
+        pushed.push(moved);
+      }
+      return pushed.length > 1;
     }
-    let bestPairScore = pairScore(bestScore);
-    const nudges = manualIds.has(target) ? [0, 8, -8, 20, -20] : [0, 8, -8, 20, -20, branchWidth, -branchWidth];
+    function considerPair() {
+      const cost = score();
+      if (better(cost, bestScore)) {
+        bestScore = cost;
+        best = new Map(current);
+      }
+    }
+    const nudges = manualIds.has(target) ? [0] : [0, 8, -8, 20, -20, branchWidth, -branchWidth];
     for (const dx of nudges) {
       for (const y of rows) {
+        if (Math.abs(y - destination.y) < cardHeight || y < minY || y > maxY) continue;
         current.set(target, withinBounds({ x: destination.x + dx, y: destination.y }));
-        current.set(source, withinBounds({ x: destination.x + dx, y }));
-        const cost = score();
-        const ranked = pairScore(cost);
-        if (better(ranked, bestPairScore)) {
-          bestScore = cost;
-          bestPairScore = ranked;
-          best = new Map(current);
+        const inserted = withinBounds({ x: destination.x + dx, y });
+        current.set(source, inserted);
+        considerPair();
+        if (insertions.has(y)) {
+          if (makeRoom(inserted, Math.sign(y - destination.y))) considerPair();
+          neighbors.forEach(id => current.set(id, initial.get(id)));
         }
       }
     }

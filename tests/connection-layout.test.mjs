@@ -88,4 +88,65 @@ for (const id of ['allo', 'gorgo', 'daspleto']) {
 }
 assert.equal(layoutConflictCount([nestedTree], new Map(Array.from(nestedResult,
   ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
+
+// A nested pair must make room locally instead of sending maize past tomato.
+const cropPoints = new Map(Object.entries({
+  rice: [851, 162], cabbage: [851, 415], tomato: [851, 858],
+  maize: [278, 473], oat: [317, 36], wheat: [109, 220],
+  sorghum: [83, 481], potato: [252, 695], barley: [536, 763],
+}).map(([id, [x, y]]) => [id, { x: x / 1.445 + 500, y: y / 1.445 + 500 }]));
+const cropPair = ['maize', 'rice'];
+const cropTree = [cropPair, ['cabbage', 'tomato']];
+const freeCrops = ['oat', 'wheat', 'sorghum', 'potato', 'barley'];
+const cropForest = [cropTree, ...freeCrops];
+function checkCropInsertion(manualIds, direction) {
+  const start = new Map(Array.from(cropPoints, ([id, point]) =>
+    [id, { x: point.x, y: direction === 1 ? point.y : 2400 - point.y }]));
+  const changes = arrangeConnection(cropPair, start, manualIds, {
+    cardWidth: 128, cardHeight: 136, branchWidth: 23,
+    component: cropTree, forest: cropForest,
+  });
+  const placed = new Map([...start, ...changes]);
+  const centers = new Map(Array.from(placed, ([id, point]) =>
+    [id, { x: point.x, y: point.y + 68 }]));
+  const label = direction === 1 ? 'maize/rice' : 'reflected maize/rice';
+  assert.equal(layoutConflictCount(cropForest, centers, 128, 136, 23), 0, label);
+  assert(Math.abs(placed.get('maize').x - placed.get('rice').x) < 1, label + ' shared lane');
+  const left = start.get('rice').x - placed.get('rice').x;
+  assert(left > 0 && left <= 24, label + ' small shift toward maize');
+  assert(Math.abs(placed.get('rice').y - start.get('rice').y) <= 8, label + ' target row');
+  const gap = direction * (placed.get('maize').y - placed.get('rice').y);
+  assert(gap >= 136 && gap <= 160, label + ' adjacent source row');
+  assert(direction * (placed.get('cabbage').y - start.get('cabbage').y) > 0,
+    label + ' cabbage makes room');
+  assert(direction * (placed.get('tomato').y - placed.get('cabbage').y) >= 136,
+    label + ' cabbage stays before tomato');
+  assert.deepStrictEqual(placed.get('tomato'), start.get('tomato'), label + ' tomato stays');
+  for (const id of freeCrops) {
+    assert.deepStrictEqual(placed.get(id), start.get(id), label + ' free ' + id);
+  }
+}
+for (const direction of [1, -1]) {
+  checkCropInsertion(new Set(), direction);
+  checkCropInsertion(new Set(['maize']), direction);
+}
+
+// In a tighter stack the first push reaches a second card, then stops at
+// the first sufficient gap. The new connection can reuse a hand-moved leaf.
+const stackPair = ['source', 'target'];
+const stackTree = [stackPair, [['a', 'b'], 'c']];
+const stack = new Map([
+  ['source', { x: 300, y: 500 }], ['target', { x: 700, y: 300 }],
+  ['a', { x: 700, y: 500 }], ['b', { x: 700, y: 660 }], ['c', { x: 700, y: 1020 }],
+]);
+const inserted = arrangeConnection(stackPair, stack, new Set(['source']), {
+  cardWidth: 128, cardHeight: 136, branchWidth: 23, component: stackTree, forest: [stackTree],
+});
+assert.equal(inserted.get('source').x, inserted.get('target').x);
+assert(inserted.get('target').x >= 677);
+assert.deepStrictEqual(['target', 'source', 'a', 'b', 'c'].map(id => inserted.get(id).y),
+  [300, 442, 584, 726, 1020]);
+assert.deepStrictEqual(inserted.get('c'), stack.get('c'));
+assert.equal(layoutConflictCount([stackTree], new Map(Array.from(inserted,
+  ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
 console.log('connection layout tests passed');
