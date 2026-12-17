@@ -149,4 +149,21 @@ assert.deepStrictEqual(['target', 'source', 'a', 'b', 'c'].map(id => inserted.ge
 assert.deepStrictEqual(inserted.get('c'), stack.get('c'));
 assert.equal(layoutConflictCount([stackTree], new Map(Array.from(inserted,
   ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
+
+// With no slack, the pair can fit beside a packed neighboring subtree.
+const packedTree = [stackPair, [['a', 'b'], ['c', 'd']]];
+const packed = new Map([
+  ['source', { x: 300, y: 840 }], ['target', { x: 700, y: 300 }],
+  ['a', { x: 700, y: 442 }], ['b', { x: 700, y: 584 }],
+  ['c', { x: 700, y: 726 }], ['d', { x: 700, y: 868 }],
+]);
+const beside = arrangeConnection(stackPair, packed, new Set(), {
+  cardWidth: 128, cardHeight: 136, branchWidth: 23, component: packedTree, forest: [packedTree],
+});
+for (const id of ['a', 'b', 'c', 'd']) assert.deepStrictEqual(beside.get(id), packed.get(id));
+assert.equal(beside.get('source').x, beside.get('target').x);
+assert(beside.get('source').x + 128 < packed.get('a').x);
+assert(beside.get('source').y > beside.get('target').y);
+assert.equal(layoutConflictCount([packedTree], new Map(Array.from(beside,
+  ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
 console.log('connection layout tests passed');

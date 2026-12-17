@@ -25,7 +25,8 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     // across the board when the player inserts that card into it.
     if (nestedPair && id === branch[0]) return 1;
     if (manualIds.has(id)) return 48;
-    return nestedPair || !joined.has(id) ? 4 : 1;
+    if (nestedPair && id === branch[1]) return 8;
+    return !joined.has(id) ? 4 : 1;
   }
 
   function score() {
@@ -36,7 +37,11 @@ export function arrangeConnection(branch, points, manualIds, layout) {
       centers.set(id, { x: point.x, y: point.y + cardHeight / 2 });
       if (affected.has(id)) {
         const original = targets.get(id);
-        cost += movementWeight(id) * ((point.x - original.x) ** 2 + (point.y - original.y) ** 2);
+        const distanceSquared = (point.x - original.x) ** 2 + (point.y - original.y) ** 2;
+        cost += movementWeight(id) * distanceSquared;
+        // Also charge for total travel so several small pushes don't look
+        // artificially cheap compared with moving a single card.
+        if (nestedPair) cost += cardHeight * Math.sqrt(distanceSquared);
       }
       for (let i = index + 1; i < entries.length; i++) {
         const [other, neighbor] = entries[i];
@@ -110,7 +115,12 @@ export function arrangeConnection(branch, points, manualIds, layout) {
         best = new Map(current);
       }
     }
+    // A full stack can be cheaper to bypass in a neighboring column than
+    // to push through. Allow enough space for the new bracket as well.
     const nudges = manualIds.has(target) ? [0] : [0, 8, -8, 20, -20, branchWidth, -branchWidth];
+    if (!manualIds.has(target) && bestScore[0]) {
+      for (const gap of [columnGap + branchWidth, columnGap + 2 * branchWidth]) nudges.push(gap, -gap);
+    }
     for (const dx of nudges) {
       for (const y of rows) {
         if (Math.abs(y - destination.y) < cardHeight || y < minY || y > maxY) continue;
