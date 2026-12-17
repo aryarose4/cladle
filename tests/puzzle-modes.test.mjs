@@ -1,5 +1,6 @@
 import assert from 'assert';
 import { dailyPuzzle, puzzleCatalog, puzzleModes } from '../puzzle-modes.mjs';
+import { hardExpertPuzzles } from '../puzzles-hard-expert.mjs';
 import { leafIds } from '../tree.mjs';
 
 const all = puzzleCatalog;
@@ -21,9 +22,14 @@ for (const puzzle of all) {
 }
 assert(standardIds.includes('dt-mammal-elephant-relatives'));
 assert(standardIds.includes('sf-theropods'));
+for (const id of ['animal-body-plans', 'mammal-egg-laying', 'narrow-bird-branches',
+  'narrow-falcons-and-parrots', 'wide-eggs-and-young', 'wide-eyes', 'wide-flight',
+  'wide-seed-packaging', 'wide-swimmers', 'wide-tentacles']) assert(standardIds.includes(id), id);
 for (const id of ['great-apes', 'wild-cats', 'narrow-crocodilians', 'narrow-cereal-grasses',
   'dt-dino-tyrannosauroids', 'dt-dino-ceratopsians', 'dt-mammal-ground-sloths',
-  'narrow-bird-branches', 'narrow-falcons-and-parrots', 'xb-waterfowl', 'xb-shorebirds']) assert(expertIds.includes(id), id);
+  'xb-waterfowl', 'xb-shorebirds']) assert(expertIds.includes(id), id);
+assert(hardExpertPuzzles.length >= 10);
+for (const { id } of hardExpertPuzzles) assert(expertIds.includes(id), id);
 
 for (const [name, mode] of Object.entries(puzzleModes)) {
   assert(mode.deck.some(puzzle => puzzle.species.some(entry => entry.extinct)));

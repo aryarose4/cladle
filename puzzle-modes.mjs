@@ -1,6 +1,7 @@
 import { puzzles } from './puzzles.mjs';
 import { deepTimePuzzles } from './deep-time.mjs';
 import { standardExpansion, expertExpansion } from './puzzles-expansion.mjs';
+import { hardExpertPuzzles } from './puzzles-hard-expert.mjs';
 
 // Standard rounds use familiar common names and span more than one family.
 // New rounds default to Expert until their roster has been reviewed.
@@ -26,8 +27,20 @@ const expertOpening = [
   'dt-dino-ceratopsians',
   'xb-shorebirds',
 ];
+const reclassifiedIds = new Set([
+  'animal-body-plans',
+  'mammal-egg-laying',
+  'narrow-bird-branches',
+  'narrow-falcons-and-parrots',
+  'wide-eggs-and-young',
+  'wide-eyes',
+  'wide-flight',
+  'wide-seed-packaging',
+  'wide-swimmers',
+  'wide-tentacles',
+]);
 const catalog = [...puzzles, ...deepTimePuzzles];
-export const puzzleCatalog = [...catalog, ...standardExpansion, ...expertExpansion];
+export const puzzleCatalog = [...catalog, ...standardExpansion, ...expertExpansion, ...hardExpertPuzzles];
 const byId = new Map(catalog.map(round => [round.id, round]));
 const standard = standardIds.map(id => byId.get(id));
 const featured = expertOpening.map(id => byId.get(id));
@@ -54,9 +67,17 @@ function varyOrder(rounds, previous = []) {
 const expert = featured.concat(varyOrder(catalog.filter(round => !scheduled.has(round)), featured));
 const newStandard = varyOrder(standardExpansion, standard);
 const newExpert = varyOrder(expertExpansion, expert);
+const previousExpertDeck = expert.concat(newExpert);
+const previousStandardDeck = standard.concat(newStandard);
+const reclassified = varyOrder(previousExpertDeck.filter(round => reclassifiedIds.has(round.id)), previousStandardDeck);
+const harder = varyOrder(hardExpertPuzzles, previousExpertDeck);
+const replacements = harder.slice();
+// Reuse vacated Expert positions so retained rounds keep their positions in the daily rotation.
+const expertDeck = previousExpertDeck.map(round => reclassifiedIds.has(round.id)
+  ? replacements.shift() : round).filter(Boolean).concat(replacements);
 export const puzzleModes = {
-  standard: { label: 'Standard', deck: standard.concat(newStandard), practice: newStandard.concat(standard) },
-  expert: { label: 'Expert', deck: expert.concat(newExpert), practice: newExpert.concat(expert) },
+  standard: { label: 'Standard', deck: previousStandardDeck.concat(reclassified), practice: reclassified.concat(newStandard, standard) },
+  expert: { label: 'Expert', deck: expertDeck, practice: harder.concat(newExpert, expert).filter(round => !reclassifiedIds.has(round.id)) },
 };
 
 export function dailyPuzzle(mode, offset) {
