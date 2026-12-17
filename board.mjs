@@ -88,20 +88,28 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   let lastTap;
   let ringPoints = [];
   let scale = 1;
-  let inset = 0;
+  let baseHeight = 0;
+  let extraWidth = 0;
+  let extraHeight = 0;
 
-  function sizeView() {
+  function sizeView(layout) {
     const width = viewport.offsetWidth;
-    surface.style.width = `${width}px`;
-    const height = surface.offsetHeight;
-    const scaledHeight = Math.ceil(height * scale);
-    const scaledWidth = Math.ceil(width * scale);
-    inset = Math.max(0, (width - scaledWidth) / 2);
-    surface.style.left = `${inset}px`;
+    const visibleWidth = Math.ceil(width / Math.min(scale, 1));
+    const visibleHeight = Math.ceil(baseHeight / Math.min(scale, 1));
+    extraWidth = Math.max(extraWidth, visibleWidth - width);
+    extraHeight = Math.max(extraHeight, visibleHeight - baseHeight);
+    for (const position of Object.values(state.positions)) {
+      extraWidth = Math.max(extraWidth, position.extraX || 0);
+      extraHeight = Math.max(extraHeight, position.y + layout.cardHeight + padding + 2 - baseHeight);
+    }
+    const worldWidth = width + extraWidth;
+    const worldHeight = baseHeight + extraHeight;
+    surface.style.width = `${worldWidth}px`;
+    surface.style.height = `${worldHeight}px`;
     surface.style.transform = `scale(${scale})`;
-    stage.style.width = `${Math.max(width, scaledWidth)}px`;
-    stage.style.height = `${scaledHeight}px`;
-    viewport.style.height = `${Math.min(height, scaledHeight)}px`;
+    stage.style.width = `${Math.ceil(worldWidth * scale)}px`;
+    stage.style.height = `${Math.ceil(worldHeight * scale)}px`;
+    viewport.style.height = `${baseHeight}px`;
   }
 
   function boardPoint(event) {
@@ -110,7 +118,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   }
 
   function dimensions() {
-    const width = surface.clientWidth;
+    const width = viewport.offsetWidth - (surface.offsetWidth - surface.clientWidth);
     const compact = width < 420;
     const card = cards.values().next().value;
     const cardWidth = card.offsetWidth;
@@ -126,7 +134,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
 
   function initialPosition(index, layout) {
     const point = ringPoints[index];
-    const centerY = (surface.clientHeight - layout.cardHeight) / 2;
+    const centerY = (baseHeight - layout.cardHeight - 2) / 2;
     const row = layout.cardHeight + 12;
     if (layout.crowded) {
       const onRight = i => ringPoints[i].x >= 0;
@@ -143,15 +151,17 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   function cardPosition(id, index, layout = dimensions()) {
     const point = state.positions[id] || initialPosition(index, layout);
     return {
-      x: layout.margin + point.x * layout.extent,
+      x: layout.margin + point.x * layout.extent + (point.extraX || 0),
       y: clamp(point.y, padding, surface.clientHeight - layout.cardHeight - padding)
     };
   }
 
   function moveCard(id, x, y) {
     const layout = dimensions();
+    const positionX = clamp(x, layout.margin, surface.clientWidth - layout.cardWidth - padding);
     state.positions[id] = {
-      x: layout.extent ? clamp((x - layout.margin) / layout.extent, 0, 1) : 0.5,
+      x: layout.extent ? clamp((positionX - layout.margin) / layout.extent, 0, 1) : 0,
+      extraX: Math.max(0, positionX - layout.margin - layout.extent),
       y: clamp(y, padding, surface.clientHeight - layout.cardHeight - padding)
     };
     draw(false);
@@ -363,15 +373,13 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
   function draw(updateControls = true) {
     if (!state) return;
     clearConnection();
-    surface.style.width = `${viewport.offsetWidth}px`;
     const layout = dimensions();
     const count = state.roster.length;
     const rows = layout.twoColumns ? Math.ceil(count / 2) : count;
-    const height = layout.crowded
+    baseHeight = Math.ceil(layout.crowded
       ? rows * (layout.cardHeight + 12) + (layout.twoColumns ? 48 : 16)
-      : 2 * layout.radiusY + layout.cardHeight + 2 * padding;
-    surface.style.height = `${height}px`;
-    sizeView();
+      : 2 * layout.radiusY + layout.cardHeight + 2 * padding);
+    sizeView(layout);
     const leafPoints = new Map();
     state.roster.forEach((entry, index) => {
       const card = cards.get(entry.id);
@@ -436,6 +444,8 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
       const changedRoster = !state || state.roster !== next.roster;
       state = next;
       if (changedRoster) {
+        extraWidth = 0;
+        extraHeight = 0;
         ringPoints = state.roster.map((_, i) => {
           const angle = -5 * Math.PI / 12 + i * 2 * Math.PI / state.roster.length;
           return { x: Math.cos(angle), y: Math.sin(angle) };
@@ -455,11 +465,11 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
       }
     },
     setScale(next) {
-      const x = (viewport.scrollLeft + viewport.clientWidth / 2 - inset) / scale;
+      const x = (viewport.scrollLeft + viewport.clientWidth / 2) / scale;
       const y = (viewport.scrollTop + viewport.clientHeight / 2) / scale;
       scale = next;
-      sizeView();
-      viewport.scrollLeft = x * scale + inset - viewport.clientWidth / 2;
+      sizeView(dimensions());
+      viewport.scrollLeft = x * scale - viewport.clientWidth / 2;
       viewport.scrollTop = y * scale - viewport.clientHeight / 2;
     },
     focus(tree) {

@@ -116,9 +116,9 @@ let slides = [];
 let photoIndex = 0;
 
 function showPhoto(entry) {
-  slides = roster.flatMap(species => species.images.map(image => ({ species, image })));
-  photoIndex = slides.findIndex(slide => slide.species === entry);
-  if (photoIndex === -1) return;
+  slides = entry.images.map(image => ({ species: entry, image }));
+  photoIndex = 0;
+  if (!slides.length) return;
   renderPhoto();
   photoDialog.showModal();
 }
@@ -338,8 +338,8 @@ $('share').addEventListener('click', async () => {
     return '🟩'.repeat(result.complete.length) + '🟨'.repeat(result.partial.length)
       + '⬜'.repeat(result.total - result.correct);
   });
-  const label = practice ? `Practice · ${puzzle.title}` : now.toISOString().slice(0, 10);
-  const modeLabel = mode === 'deep-time' ? ' · Deep Time' : '';
+  const label = practice ? 'Practice' : now.toISOString().slice(0, 10);
+  const modeLabel = mode === 'deep-time' ? ' · All Species' : '';
   const heading = `Cladle${modeLabel} · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
   try {
     await navigator.clipboard.writeText([heading, ...rows].join('\n'));
@@ -392,7 +392,13 @@ function openPuzzle(nextPuzzle, isPractice) {
           for (const { id } of roster) {
             const point = saved.positions[id];
             if (point && Number.isFinite(point.x) && point.x >= 0 && point.x <= 1
-                && Number.isFinite(point.y)) positions[id] = point;
+                && Number.isFinite(point.y)) {
+              positions[id] = {
+                x: point.x,
+                y: point.y,
+                extraX: Number.isFinite(point.extraX) && point.extraX > 0 ? point.extraX : 0,
+              };
+            }
           }
         }
       }
@@ -400,7 +406,6 @@ function openPuzzle(nextPuzzle, isPractice) {
       // Storage can be unavailable or contain data from an old build.
     }
   }
-  $('title').textContent = puzzle.title;
   $('extinct-key').hidden = !roster.some(entry => entry.extinct);
   $('date').textContent = practice ? 'Practice' : dateLabel;
   $('daily-puzzle').hidden = !practice;
@@ -417,7 +422,6 @@ $('new-puzzle').addEventListener('click', () => {
   const deck = modes[mode].practice;
   const nextIndex = practice || mode === 'deep-time' ? rotateIndex(deck.indexOf(puzzle) + 1, deck.length) : 0;
   openPuzzle(deck[nextIndex], true);
-  $('status').textContent = `Practice puzzle loaded. ${puzzle.title}.`;
 });
 $('daily-puzzle').addEventListener('click', () => {
   openPuzzle(modes[mode].daily, false);

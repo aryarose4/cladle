@@ -12,17 +12,21 @@ ruby -run -e httpd -- --bind-address=127.0.0.1 --port=8787 .
 
 Open <http://127.0.0.1:8787/>. With Python 3, `python3 -m http.server 8787 --bind 127.0.0.1` also works. The app uses relative URLs and can be served from a subdirectory or the root of a GitHub Pages project.
 
-## Living World
+## Play
 
 Species cards start in a circle. Drag the cards to rearrange them and drag between two dots to connect them with a bracket. All card and bracket dots remain available for editing. When an endpoint already belongs to a clade, dragging it onto another dot moves it beside that target and keeps the target's surrounding branches. Double-click or double-tap a bracket dot to remove its connection. Do the same on a connected card's dot to detach just that card and reconnect its former sibling to the rest of the tree.
 
 With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a dot to remove its connection.
 
-Use the buttons at the bottom right of the board to zoom. Scroll the view to reach cards outside the visible area.
+Zoom out with the buttons at the bottom right to reveal more space to arrange the cards. Scroll the view to reach cards outside the visible area when you zoom back in.
 
-Use a card's magnifying glass to open the image gallery. It appears when you hover or focus the card and stays visible on touchscreens. Browse images with the arrow buttons or arrow keys. Click outside the image or press Escape to close it.
+Use a card's magnifying glass to open its image gallery. It appears when you hover or focus the card and stays visible on touchscreens. For species with multiple images, use the arrow buttons or arrow keys to browse them. Click outside the image or press Escape to close it.
 
-Choose **Deep Time** for a separate daily puzzle that includes extinct species. A dagger marks extinct species on the board. Their cards use licensed reconstructions, and galleries may include fossil photographs. Living World and Deep Time save their daily progress independently.
+Choose **All Species** for the separate daily puzzle that includes extinct species. A dagger marks extinct species on the board. Their cards use licensed reconstructions, and galleries may include fossil photographs. The two modes save their daily progress independently.
+
+## Website embedding
+
+The standalone theme toggle shares the website's `theme` preference. A same-origin iframe follows the parent page's `html[data-theme]` automatically. For a different origin, pass `?theme=light` or `?theme=dark` to set the initial theme and send `{ type: 'cladle-theme', theme: 'dark' }` from the parent when it changes. Cladle reports its content size with `{ type: 'cladle-height', height }`. The standalone toggle is hidden inside an iframe.
 
 After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
