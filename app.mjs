@@ -92,7 +92,7 @@ const board = createBoard({
   join: joinTrees,
   disconnect: removeConnection,
   showPhoto,
-  moved: save,
+  moved: repairMovedCard,
   zoomed(atMinimum, atMaximum) {
     hidePhotoHover();
     $('zoom-out').disabled = atMinimum;
@@ -185,6 +185,18 @@ function removeConnection(tree) {
   const isBracket = Array.isArray(tree);
   const next = isBracket ? disconnect(forest, tree) : detach(forest, tree);
   if (next) edit(next, isBracket ? tree[0] : tree);
+}
+
+function repairMovedCard(id) {
+  const branch = id && forest.find(tree => Array.isArray(tree) && leafIds(tree).includes(id));
+  if (branch) {
+    const next = board.layoutConnection(branch, forest, id);
+    if (next !== positions) {
+      edit(forest, null, next, branch);
+      return;
+    }
+  }
+  save();
 }
 
 function save() {

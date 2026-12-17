@@ -16,7 +16,7 @@ Open <http://127.0.0.1:8787/>. With Python 3, `python3 -m http.server 8787 --bin
 
 Species cards start in a circle. Drag the cards to rearrange them and drag between two dots to connect them with a bracket. All card and bracket dots remain available for editing. When an endpoint already belongs to a clade, dragging it onto another dot moves it beside that target and keeps the target's surrounding branches. Double-click or double-tap a bracket dot to remove its connection. Do the same on a connected card's dot to detach just that card and reconnect its former sibling to the rest of the tree.
 
-New connections can nudge nearby cards to clear overlaps and crossings. The layout favors positions you set by dragging, and Undo restores the earlier connection and card layout.
+New sibling cards line up vertically. Connections move cards when branches cross, and dropping a connected card can move its neighbors out of the way. The layout favors positions you set by dragging. Undo restores the earlier connection and card layout.
 
 With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a dot to remove its connection.
 

@@ -156,11 +156,15 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     };
   }
 
-  function layoutConnection(branch, forest) {
+  function layoutConnection(branch, forest, anchor = null) {
     const layout = dimensions();
     const points = cardPositions(layout);
     const manualIds = new Set(Object.keys(state.positions).filter(id => state.positions[id].manual));
-    const arranged = arrangeConnection(branch, points, manualIds, { ...layout, forest });
+    const [first] = leafIds(branch);
+    const component = forest.find(tree => leafIds(tree).includes(first));
+    const arranged = arrangeConnection(branch, points, manualIds, {
+      ...layout, forest, component, anchor, alignPair: anchor === null,
+    });
     let updated = state.positions;
     arranged.forEach((point, id) => {
       const previous = points.get(id);
@@ -332,18 +336,18 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       }
       followCard();
     });
-    function finishDrag() {
+    function finishDrag(repair = false) {
       const stopScroll = drag.stopScroll;
       if (stopScroll) stopScroll();
       drag = null;
       finishCardDrag = null;
       if (stopScroll) {
         draw();
-        callbacks.moved();
+        callbacks.moved(repair ? entry.id : null);
       }
     }
     function release(event) {
-      if (drag && event.pointerId === drag.pointer) finishDrag();
+      if (drag && event.pointerId === drag.pointer) finishDrag(event.type === 'pointerup');
     }
     handle.addEventListener('pointerup', release);
     handle.addEventListener('pointercancel', release);
@@ -359,7 +363,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       const point = cardPosition(entry.id, index);
       moveCard(entry.id, point.x + direction[0], point.y + direction[1]);
       draw();
-      callbacks.moved();
+      callbacks.moved(entry.id);
     });
     return card;
   }
@@ -606,6 +610,11 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const startView = camera.get();
     const endView = movingTree ? (overview ? camera.reveal(bounds) : startView)
       : camera.fit(bounds, Math.max(1, startView.scale));
+    const travel = Math.max(...Array.from(to, ([id, goal]) => {
+      const start = from.get(id);
+      return Math.hypot(goal.x - start.x, goal.y - start.y);
+    })) * startView.scale;
+    const duration = movingTree ? clamp(720 + travel - 64, 720, 1150) : 380;
     if (!movingTree) overview = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       camera.set(endView);
@@ -615,7 +624,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
     const started = performance.now();
     function frame(now) {
-      const elapsed = Math.min(1, (now - started) / (movingTree ? 720 : 380));
+      const elapsed = Math.min(1, (now - started) / duration);
       const progress = elapsed * elapsed * (3 - 2 * elapsed);
       const mix = (a, b) => a + (b - a) * progress;
       if (elapsed === 1) {
