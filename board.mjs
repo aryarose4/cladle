@@ -383,6 +383,10 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     connection = null;
   }
 
+  function portFor(tree) {
+    for (const [dot, node] of dotTrees) if (node === tree) return dot;
+  }
+
   function addDot({ tree, x, y, mark, confirmed }) {
     const isBracket = Array.isArray(tree);
     const canDisconnect = isBracket || !state.forest.includes(tree);
@@ -402,12 +406,16 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
     dot.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0 || connection) return;
-      stopAnimation(true);
-      dot.setPointerCapture(event.pointerId);
+      // Interrupting a morph replaces the old tree's controls. Capture on
+      // the corresponding live port so the next drag uses the settled tree.
+      stopAnimation();
+      const source = portFor(tree);
+      if (!source) return;
+      source.setPointerCapture(event.pointerId);
       const line = svgElement('path', { class: 'connection-preview' });
       lines.append(line);
       connection = {
-        pointer: event.pointerId, source: dot, line, target: null, moved: false,
+        pointer: event.pointerId, source, line, target: null, moved: false,
         startX: event.clientX, startY: event.clientY
       };
     });
@@ -516,6 +524,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const boxes = cardBoxes(leafPoints, layout.cardWidth, layout.cardHeight);
     const dots = [];
     const labels = [];
+    let measuring = morphForest && !preview;
     function trace(tree, confirmed = false) {
       if (typeof tree === 'string') {
         const point = leafPoints.get(tree);
@@ -534,6 +543,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         point.y = start.y + (point.y - start.y) * solutionProgress;
       }
       bounds.left = Math.min(bounds.left, point.x);
+      if (measuring) return point;
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
       const bracket = svgElement('path', {
@@ -557,6 +567,11 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       return point;
     }
 
+    // Include the final bracket in the camera fit without painting it yet.
+    if (measuring) {
+      state.forest.forEach(tree => trace(tree));
+      measuring = false;
+    }
     (morphForest || state.forest).forEach(tree => trace(tree));
     if (state.finished && !state.solution) {
       leafPoints.forEach(point => {
@@ -598,18 +613,17 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     dots.forEach(addDot);
   }
 
-  function stopAnimation(keepPorts = false) {
+  function stopAnimation() {
     if (!animation) return;
     cancelAnimationFrame(animation);
     animation = null;
     morphForest = null;
     pendingFocus = null;
     controls.classList.remove('revealing-solution');
-    if (keepPorts) draw(false, cardPositions());
-    else draw();
+    draw();
   }
 
-  function animateLayout(from, movingTree, previousForest) {
+  function animateLayout(from, movingTree) {
     const to = state.solution ? solutionLayout(dimensions()).positions : cardPositions();
     const startView = camera.get();
     const endView = movingTree ? (overview ? camera.reveal(bounds) : startView)
@@ -621,12 +635,12 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const duration = movingTree ? clamp(720 + travel - 64, 720, 1150) : 380;
     if (!movingTree) overview = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (morphForest) {
+        morphForest = null;
+        draw();
+      }
       camera.set(endView);
       return;
-    }
-    if (previousForest) {
-      morphForest = previousForest;
-      draw();
     }
     if (state.solution) controls.classList.add('revealing-solution');
 
@@ -644,9 +658,9 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         } else draw();
         camera.set(endView);
         if (pendingFocus) {
-          const candidate = Array.from(dotTrees).find(([, tree]) => tree === pendingFocus);
+          const candidate = portFor(pendingFocus);
           pendingFocus = null;
-          if (candidate) candidate[0].focus({ preventScroll: true });
+          if (candidate) candidate.focus({ preventScroll: true });
         }
         return;
       }
@@ -704,9 +718,9 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     render(next, resetView = false, animate = false, movingTree = null) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;
-      const previousForest = state && movingTree && state.forest !== next.forest ? state.forest : null;
       const from = animate && !changedRoster ? displayedPositions() : null;
       stopAnimation();
+      morphForest = from && movingTree && state.forest !== next.forest ? state.forest : null;
       if (changedView && !resetView) savedViews[Number(state.solution)] = { view: camera.get(), overview };
       state = next;
       if (changedRoster || resetView) savedViews = {};
@@ -729,13 +743,13 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         overview = previous ? previous.overview : true;
         camera.set(overview ? camera.fit(bounds) : previous.view);
       }
-      if (from) animateLayout(from, movingTree, previousForest);
+      if (from) animateLayout(from, movingTree);
     },
     zoomBy: camera.zoomBy,
     focus(tree) {
       if (animation && morphForest) { pendingFocus = tree; return; }
-      const candidate = Array.from(dotTrees).find(([, value]) => value === tree);
-      if (candidate) candidate[0].focus({ preventScroll: true });
+      const candidate = portFor(tree);
+      if (candidate) candidate.focus({ preventScroll: true });
     }
   };
 }
