@@ -1,5 +1,6 @@
 import { mammalPuzzles } from './puzzles-mammals.mjs';
 import { amphibianPuzzles } from './puzzles-amphibians.mjs';
+import { expertBirdPuzzles } from './puzzles-expert-birds.mjs';
 import { narrowPuzzles } from './puzzles-narrow.mjs';
 import { widePuzzles } from './puzzles-wide.mjs';
 
@@ -192,4 +193,4 @@ export const starterPuzzles = [
   },
 ];
 
-export const puzzles = [...starterPuzzles, ...widePuzzles, ...narrowPuzzles, ...amphibianPuzzles, ...mammalPuzzles];
+export const puzzles = [...starterPuzzles, ...widePuzzles, ...narrowPuzzles, ...amphibianPuzzles, ...mammalPuzzles, ...expertBirdPuzzles];

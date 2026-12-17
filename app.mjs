@@ -1,16 +1,12 @@
 import { cladeKey, leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
-import { puzzles, starterPuzzles } from './puzzles.mjs';
+import { dailyPuzzle, puzzleModes } from './puzzle-modes.mjs';
 import { photos } from './photos.mjs';
 import { photoFraming } from './photo-framing.mjs';
 import { createBoard } from './board.mjs';
 import { connect, detach, disconnect } from './tree-edits.mjs';
-import { deepTimePuzzles, deepTimePhotos, deepTimeFraming } from './deep-time.mjs';
+import { deepTimePhotos, deepTimeFraming } from './deep-time.mjs';
 import { galleries } from './galleries.mjs';
-import { starterCladeLabels } from './clade-labels-starter.mjs';
-import { addedCladeLabels } from './clade-labels-living.mjs';
-import { extinctCladeLabels } from './clade-labels-extinct.mjs';
-
-const cladeLabels = { ...starterCladeLabels, ...addedCladeLabels, ...extinctCladeLabels };
+import { cladeLabels } from './clade-labels.mjs';
 
 const limit = 6;
 const dayLength = 86400000;
@@ -18,50 +14,11 @@ const startDay = Date.UTC(2026, 11, 16) / dayLength;
 const now = new Date();
 const day = Math.floor(now.getTime() / dayLength);
 const offset = day - startDay;
-const starterWide = starterPuzzles.filter(entry => entry.broad);
-const starterNarrow = starterPuzzles.filter(entry => !entry.broad);
-const starterDaily = [starterNarrow[0], ...starterWide, ...starterNarrow.slice(1)];
-const starterSet = new Set(starterPuzzles);
-const additions = puzzles.filter(entry => !starterSet.has(entry));
-
-function orderPractice(entries, previous = []) {
-  const remaining = entries.slice();
-  const ordered = [];
-  while (remaining.length) {
-    const recent = [...previous, ...ordered].slice(-3).reverse()
-      .map(round => new Set(round.species.map(entry => entry.id)));
-    const preferWide = ordered.length % 2 === 0;
-    function cost(round) {
-      const overlap = recent.reduce((sum, species, i) => sum + (3 - i)
-        * round.species.filter(entry => species.has(entry.id)).length, 0);
-      return overlap + (Boolean(round.broad) === preferWide ? 0 : 2);
-    }
-    const next = remaining.reduce((best, candidate) => cost(candidate) < cost(best) ? candidate : best);
-    ordered.push(next);
-    remaining.splice(remaining.indexOf(next), 1);
-  }
-  return ordered;
-}
-
-const newRounds = orderPractice(additions, starterDaily);
-const livingPractice = [...newRounds, ...orderPractice(starterPuzzles, newRounds)];
-const livingDaily = offset < starterDaily.length
-  ? starterDaily[((offset % starterDaily.length) + starterDaily.length) % starterDaily.length]
-  : livingPractice[(offset - starterDaily.length) % livingPractice.length];
 function rotateIndex(index, count) {
   return ((index % count) + count) % count;
 }
 
-const modes = {
-  living: { daily: livingDaily, practice: livingPractice },
-};
-if (deepTimePuzzles.length) {
-  modes['deep-time'] = {
-    daily: deepTimePuzzles[rotateIndex(offset, deepTimePuzzles.length)],
-    practice: deepTimePuzzles,
-  };
-}
-let mode = 'living';
+let mode = 'standard';
 let puzzle;
 let species;
 let roster;
@@ -364,8 +321,7 @@ $('share').addEventListener('click', async () => {
       + '⬜'.repeat(result.total - result.correct);
   });
   const label = practice ? 'Practice' : now.toISOString().slice(0, 10);
-  const modeLabel = mode === 'deep-time' ? ' · All Species' : '';
-  const heading = `Cladle${modeLabel} · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
+  const heading = `Cladle · ${puzzleModes[mode].label} · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
   try {
     await navigator.clipboard.writeText([heading, ...rows].join('\n'));
     $('status').textContent = 'Result copied.';
@@ -447,18 +403,17 @@ function openPuzzle(nextPuzzle, isPractice) {
 }
 
 $('new-puzzle').addEventListener('click', () => {
-  const deck = modes[mode].practice;
-  const nextIndex = practice || mode === 'deep-time' ? rotateIndex(deck.indexOf(puzzle) + 1, deck.length) : 0;
+  const { deck } = puzzleModes[mode];
+  const nextIndex = (deck.indexOf(puzzle) + 1) % deck.length;
   openPuzzle(deck[nextIndex], true);
 });
 $('daily-puzzle').addEventListener('click', () => {
-  openPuzzle(modes[mode].daily, false);
+  openPuzzle(dailyPuzzle(mode, offset), false);
   $('new-puzzle').focus();
 });
 const modePicker = $('puzzle-mode');
-modePicker.options[1].disabled = !modes['deep-time'];
 try {
-  if (localStorage.getItem('cladle:mode') === 'deep-time' && modes['deep-time']) mode = 'deep-time';
+  if (localStorage.getItem('cladle:mode') === 'expert') mode = 'expert';
 } catch {
   // Use the default mode when storage is unavailable.
 }
@@ -470,6 +425,6 @@ modePicker.addEventListener('change', () => {
   } catch {
     // Switching modes still works without storage.
   }
-  openPuzzle(modes[mode].daily, false);
+  openPuzzle(dailyPuzzle(mode, offset), false);
 });
-openPuzzle(modes[mode].daily, false);
+openPuzzle(dailyPuzzle(mode, offset), false);

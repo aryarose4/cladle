@@ -1,0 +1,13 @@
+import { starterCladeLabels } from './clade-labels-starter.mjs';
+import { addedCladeLabels } from './clade-labels-living.mjs';
+import { extinctCladeLabels } from './clade-labels-extinct.mjs';
+import { standardFossilCladeLabels } from './clade-labels-standard-fossils.mjs';
+import { expertBirdCladeLabels } from './clade-labels-expert-birds.mjs';
+
+export const cladeLabels = {
+  ...starterCladeLabels,
+  ...addedCladeLabels,
+  ...extinctCladeLabels,
+  ...standardFossilCladeLabels,
+  ...expertBirdCladeLabels,
+};

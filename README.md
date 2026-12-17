@@ -22,7 +22,7 @@ Zoom out with the buttons at the bottom right to reveal more space to arrange th
 
 Use a card's magnifying glass to open its image gallery. It appears when you hover or focus the card and stays visible on touchscreens. For species with multiple images, use the arrow buttons or arrow keys to browse them. Click outside the image or press Escape to close it.
 
-Choose **All Species** for the separate daily puzzle that includes extinct species. A dagger marks extinct species on the board. Their cards use licensed reconstructions, and galleries may include fossil photographs. The two modes save their daily progress independently.
+**Standard** uses broadly familiar species across several families. **Expert** adds less familiar species, close relatives within a family or genus, and several all-bird rounds. Both modes can include extinct species, which use a dagger on their cards and licensed reconstructions in place of photographs. Their galleries may include fossil photographs. Each mode has its own daily puzzle and saved progress.
 
 ## Website embedding
 
@@ -30,11 +30,12 @@ The standalone theme toggle shares the website's `theme` preference. A same-orig
 
 After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
-The preview rotates through a curated deck at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** mixes broader and narrower rounds, favoring species that have appeared less recently. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
+Each mode rotates through its own deck at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts a practice round in the selected mode. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
 
 ## Content and checks
 
 - `puzzles.mjs` contains the rosters, rooted binary answers, explanations, and phylogeny sources. Each answer uses the same species IDs as its roster.
+- `puzzle-modes.mjs` lists Standard rounds explicitly. Keep single-family and single-genus rounds in Expert, and review every Standard roster for species a general audience is likely to recognize.
 - Build broader rounds around a relationship that rewards comparison, such as lookalike traits that evolved independently. Reserve mixed-kingdom rosters for puzzles about early evolutionary splits.
 - Use six species for focused rounds, seven or eight for rounds that span more groups, and nine or ten for the broadest rounds. Source every split in the expanded roster.
 - After a win or the final attempt, the board shows the answer with established clade names in grey. Use the toggle above the board to revisit your arrangement. The label catalogs index named nodes by their sampled species.
@@ -43,3 +44,4 @@ The preview rotates through a curated deck at midnight UTC. Each browser saves i
 - Run `node tests/tree.test.mjs` and `node tests/tree-edits.test.mjs` to check scoring, input validation, and branch edits.
 - Run `node tests/deep-time.test.mjs` to check the Deep Time rosters and the local media catalog. The gallery metadata lives in `galleries.mjs` and its imported catalogs.
 - Run `node tests/clade-labels.test.mjs` to verify that every label identifies a unique node in its puzzle's answer.
+- Run `node tests/puzzle-modes.test.mjs` to check that each round belongs to one difficulty and both daily rotations include extinct species.
