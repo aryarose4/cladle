@@ -1115,76 +1115,75 @@ export const largerCladeLabels = {
       ]
     }
   ],
-  "hard-galloanseres": [
+  "larger-hooves-and-whales": [
     {
-      "name": "Galloanseres",
+      "name": "Perissodactyla",
       "members": [
-        "junglefowl",
-        "narrow-turkey",
-        "narrow-mallard",
-        "wide-wood-duck",
-        "xb-black-swan",
-        "xb-canada-goose",
-        "xb-greylag"
+        "mammal-horse",
+        "mammal-zebra",
+        "wide-tapir",
+        "mammal-rhino"
       ]
     },
     {
-      "name": "Galliformes",
+      "name": "Cetartiodactyla",
       "members": [
-        "junglefowl",
-        "narrow-turkey"
-      ]
-    },
-    {
-      "name": "Anatinae",
-      "members": [
-        "narrow-mallard",
-        "wide-wood-duck"
-      ]
-    },
-    {
-      "name": "Anserinae",
-      "members": [
-        "xb-black-swan",
-        "xb-canada-goose",
-        "xb-greylag"
+        "mammal-sheep",
+        "mammal-goat",
+        "cattle",
+        "hippo",
+        "orca",
+        "dolphin",
+        "blue-whale",
+        "mammal-humpback"
       ]
     }
   ],
-  "hard-crocodylia": [
+  "larger-carnivoran-cousins": [
     {
-      "name": "Crocodylia",
+      "name": "Feliformia",
       "members": [
-        "narrow-caiman",
-        "hard-dwarf-caiman",
-        "alligator",
-        "narrow-chinese-alligator",
-        "narrow-crocodile",
-        "narrow-gharial",
-        "narrow-tomistoma"
+        "mammal-striped",
+        "mammal-spotted",
+        "tiger",
+        "lion",
+        "leopard",
+        "lynx",
+        "cheetah",
+        "puma"
       ]
     },
     {
-      "name": "Caimaninae",
+      "name": "Caniformia",
       "members": [
-        "narrow-caiman",
-        "hard-dwarf-caiman"
+        "mammal-fox",
+        "mammal-gray-wolf",
+        "mammal-bear",
+        "mammal-harbor-seal"
+      ]
+    }
+  ],
+  "larger-amphibian-branches": [
+    {
+      "name": "Caudata",
+      "members": [
+        "amp-giant",
+        "amp-hellbender",
+        "amp-axolotl",
+        "amp-tiger",
+        "amp-firesalamander",
+        "amp-newt"
       ]
     },
     {
-      "name": "Alligatoridae",
+      "name": "Anura",
       "members": [
-        "narrow-caiman",
-        "hard-dwarf-caiman",
-        "alligator",
-        "narrow-chinese-alligator"
-      ]
-    },
-    {
-      "name": "Gavialidae",
-      "members": [
-        "narrow-gharial",
-        "narrow-tomistoma"
+        "amp-firebelly",
+        "amp-clawed",
+        "amp-frog",
+        "sn-bullfrog",
+        "amp-toad",
+        "amp-treefrog"
       ]
     }
   ]
