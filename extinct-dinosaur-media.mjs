@@ -47,6 +47,62 @@ export const dinosaurPhotos = {
     url: 'https://commons.wikimedia.org/wiki/File:202007_Tyrannosaurus_rex.svg',
     kind: 'Reconstruction',
   },
+  'dt-dino-psittacosaurus': {
+    src: './assets/photos/dt-dino-psittacosaurus.jpg',
+    creator: 'Nobu Tamura',
+    license: 'CC BY-SA 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_BW.jpg',
+    kind: 'Reconstruction',
+  },
+  'dt-dino-protoceratops': {
+    src: './assets/photos/dt-dino-protoceratops.png',
+    creator: 'PaleoNeolitic',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_Restoration.png',
+    kind: 'Reconstruction',
+  },
+  'dt-dino-diabloceratops': {
+    src: './assets/photos/dt-dino-diabloceratops.png',
+    creator: 'TotalDino',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Diabloceratops_TD.png',
+    kind: 'Reconstruction',
+  },
+  'dt-dino-centrosaurus': {
+    src: './assets/photos/dt-dino-centrosaurus.png',
+    creator: 'Fred Wierum',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Centrosaurus.png',
+    kind: 'Reconstruction',
+  },
+  'dt-dino-styracosaurus': {
+    src: './assets/photos/dt-dino-styracosaurus.png',
+    creator: 'TotalDino',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Styracosaurus_TD.png',
+    kind: 'Reconstruction',
+  },
+  'dt-dino-anchiceratops': {
+    src: './assets/photos/dt-dino-anchiceratops.png',
+    creator: 'Connor Ashbridge',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Anchiceratops_ornatus_life_reconstruction.png',
+    kind: 'Reconstruction',
+  },
+  'dt-dino-triceratops': {
+    src: './assets/photos/dt-dino-triceratops.png',
+    creator: 'Connor Ashbridge',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    url: 'https://commons.wikimedia.org/wiki/File:Triceratops_horridus.png',
+    kind: 'Reconstruction',
+  },
 };
 
 export const dinosaurGalleries = {
@@ -81,6 +137,17 @@ export const dinosaurGalleries = {
       caption: 'Alternate life reconstruction based on specimen AMNH 5027.',
     },
   ],
+  'dt-dino-triceratops': [
+    {
+      src: './assets/photos/dt-dino-triceratops-mount.jpg',
+      creator: 'Tiia Monto',
+      license: 'CC BY-SA 3.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+      url: 'https://commons.wikimedia.org/wiki/File:Triceratops_horridus.jpg',
+      kind: 'Fossil',
+      caption: 'Triceratops on display at the National Museum of Natural Sciences in Madrid.',
+    },
+  ],
 };
 
 export const dinosaurFraming = {
@@ -90,4 +157,11 @@ export const dinosaurFraming = {
   'dt-dino-daspletosaurus': { fit: 'contain' },
   'dt-dino-tarbosaurus': { fit: 'contain' },
   'dt-dino-tyrannosaurus': { fit: 'cover' },
+  'dt-dino-psittacosaurus': { fit: 'contain' },
+  'dt-dino-protoceratops': { fit: 'contain' },
+  'dt-dino-diabloceratops': { fit: 'contain' },
+  'dt-dino-centrosaurus': { fit: 'contain' },
+  'dt-dino-styracosaurus': { fit: 'contain' },
+  'dt-dino-anchiceratops': { fit: 'contain' },
+  'dt-dino-triceratops': { fit: 'contain' },
 };
