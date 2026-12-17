@@ -66,7 +66,7 @@ export function scoreTree(guess, answer) {
   return {correct: matched.length, total: answerClades.size, matched, complete, partial};
 }
 
-/** Mark the submitted versions of clades so edits never inherit stale feedback. */
+/** Mark the clades in an individual submitted guess. */
 export function submittedFeedback(guess, score) {
   const feedback = new Map();
   function visit(tree) {
@@ -77,5 +77,30 @@ export function submittedFeedback(guess, score) {
     tree.forEach(visit);
   }
   visit(guess);
+  return feedback;
+}
+
+/** Carry earned feedback onto the current branches that still qualify. */
+export function retainedFeedback(forest, guesses, answer) {
+  const confirmedTopologies = new Set();
+  const confirmedMembers = new Set();
+  for (const guess of guesses) {
+    const score = scoreTree(guess, answer);
+    for (const [key, mark] of submittedFeedback(guess, score)) {
+      if (mark === 'complete') confirmedTopologies.add(key);
+    }
+    for (const key of score.partial) confirmedMembers.add(key);
+  }
+
+  const feedback = new Map();
+  if (!confirmedTopologies.size && !confirmedMembers.size) return feedback;
+  function visit(tree) {
+    if (typeof tree === 'string') return;
+    const key = topologyKey(tree);
+    if (confirmedTopologies.has(key)) feedback.set(key, 'complete');
+    else if (confirmedMembers.has(cladeKey(tree))) feedback.set(key, 'partial');
+    tree.forEach(visit);
+  }
+  forest.forEach(visit);
   return feedback;
 }

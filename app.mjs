@@ -1,4 +1,4 @@
-import { cladeKey, leafIds, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
+import { cladeKey, leafIds, retainedFeedback, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
 import { dailyPuzzle, puzzleModes } from './puzzle-modes.mjs';
 import { photos } from './photos.mjs';
 import { photoFraming } from './photo-framing.mjs';
@@ -244,7 +244,7 @@ function render() {
   else if (selection !== null) instructions = 'Activate another dot to connect it.';
   else if (forest.length === 1) instructions = 'Submit your tree or drag between dots to revise its branches.';
   $('instructions').textContent = instructions;
-  const feedback = score ? submittedFeedback(guesses[guesses.length - 1], score) : new Map();
+  const feedback = solution ? new Map() : retainedFeedback(forest, guesses, puzzle.answer);
   const viewport = $('tree-viewport');
   viewport.setAttribute('aria-label', solution ? 'Solution tree' : 'Tree view');
   board.render({

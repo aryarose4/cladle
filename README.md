@@ -28,7 +28,7 @@ Hover over a card for half a second to preview a larger image, or use its magnif
 
 The standalone theme toggle shares the website's `theme` preference. A same-origin iframe follows the parent page's `html[data-theme]` automatically. For a different origin, pass `?theme=light` or `?theme=dark` to set the initial theme and send `{ type: 'cladle-theme', theme: 'dark' }` from the parent when it changes. Cladle reports its content size with `{ type: 'cladle-height', height }`. The standalone toggle is hidden inside an iframe.
 
-After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
+After submitting, green rings confirm clades with all their splits correct. A yellow ring confirms the group contains the right species when a submission has different internal splits. Green rings stay while the confirmed splits are intact. Yellow rings stay while the same species form a group, including as you revise its splits. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
 Each mode switches puzzles at midnight UTC. The Standard rotation has 40 puzzles and the Expert rotation has 30. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts a practice round in the selected mode, with recently added or reclassified rounds first. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
 

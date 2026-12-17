@@ -286,7 +286,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
     dot.type = 'button';
     dot.dataset.port = cladeKey(tree);
     dot.dataset.kind = isBracket ? 'bracket' : 'card';
-    const hint = mark === 'complete' ? ', correct clade' : mark === 'partial' ? ', right species, different splits' : '';
+    const hint = mark === 'complete' ? ', correct clade' : mark === 'partial' ? ', right species, check the splits' : '';
     dot.setAttribute('aria-label', `${isBracket ? 'Bracket' : 'Card'} connection for ${nameOf(tree)}${hint}`);
     dot.setAttribute('aria-pressed', state.selection === tree);
     dotTrees.set(dot, tree);
