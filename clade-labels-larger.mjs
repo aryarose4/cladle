@@ -1,61 +1,4 @@
 export const largerCladeLabels = {
-  "great-apes": [
-    {
-      "name": "Hominidae",
-      "members": [
-        "orangutan",
-        "ss-sumatran-orangutan",
-        "gorilla",
-        "human",
-        "chimpanzee",
-        "bonobo"
-      ]
-    },
-    {
-      "name": "Pongo",
-      "members": [
-        "orangutan",
-        "ss-sumatran-orangutan"
-      ]
-    },
-    {
-      "name": "Homininae",
-      "members": [
-        "gorilla",
-        "human",
-        "chimpanzee",
-        "bonobo"
-      ]
-    },
-    {
-      "name": "Pan",
-      "members": [
-        "chimpanzee",
-        "bonobo"
-      ]
-    }
-  ],
-  "wild-cats": [
-    {
-      "name": "Felidae",
-      "members": [
-        "tiger",
-        "lion",
-        "leopard",
-        "lynx",
-        "cheetah",
-        "puma"
-      ]
-    },
-    {
-      "name": "Panthera",
-      "members": [
-        "tiger",
-        "lion",
-        "leopard"
-      ]
-    }
-  ],
   "whales-and-kin": [
     {
       "name": "Cetruminantia",
@@ -102,6 +45,57 @@ export const largerCladeLabels = {
       ]
     }
   ],
+  "garden-crops": [
+    {
+      "name": "Mesangiospermae",
+      "members": [
+        "corn",
+        "narrow-sorghum",
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat",
+        "cabbage",
+        "tomato",
+        "potato"
+      ]
+    },
+    {
+      "name": "Core grasses",
+      "members": [
+        "corn",
+        "narrow-sorghum",
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "BOP clade",
+      "members": [
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "Pentapetalae",
+      "members": [
+        "cabbage",
+        "tomato",
+        "potato"
+      ]
+    },
+    {
+      "name": "Solanum",
+      "members": [
+        "tomato",
+        "potato"
+      ]
+    }
+  ],
   "wide-seed-packaging": [
     {
       "name": "Gymnospermae",
@@ -113,9 +107,9 @@ export const largerCladeLabels = {
     {
       "name": "Angiospermae",
       "members": [
-        "rice",
         "corn",
         "narrow-sorghum",
+        "rice",
         "narrow-pepper",
         "tomato"
       ]
@@ -125,9 +119,9 @@ export const largerCladeLabels = {
       "members": [
         "wide-pine",
         "ginkgo",
-        "rice",
         "corn",
         "narrow-sorghum",
+        "rice",
         "narrow-pepper",
         "tomato"
       ]
@@ -138,11 +132,135 @@ export const largerCladeLabels = {
         "bracken",
         "wide-pine",
         "ginkgo",
-        "rice",
         "corn",
         "narrow-sorghum",
+        "rice",
         "narrow-pepper",
         "tomato"
+      ]
+    }
+  ],
+  "narrow-bird-branches": [
+    {
+      "name": "Galliformes",
+      "members": [
+        "junglefowl",
+        "narrow-turkey"
+      ]
+    },
+    {
+      "name": "Galloanserae",
+      "members": [
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck"
+      ]
+    },
+    {
+      "name": "Eufalconimorphae",
+      "members": [
+        "narrow-peregrine",
+        "narrow-budgerigar",
+        "finch",
+        "narrow-chickadee"
+      ]
+    },
+    {
+      "name": "Aves",
+      "members": [
+        "narrow-ostrich",
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck",
+        "narrow-peregrine",
+        "narrow-budgerigar",
+        "finch",
+        "narrow-chickadee"
+      ]
+    }
+  ],
+  "narrow-falcons-and-parrots": [
+    {
+      "name": "Accipitridae",
+      "members": [
+        "narrow-eagle",
+        "narrow-hawk"
+      ]
+    },
+    {
+      "name": "Psittacopasserae",
+      "members": [
+        "narrow-budgerigar",
+        "finch",
+        "narrow-chickadee"
+      ]
+    },
+    {
+      "name": "Eufalconimorphae",
+      "members": [
+        "narrow-peregrine",
+        "narrow-budgerigar",
+        "finch",
+        "narrow-chickadee"
+      ]
+    },
+    {
+      "name": "Neognathae",
+      "members": [
+        "narrow-mallard",
+        "wide-wood-duck",
+        "xb-black-swan",
+        "narrow-eagle",
+        "narrow-hawk",
+        "narrow-peregrine",
+        "narrow-budgerigar",
+        "finch",
+        "narrow-chickadee"
+      ]
+    }
+  ],
+  "narrow-crocodilians": [
+    {
+      "name": "Alligatoridae",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator"
+      ]
+    },
+    {
+      "name": "Gavialidae",
+      "members": [
+        "narrow-gharial",
+        "narrow-tomistoma"
+      ]
+    },
+    {
+      "name": "Crocodylia",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile",
+        "narrow-gharial",
+        "narrow-tomistoma"
+      ]
+    },
+    {
+      "name": "Archosauria",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile",
+        "narrow-gharial",
+        "narrow-tomistoma",
+        "narrow-ostrich"
       ]
     }
   ],
@@ -172,40 +290,6 @@ export const largerCladeLabels = {
         "narrow-eggplant",
         "tomato",
         "potato"
-      ]
-    }
-  ],
-  "amp-salamanders": [
-    {
-      "name": "Cryptobranchidae",
-      "members": [
-        "amp-giant",
-        "amp-hellbender"
-      ]
-    },
-    {
-      "name": "Ambystoma",
-      "members": [
-        "amp-axolotl",
-        "amp-tiger"
-      ]
-    },
-    {
-      "name": "Salamandridae",
-      "members": [
-        "amp-newt",
-        "amp-firesalamander"
-      ]
-    },
-    {
-      "name": "Caudata",
-      "members": [
-        "amp-giant",
-        "amp-hellbender",
-        "amp-axolotl",
-        "amp-tiger",
-        "amp-newt",
-        "amp-firesalamander"
       ]
     }
   ],
@@ -281,6 +365,56 @@ export const largerCladeLabels = {
         "mammal-gray-wolf",
         "hard-giant-panda",
         "mammal-bear"
+      ]
+    }
+  ],
+  "exp-farmyard": [
+    {
+      "name": "Amniota",
+      "members": [
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck",
+        "mammal-horse",
+        "mammal-zebra",
+        "mammal-sheep",
+        "mammal-goat",
+        "cattle"
+      ]
+    },
+    {
+      "name": "Galloanserae",
+      "members": [
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck"
+      ]
+    },
+    {
+      "name": "Phasianidae",
+      "members": [
+        "junglefowl",
+        "narrow-turkey"
+      ]
+    },
+    {
+      "name": "Laurasiatheria",
+      "members": [
+        "mammal-horse",
+        "mammal-zebra",
+        "mammal-sheep",
+        "mammal-goat",
+        "cattle"
+      ]
+    },
+    {
+      "name": "Bovidae",
+      "members": [
+        "mammal-sheep",
+        "mammal-goat",
+        "cattle"
       ]
     }
   ],
@@ -383,6 +517,230 @@ export const largerCladeLabels = {
       ]
     }
   ],
+  "exp-tree-climbers": [
+    {
+      "name": "Mammalia",
+      "members": [
+        "mammal-echidna",
+        "mammal-platypus",
+        "koala",
+        "sugar-glider",
+        "flying-squirrel",
+        "orangutan",
+        "ss-sumatran-orangutan",
+        "human",
+        "chimpanzee"
+      ]
+    },
+    {
+      "name": "Theria",
+      "members": [
+        "koala",
+        "sugar-glider",
+        "flying-squirrel",
+        "orangutan",
+        "ss-sumatran-orangutan",
+        "human",
+        "chimpanzee"
+      ]
+    },
+    {
+      "name": "Diprotodontia",
+      "members": [
+        "koala",
+        "sugar-glider"
+      ]
+    },
+    {
+      "name": "Euarchontoglires",
+      "members": [
+        "flying-squirrel",
+        "orangutan",
+        "ss-sumatran-orangutan",
+        "human",
+        "chimpanzee"
+      ]
+    },
+    {
+      "name": "Hominidae",
+      "members": [
+        "orangutan",
+        "ss-sumatran-orangutan",
+        "human",
+        "chimpanzee"
+      ]
+    }
+  ],
+  "exp-woodland-vertebrates": [
+    {
+      "name": "Amniota",
+      "members": [
+        "narrow-mallard",
+        "wide-wood-duck",
+        "narrow-eagle",
+        "narrow-hawk",
+        "finch",
+        "narrow-chickadee",
+        "lynx",
+        "mammal-gray-wolf",
+        "mammal-bear"
+      ]
+    },
+    {
+      "name": "Neognathae",
+      "members": [
+        "narrow-mallard",
+        "wide-wood-duck",
+        "narrow-eagle",
+        "narrow-hawk",
+        "finch",
+        "narrow-chickadee"
+      ]
+    },
+    {
+      "name": "Telluraves",
+      "members": [
+        "narrow-eagle",
+        "narrow-hawk",
+        "finch",
+        "narrow-chickadee"
+      ]
+    },
+    {
+      "name": "Accipitridae",
+      "members": [
+        "narrow-eagle",
+        "narrow-hawk"
+      ]
+    },
+    {
+      "name": "Carnivora",
+      "members": [
+        "lynx",
+        "mammal-gray-wolf",
+        "mammal-bear"
+      ]
+    },
+    {
+      "name": "Caniformia",
+      "members": [
+        "mammal-gray-wolf",
+        "mammal-bear"
+      ]
+    }
+  ],
+  "exp-wild-geese": [
+    {
+      "name": "Aves",
+      "members": [
+        "narrow-ostrich",
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck",
+        "xb-black-swan",
+        "xb-canada-goose",
+        "xb-greylag",
+        "narrow-eagle"
+      ]
+    },
+    {
+      "name": "Galloanserae",
+      "members": [
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck",
+        "xb-black-swan",
+        "xb-canada-goose",
+        "xb-greylag"
+      ]
+    },
+    {
+      "name": "Phasianidae",
+      "members": [
+        "junglefowl",
+        "narrow-turkey"
+      ]
+    },
+    {
+      "name": "Anatidae",
+      "members": [
+        "narrow-mallard",
+        "wide-wood-duck",
+        "xb-black-swan",
+        "xb-canada-goose",
+        "xb-greylag"
+      ]
+    },
+    {
+      "name": "Anserinae",
+      "members": [
+        "xb-black-swan",
+        "xb-canada-goose",
+        "xb-greylag"
+      ]
+    }
+  ],
+  "exp-grocery-grains": [
+    {
+      "name": "Angiospermae",
+      "members": [
+        "corn",
+        "narrow-sorghum",
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat",
+        "cabbage",
+        "narrow-pepper",
+        "tomato"
+      ]
+    },
+    {
+      "name": "Poaceae",
+      "members": [
+        "corn",
+        "narrow-sorghum",
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "BOP clade",
+      "members": [
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "Pooideae",
+      "members": [
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "Pentapetalae",
+      "members": [
+        "cabbage",
+        "narrow-pepper",
+        "tomato"
+      ]
+    },
+    {
+      "name": "Solanaceae",
+      "members": [
+        "narrow-pepper",
+        "tomato"
+      ]
+    }
+  ],
   "exp-spores-seeds-pine": [
     {
       "name": "Euphyllophyta",
@@ -435,6 +793,108 @@ export const largerCladeLabels = {
       ]
     }
   ],
+  "exp-long-snouts": [
+    {
+      "name": "Amniota",
+      "members": [
+        "turtle",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile",
+        "wide-tapir",
+        "mammal-rhino",
+        "hippo",
+        "orca",
+        "dolphin"
+      ]
+    },
+    {
+      "name": "Archelosauria",
+      "members": [
+        "turtle",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile"
+      ]
+    },
+    {
+      "name": "Crocodylia",
+      "members": [
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile"
+      ]
+    },
+    {
+      "name": "Laurasiatheria",
+      "members": [
+        "wide-tapir",
+        "mammal-rhino",
+        "hippo",
+        "orca",
+        "dolphin"
+      ]
+    },
+    {
+      "name": "Whippomorpha",
+      "members": [
+        "hippo",
+        "orca",
+        "dolphin"
+      ]
+    }
+  ],
+  "exp-frogs-and-newts": [
+    {
+      "name": "Lissamphibia",
+      "members": [
+        "amp-giant",
+        "amp-hellbender",
+        "amp-axolotl",
+        "amp-tiger",
+        "amp-firesalamander",
+        "amp-newt",
+        "amp-firebelly",
+        "amp-toad",
+        "amp-treefrog"
+      ]
+    },
+    {
+      "name": "Caudata",
+      "members": [
+        "amp-giant",
+        "amp-hellbender",
+        "amp-axolotl",
+        "amp-tiger",
+        "amp-firesalamander",
+        "amp-newt"
+      ]
+    },
+    {
+      "name": "Salamandroidea",
+      "members": [
+        "amp-axolotl",
+        "amp-tiger",
+        "amp-firesalamander",
+        "amp-newt"
+      ]
+    },
+    {
+      "name": "Anura",
+      "members": [
+        "amp-firebelly",
+        "amp-toad",
+        "amp-treefrog"
+      ]
+    },
+    {
+      "name": "Hyloidea",
+      "members": [
+        "amp-toad",
+        "amp-treefrog"
+      ]
+    }
+  ],
   "exp-two-toed-and-three-toed": [
     {
       "name": "Paenungulata",
@@ -476,6 +936,116 @@ export const largerCladeLabels = {
       "members": [
         "dt-mammal-brown-throated-sloth",
         "dt-mammal-megatherium"
+      ]
+    }
+  ],
+  "exp-crocodilian-jaws": [
+    {
+      "name": "Archosauria",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile",
+        "narrow-gharial",
+        "narrow-tomistoma",
+        "narrow-mallard",
+        "wide-wood-duck"
+      ]
+    },
+    {
+      "name": "Crocodylia",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile",
+        "narrow-gharial",
+        "narrow-tomistoma"
+      ]
+    },
+    {
+      "name": "Alligatoridae",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator"
+      ]
+    },
+    {
+      "name": "Longirostres",
+      "members": [
+        "narrow-crocodile",
+        "narrow-gharial",
+        "narrow-tomistoma"
+      ]
+    },
+    {
+      "name": "Gavialidae",
+      "members": [
+        "narrow-gharial",
+        "narrow-tomistoma"
+      ]
+    }
+  ],
+  "exp-ancient-grains": [
+    {
+      "name": "Angiospermae",
+      "members": [
+        "corn",
+        "narrow-sorghum",
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat",
+        "cabbage",
+        "sn-tobacco",
+        "narrow-pepper"
+      ]
+    },
+    {
+      "name": "Poaceae",
+      "members": [
+        "corn",
+        "narrow-sorghum",
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "Andropogoneae",
+      "members": [
+        "corn",
+        "narrow-sorghum"
+      ]
+    },
+    {
+      "name": "BOP clade",
+      "members": [
+        "rice",
+        "sn-oat",
+        "narrow-barley",
+        "narrow-wheat"
+      ]
+    },
+    {
+      "name": "Pentapetalae",
+      "members": [
+        "cabbage",
+        "sn-tobacco",
+        "narrow-pepper"
+      ]
+    },
+    {
+      "name": "Solanaceae",
+      "members": [
+        "sn-tobacco",
+        "narrow-pepper"
       ]
     }
   ],
@@ -542,6 +1112,79 @@ export const largerCladeLabels = {
         "lynx",
         "cheetah",
         "puma"
+      ]
+    }
+  ],
+  "hard-galloanseres": [
+    {
+      "name": "Galloanseres",
+      "members": [
+        "junglefowl",
+        "narrow-turkey",
+        "narrow-mallard",
+        "wide-wood-duck",
+        "xb-black-swan",
+        "xb-canada-goose",
+        "xb-greylag"
+      ]
+    },
+    {
+      "name": "Galliformes",
+      "members": [
+        "junglefowl",
+        "narrow-turkey"
+      ]
+    },
+    {
+      "name": "Anatinae",
+      "members": [
+        "narrow-mallard",
+        "wide-wood-duck"
+      ]
+    },
+    {
+      "name": "Anserinae",
+      "members": [
+        "xb-black-swan",
+        "xb-canada-goose",
+        "xb-greylag"
+      ]
+    }
+  ],
+  "hard-crocodylia": [
+    {
+      "name": "Crocodylia",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator",
+        "narrow-crocodile",
+        "narrow-gharial",
+        "narrow-tomistoma"
+      ]
+    },
+    {
+      "name": "Caimaninae",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman"
+      ]
+    },
+    {
+      "name": "Alligatoridae",
+      "members": [
+        "narrow-caiman",
+        "hard-dwarf-caiman",
+        "alligator",
+        "narrow-chinese-alligator"
+      ]
+    },
+    {
+      "name": "Gavialidae",
+      "members": [
+        "narrow-gharial",
+        "narrow-tomistoma"
       ]
     }
   ]
