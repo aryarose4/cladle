@@ -44,8 +44,8 @@ const tree = [[['gharial', 'frog'], 'cheetah'], 'dolphin'];
 const outside = ['anemone', 'butterfly', 'octopus', 'jelly', 'turtle'];
 const forest = [tree, ...outside];
 const screenshotLayout = { cardWidth: 128, cardHeight: 136, branchWidth: 23, forest };
-function countConflicts(changes) {
-  const positions = new Map([...screenshot, ...changes]);
+function countConflicts(changes, start = screenshot) {
+  const positions = new Map([...start, ...changes]);
   const centers = new Map(Array.from(positions, ([id, { x, y }]) => [id, { x, y: y + 68 }]));
   return layoutConflictCount(forest, centers, 128, 136, 23);
 }
@@ -56,10 +56,36 @@ assert(result.get('dolphin').y > screenshot.get('dolphin').y);
 assert.equal(result.get('gharial').x, result.get('frog').x);
 assert(outside.every(id => !result.has(id)));
 assert.equal(countConflicts(result), 0);
+const dolphin = screenshot.get('dolphin');
+const cleared = result.get('dolphin');
+assert(Math.hypot(cleared.x - dolphin.x, cleared.y - dolphin.y) < 635);
+
+const reflected = new Map(Array.from(screenshot, ([id, { x, y }]) => [id, { x, y: 2000 - y }]));
+const above = arrangeConnection(tree, reflected, new Set(), screenshotLayout);
+assert(above.get('dolphin').y < reflected.get('dolphin').y);
+assert.equal(countConflicts(above, reflected), 0);
 
 const dropped = arrangeConnection(tree, screenshot, new Set(['dolphin']), {
   ...screenshotLayout, alignPair: false, anchor: 'dolphin',
 });
 assert.deepStrictEqual(dropped.get('dolphin'), screenshot.get('dolphin'));
 assert.equal(countConflicts(dropped), 0);
+// Newly attached source must not pull an established nested target across board.
+const nestedPair = ['spino', 'yuty'];
+const nestedTree = [['allo', [nestedPair, 'gorgo']], 'daspleto'];
+const nestedPoints = new Map(Object.entries({
+  spino: [580, 511], yuty: [914, 790], allo: [746, 615],
+  gorgo: [914, 966], daspleto: [529, 1030],
+}).map(([id, [x, y]]) => [id, { x, y }]));
+const nestedResult = arrangeConnection(nestedPair, nestedPoints, new Set(), {
+  cardWidth: 128, cardHeight: 136, branchWidth: 23,
+  component: nestedTree, forest: [nestedTree],
+});
+assert.deepStrictEqual(nestedResult.get('yuty'), { x: 922, y: 790 });
+assert.deepStrictEqual(nestedResult.get('spino'), { x: 922, y: 511 });
+for (const id of ['allo', 'gorgo', 'daspleto']) {
+  assert.deepStrictEqual(nestedResult.get(id), nestedPoints.get(id));
+}
+assert.equal(layoutConflictCount([nestedTree], new Map(Array.from(nestedResult,
+  ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
 console.log('connection layout tests passed');

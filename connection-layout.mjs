@@ -10,6 +10,8 @@ export function arrangeConnection(branch, points, manualIds, layout) {
   const joined = new Set(leafIds(branch));
   const ids = leafIds(component);
   const affected = new Set(ids);
+  const nestedPair = alignPair && component !== branch && Array.isArray(branch)
+    && branch.every(id => typeof id === 'string');
   const current = new Map(points);
   const targets = new Map(points);
   function withinBounds({ x, y }) {
@@ -25,7 +27,8 @@ export function arrangeConnection(branch, points, manualIds, layout) {
       centers.set(id, { x: point.x, y: point.y + cardHeight / 2 });
       if (affected.has(id)) {
         const original = targets.get(id);
-        const weight = id === anchor ? 10000 : manualIds.has(id) ? 48 : joined.has(id) ? 1 : 4;
+        const weight = id === anchor ? 10000 : manualIds.has(id) ? 48
+          : !joined.has(id) || (nestedPair && id === branch[1]) ? 4 : 1;
         cost += weight * ((point.x - original.x) ** 2 + (point.y - original.y) ** 2);
       }
       for (let i = index + 1; i < entries.length; i++) {
@@ -46,18 +49,54 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     node.forEach(align);
     if (!alignPair || !node.every(child => typeof child === 'string')) return;
     if (node.every(id => manualIds.has(id))) return;
-    const fixed = node.find(id => id === anchor || manualIds.has(id)) || node[0];
+    const fixed = node.find(id => id === anchor || manualIds.has(id)) || node[nestedPair ? 1 : 0];
     const moving = node.find(id => id !== fixed);
     current.set(moving, withinBounds({ ...current.get(moving), x: current.get(fixed).x }));
   }
   align(branch);
-  current.forEach((p, id) => targets.set(id, p));
+  if (component === branch) current.forEach((p, id) => targets.set(id, p));
   let bestScore = score();
   const rowGap = cardHeight + clearance;
   const columnGap = cardWidth + clearance;
 
-  // Try moving the new leaf outside its sibling's full vertical span. Pull a long
-  // crossing arm toward that sibling, allowing nearby room for other cards.
+  // Move a new pair together around its established target, scoring travel
+  // from the player's original positions rather than the alignment seed.
+  if (nestedPair && !manualIds.has(branch[0])) {
+    const [source, target] = branch;
+    let best = new Map(current);
+    const destination = points.get(target);
+    const start = points.get(source);
+    const rows = new Set([start.y, destination.y - rowGap, destination.y + rowGap]);
+    points.forEach((point, id) => {
+      if (!joined.has(id)) rows.add(point.y - rowGap).add(point.y + rowGap);
+    });
+    function pairScore(cost) {
+      // The source is joining the target's lane. Measure the extra horizontal
+      // move from that lane so a tiny lane change does not force a long detour.
+      const { x } = current.get(source);
+      return [cost[0], cost[1] - (x - start.x) ** 2 + (x - destination.x) ** 2];
+    }
+    let bestPairScore = pairScore(bestScore);
+    const nudges = manualIds.has(target) ? [0, 8, -8, 20, -20] : [0, 8, -8, 20, -20, branchWidth, -branchWidth];
+    for (const dx of nudges) {
+      for (const y of rows) {
+        current.set(target, withinBounds({ x: destination.x + dx, y: destination.y }));
+        current.set(source, withinBounds({ x: destination.x + dx, y }));
+        const cost = score();
+        const ranked = pairScore(cost);
+        if (better(ranked, bestPairScore)) {
+          bestScore = cost;
+          bestPairScore = ranked;
+          best = new Map(current);
+        }
+      }
+    }
+    current.clear();
+    best.forEach((point, id) => current.set(id, point));
+  }
+
+  // Walk outward from both edges of the sibling subtree. A bracket can clear
+  // at a smaller gap than a full card when the route has enough horizontal room.
   if (bestScore[0] && Array.isArray(branch)) {
     const leaf = branch.find(child => typeof child === 'string');
     const sibling = branch.find(Array.isArray);
@@ -68,25 +107,45 @@ export function arrangeConnection(branch, points, manualIds, layout) {
       const top = Math.min(...members.map(member => member.y));
       const bottom = Math.max(...members.map(member => member.y));
       const baseX = !manualIds.has(leaf) && Math.abs(point.x - lane) > columnGap ? lane : point.x;
-      const xs = new Set([baseX]);
+      const xs = new Set([baseX, point.x]);
+      if (baseX !== point.x) {
+        const towardSibling = Math.sign(baseX - point.x);
+        for (const step of [clearance, 2 * clearance, branchWidth]) xs.add(point.x + towardSibling * step);
+      }
+      const rows = new Set([point.y, top - clearance, bottom + clearance, top - rowGap, bottom + rowGap]);
       current.forEach(neighbor => {
         for (const x of [neighbor.x - columnGap, neighbor.x + columnGap]) {
           if (Math.abs(baseX - x) <= columnGap) xs.add(x);
         }
+        for (const gap of [clearance, cardHeight / 2 + clearance, rowGap]) {
+          rows.add(neighbor.y - gap).add(neighbor.y + gap);
+        }
       });
       let best = point;
-      const rows = [top - rowGap, bottom + rowGap].sort((a, b) => Math.abs(a - point.y) - Math.abs(b - point.y));
-      for (const y of rows) {
+      function routeScore(cost, candidate) {
+        const arm = baseX === point.x ? 0 : (candidate.x - baseX) ** 2 / 24;
+        return [cost[0], cost[1] + arm];
+      }
+      let bestRouteScore = routeScore(bestScore, point);
+      let clearSide = null;
+      const routes = Array.from(rows).filter(y => y <= top - clearance || y >= bottom + clearance)
+        .filter(y => y >= minY && y <= maxY)
+        .sort((a, b) => Math.abs(a - point.y) - Math.abs(b - point.y));
+      for (const y of routes) {
+        const side = y < top ? -1 : 1;
+        if (clearSide !== null && side !== clearSide) continue;
         for (const x of xs) {
           const candidate = withinBounds({ x, y });
           current.set(leaf, candidate);
           const cost = score();
-          if (better(cost, bestScore)) {
+          const ranked = routeScore(cost, candidate);
+          if (better(ranked, bestRouteScore)) {
             best = candidate;
             bestScore = cost;
+            bestRouteScore = ranked;
+            if (cost[0] === 0) clearSide = side;
           }
         }
-        if (bestScore[0] === 0) break;
       }
       current.set(leaf, best);
     }
