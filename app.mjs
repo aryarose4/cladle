@@ -175,7 +175,7 @@ function joinTrees(source, target) {
   if (result) {
     hasConnected = true;
     hideConnectionHint();
-    edit(result.forest, result.branch);
+    edit(result.forest, result.branch, board.layoutConnection(result.branch), result.branch);
   } else {
     selection = null;
     render();
@@ -266,7 +266,7 @@ function describeScore(score) {
   return score.partial.length ? `${full}, ${score.partial.length} with the right species` : full;
 }
 
-function render(resetView = false, animateLayout = false) {
+function render(resetView = false, animateLayout = false, movingTree = null) {
   const score = lastScore();
   const finished = won(score) || guesses.length === limit;
   const solution = finished && showingSolution;
@@ -280,7 +280,7 @@ function render(resetView = false, animateLayout = false) {
   board.render({
     roster, names, positions, forest: solution ? [puzzle.answer] : forest,
     selection, finished, feedback, solution, labels: solutionLabels,
-  }, resetView, animateLayout);
+  }, resetView, animateLayout, movingTree);
   const toggle = $('tree-view-toggle');
   toggle.hidden = !finished;
   toggle.textContent = solution ? 'Show My Arrangement' : 'Show Solution';
@@ -320,7 +320,7 @@ function renderHistory() {
   });
 }
 
-function edit(next, focus = next[0], nextPositions = positions) {
+function edit(next, focus = next[0], nextPositions = positions, movingTree = null) {
   const layoutChanged = nextPositions !== positions;
   undoStack.push(layoutChanged ? { forest, positions } : { forest });
   forest = next;
@@ -328,7 +328,7 @@ function edit(next, focus = next[0], nextPositions = positions) {
   selection = null;
   $('status').textContent = '';
   save();
-  render(false, layoutChanged);
+  render(false, layoutChanged, movingTree);
   if (focus !== null) board.focus(focus);
 }
 
@@ -494,6 +494,7 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
                 x: point.x,
                 y: point.y,
                 extraX: Number.isFinite(point.extraX) && point.extraX > 0 ? point.extraX : 0,
+                manual: point.manual !== false,
               };
             }
           }

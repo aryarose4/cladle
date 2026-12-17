@@ -2,6 +2,7 @@ import { cladeKey, leafIds, topologyKey } from './tree.mjs';
 import { bracketPoint, cardBoxes, layoutOverlaps } from './board-geometry.mjs';
 import { untangleCards } from './untangle.mjs';
 import { clamp, createCamera } from './board-camera.mjs';
+import { arrangeConnection } from './connection-layout.mjs';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const padding = 12;
@@ -129,16 +130,32 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
   function moveCard(id, x, y) {
     const layout = dimensions();
-    state.positions[id] = savedPosition(Math.max(x, layout.margin), Math.max(y, padding), layout);
+    state.positions[id] = savedPosition(Math.max(x, layout.margin), Math.max(y, padding), layout, true);
     draw(false);
   }
 
-  function savedPosition(x, y, layout) {
+  function savedPosition(x, y, layout, manual = false) {
     return {
       x: layout.extent ? clamp((x - layout.margin) / layout.extent, 0, 1) : 0,
       extraX: Math.max(0, x - layout.margin - layout.extent),
       y,
+      manual,
     };
+  }
+
+  function layoutConnection(branch) {
+    const layout = dimensions();
+    const points = cardPositions(layout);
+    const manualIds = new Set(Object.keys(state.positions).filter(id => state.positions[id].manual));
+    const arranged = arrangeConnection(branch, points, manualIds, { ...layout, minX: layout.margin, minY: padding });
+    let updated = state.positions;
+    arranged.forEach((point, id) => {
+      const previous = points.get(id);
+      if (Math.abs(point.x - previous.x) < 0.01 && Math.abs(point.y - previous.y) < 0.01) return;
+      if (updated === state.positions) updated = Object.assign(Object.create(null), state.positions);
+      updated[id] = savedPosition(point.x, point.y, layout, manualIds.has(id));
+    });
+    return updated;
   }
 
   function untangle() {
@@ -199,7 +216,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     for (const [id, point] of ordered) {
       const original = points.get(id);
       if (point.x !== original.x || point.y !== original.y) {
-        updated[id] = savedPosition(point.x, point.y, layout);
+        updated[id] = savedPosition(point.x, point.y, layout, state.positions[id] && state.positions[id].manual);
       }
     }
     return updated;
@@ -207,6 +224,13 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
   function cardPositions(layout = dimensions()) {
     return new Map(state.roster.map(({ id }, index) => [id, cardPosition(id, index, layout)]));
+  }
+
+  function displayedPositions() {
+    return new Map(Array.from(cards, ([id, card]) => [id, {
+      x: parseFloat(card.style.left),
+      y: parseFloat(card.style.top),
+    }]));
   }
 
   function solutionLayout(layout) {
@@ -396,8 +420,10 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       if (!connection.moved) {
         if (Math.hypot(event.clientX - connection.startX, event.clientY - connection.startY) < 5) return;
         connection.moved = true;
-        overview = false;
-        connection.stopScroll = panDuringDrag(viewport, camera, () => connection, followConnection);
+        connection.stopScroll = panDuringDrag(viewport, camera, () => connection, () => {
+          overview = false;
+          followConnection();
+        });
       }
       followConnection();
     });
@@ -551,11 +577,22 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     draw();
   }
 
-  function animateLayout(from) {
+  function animateLayout(from, movingTree) {
     const to = state.solution ? solutionLayout(dimensions()).positions : cardPositions();
     const startView = camera.get();
-    const endView = camera.fit(bounds, Math.max(1, startView.scale));
-    overview = true;
+    let frameBounds = bounds;
+    if (movingTree && !overview) {
+      const { cardWidth, cardHeight, branchWidth } = dimensions();
+      const moving = leafIds(movingTree).map(id => to.get(id));
+      frameBounds = {
+        left: Math.min(...moving.map(point => point.x)) - treeDepth(movingTree) * branchWidth,
+        right: Math.max(...moving.map(point => point.x)) + cardWidth,
+        top: Math.min(...moving.map(point => point.y)),
+        bottom: Math.max(...moving.map(point => point.y)) + cardHeight,
+      };
+    }
+    const endView = movingTree ? camera.reveal(frameBounds) : camera.fit(bounds, Math.max(1, startView.scale));
+    if (!movingTree) overview = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       camera.set(endView);
       return;
@@ -564,7 +601,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
     const started = performance.now();
     function frame(now) {
-      const elapsed = Math.min(1, (now - started) / 380);
+      const elapsed = Math.min(1, (now - started) / (movingTree ? 300 : 380));
       const progress = elapsed * elapsed * (3 - 2 * elapsed);
       const mix = (a, b) => a + (b - a) * progress;
       if (elapsed === 1) {
@@ -608,7 +645,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   }).observe(viewport);
 
   surface.addEventListener('focusin', event => {
-    if (!event.target.matches(':focus-visible')) return;
+    if (animation || !event.target.matches(':focus-visible')) return;
     const frame = viewport.getBoundingClientRect();
     const target = event.target.getBoundingClientRect();
     const inset = 8;
@@ -622,15 +659,16 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
   return {
     untangle,
+    layoutConnection,
     frame() {
       stopAnimation();
       animateLayout(cardPositions());
     },
-    render(next, resetView = false, animate = false) {
+    render(next, resetView = false, animate = false, movingTree = null) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;
+      const from = animate && !changedRoster ? displayedPositions() : null;
       stopAnimation();
-      const from = animate ? cardPositions() : null;
       if (changedView && !resetView) savedViews[Number(state.solution)] = { view: camera.get(), overview };
       state = next;
       if (changedRoster || resetView) savedViews = {};
@@ -653,7 +691,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         overview = previous ? previous.overview : true;
         camera.set(overview ? camera.fit(bounds) : previous.view);
       }
-      if (from) animateLayout(from);
+      if (from) animateLayout(from, movingTree);
     },
     zoomBy: camera.zoomBy,
     focus(tree) {

@@ -65,6 +65,17 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
     };
   }
 
+  function reveal(bounds) {
+    const fitted = fit(bounds, view.scale);
+    if (fitted.scale < view.scale) return fitted;
+    const inset = 16;
+    return {
+      scale: view.scale,
+      x: clamp(view.x, inset - bounds.left * view.scale, viewport.clientWidth - inset - bounds.right * view.scale),
+      y: clamp(view.y, inset - bounds.top * view.scale, zoomControls.offsetTop - inset - bounds.bottom * view.scale),
+    };
+  }
+
   viewport.addEventListener('wheel', event => {
     event.preventDefault();
     if (editing() || pinching) return;
@@ -152,5 +163,5 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
     event.preventDefault();
   });
 
-  return { get: () => view, set, translate, worldPoint, fit, zoomBy };
+  return { get: () => view, set, translate, worldPoint, fit, reveal, zoomBy };
 }
