@@ -1,4 +1,5 @@
 // Exact-species freely licensed alternate media; fossil specimen images include museum casts.
+// Images are resized from their sources; reconstruction artwork is labeled separately.
 export const coverageGalleries = {
   "bonobo": [
     {
@@ -1074,6 +1075,16 @@ export const coverageGalleries = {
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Spinobones.jpg",
+      "kind": "Skull reconstruction"
+    }
+  ],
+  "dt-dino-tarbosaurus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-tarbosaurus-commons.jpg",
+      "creator": "Dudva",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Tarbosaurus_bataar_skeleton_in_Mongolian_Natural_History_Museum,_Ulanbataar.jpg",
       "kind": "Fossil specimen"
     }
   ]
