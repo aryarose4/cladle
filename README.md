@@ -18,7 +18,7 @@ Species cards start in a circle. Drag the cards to rearrange them and drag betwe
 
 With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a dot to remove its connection.
 
-Zoom out with the buttons at the bottom right to reveal more space to arrange the cards. Scroll the view to reach cards outside the visible area when you zoom back in.
+Scroll the wheel, pinch, or use the buttons in the lower-right corner to zoom. Drag the grid to pan. With the board focused, the arrow keys pan and `+` and `−` zoom.
 
 Hover over a card for half a second to preview a larger image, or use its magnifying glass to open the full gallery. The magnifying glass also appears on keyboard focus and touchscreens. The gallery loads a higher-resolution image when one is available. For species with multiple images, use the gallery arrows to browse them.
 
@@ -32,7 +32,7 @@ After submitting, green rings confirm clades with all their splits correct. A ye
 
 ## Daily releases
 
-Each mode switches puzzles at midnight UTC using the browser clock. **Past Puzzles** lists released dates for the selected mode. The browser saves progress and card layout per date and puzzle ID. **Reset Puzzle** and a browser refresh restart the current round. **Daily Puzzle** returns to today's round. Open `/dev/` inside the app to use **New Puzzle** and cycle through the catalog in practice mode.
+Each mode switches puzzles at midnight UTC using the browser clock. **Past Puzzles** lists released dates for the selected mode. The browser saves progress and card layout per date and puzzle ID. **Reset** clears the connections and restores the starting layout and zoom while keeping the attempt count and history. Refreshing the browser restarts the current round. **Daily Puzzle** returns to today's round. Open `/dev/` inside the app to use **New Puzzle** and cycle through the catalog in practice mode.
 
 `release-queue.mjs` assigns stable puzzle IDs to UTC dates. The first five dates in each mode are a curated archive and the remaining rounds are shuffled in a fixed order. To schedule more rounds, add them to the appropriate mode catalog and assign their IDs to unused dates or empty mode slots in the queue. Keep released slots intact so existing results and shares still refer to the same puzzle. A mode with no puzzle scheduled for today still has its archive. The browser receives the release queue and answer data.
 

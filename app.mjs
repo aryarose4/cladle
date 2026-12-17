@@ -48,6 +48,7 @@ let showingSolution = true;
 let solutionLabels = new Map();
 
 let connectionHintTimer;
+let connectionGlowTimer;
 let hasConnected = false;
 const connectionHint = document.createElement('p');
 connectionHint.className = 'connection-hint';
@@ -57,6 +58,7 @@ connectionHint.textContent = 'Drag between the dots to connect species.';
 $('tree-viewport').append(connectionHint);
 function hideConnectionHint() {
   clearTimeout(connectionHintTimer);
+  clearTimeout(connectionGlowTimer);
   connectionHint.hidden = true;
   $('tree-viewport').classList.remove('show-connection-hint');
 }
@@ -66,6 +68,7 @@ function startConnectionHint() {
   connectionHintTimer = setTimeout(() => {
     connectionHint.hidden = false;
     $('tree-viewport').classList.add('show-connection-hint');
+    connectionGlowTimer = setTimeout(() => $('tree-viewport').classList.remove('show-connection-hint'), 2400);
   }, 20000);
 }
 
@@ -77,7 +80,7 @@ function validForest(value) {
 }
 
 const board = createBoard({
-  viewport: $('tree-viewport'), stage: $('tree-stage'), surface: $('tree-board'),
+  viewport: $('tree-viewport'), surface: $('tree-board'),
   lines: $('tree-lines'), items: $('board-items'),
 }, {
   select(tree) {
@@ -92,24 +95,16 @@ const board = createBoard({
   join: joinTrees,
   disconnect: removeConnection,
   showPhoto,
-  moved: save
+  moved: save,
+  zoomed(scale, atMinimum, atMaximum) {
+    $('zoom-value').value = `${Math.round(scale * 100)}%`;
+    $('zoom-out').disabled = atMinimum;
+    $('zoom-in').disabled = atMaximum;
+  },
 });
 
-const zoomLevels = [0.6, 0.8, 1, 1.25, 1.5, 1.75, 2];
-const initialZoom = zoomLevels.indexOf(1);
-let zoomIndex = initialZoom;
-function updateZoom(step) {
-  zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + step));
-  board.setScale(zoomLevels[zoomIndex]);
-  renderZoom();
-}
-function renderZoom() {
-  $('zoom-value').value = `${Math.round(zoomLevels[zoomIndex] * 100)}%`;
-  $('zoom-out').disabled = zoomIndex === 0;
-  $('zoom-in').disabled = zoomIndex === zoomLevels.length - 1;
-}
-$('zoom-in').addEventListener('click', () => updateZoom(1));
-$('zoom-out').addEventListener('click', () => updateZoom(-1));
+$('zoom-in').addEventListener('click', () => board.zoomBy(1));
+$('zoom-out').addEventListener('click', () => board.zoomBy(-1));
 
 const photoDialog = $('photo-dialog');
 let pressedBackdrop = false;
@@ -178,6 +173,8 @@ photoDialog.addEventListener('close', () => {
 function joinTrees(source, target) {
   const result = connect(forest, source, target);
   if (result) {
+    hasConnected = true;
+    hideConnectionHint();
     edit(result.forest, result.branch);
   } else {
     selection = null;
@@ -293,6 +290,7 @@ function render(resetView = false) {
   $('feedback-key').hidden = !score || solution;
   $('undo').hidden = finished;
   $('untangle').hidden = finished;
+  $('reset').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
   const hasBranches = forest.some(Array.isArray);
   $('untangle').disabled = !hasBranches;
@@ -345,12 +343,13 @@ function clearProgress() {
 }
 
 $('reset').addEventListener('click', () => {
-  clearProgress();
-  zoomIndex = initialZoom;
+  forest = initialForest();
+  positions = Object.create(null);
+  selection = null;
+  undoStack = [];
   save();
   render(true);
-  renderZoom();
-  $('status').textContent = 'Puzzle reset.';
+  $('status').textContent = 'Board reset.';
 });
 $('untangle').addEventListener('click', () => {
   const next = board.untangle();
@@ -417,6 +416,8 @@ $('share').addEventListener('click', async () => {
 $('help-button').addEventListener('click', () => $('help').showModal());
 function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
   hidePhotoHover();
+  hideConnectionHint();
+  hasConnected = false;
   try {
     sessionStorage.setItem(viewKey, JSON.stringify({
       mode, date: selectedDate, practiceId: isPractice ? nextPuzzle.id : null,

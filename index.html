@@ -46,18 +46,14 @@
               <div id="board-items"></div>
             </div>
           </div>
-        </div>
-        <div id="accessible-solution" class="visually-hidden" hidden></div>
-        <div class="board-footer">
-          <div class="board-notes">
-            <p id="extinct-key" class="board-note" hidden>† Extinct species</p>
-          </div>
           <div class="board-zoom" role="group" aria-label="Board zoom">
             <button type="button" id="zoom-out" class="quiet" aria-label="Zoom out">−</button>
             <output id="zoom-value" aria-label="Board zoom level">100%</output>
             <button type="button" id="zoom-in" class="quiet" aria-label="Zoom in">+</button>
           </div>
         </div>
+        <div id="accessible-solution" class="visually-hidden" hidden></div>
+        <p id="extinct-key" class="board-note" hidden>† Extinct species</p>
         <ul id="feedback-key" class="feedback-key" hidden>
           <li class="complete">Correct clade</li>
           <li class="partial">Right species, check the splits</li>
@@ -65,9 +61,9 @@
         <div id="edit-actions" class="actions">
           <button type="button" id="undo" class="quiet">Undo</button>
           <button type="button" id="untangle" class="quiet">Untangle</button>
-          <button type="button" id="reset" class="quiet">Reset Puzzle</button>
+          <button type="button" id="reset" class="quiet">Reset</button>
         </div>
-        <button type="button" id="submit" class="submit">Submit Tree</button>
+        <button type="button" id="submit" class="submit">Check Answer</button>
         <p id="status" role="status"></p>
         <section id="result" hidden aria-labelledby="result-title">
           <h3 id="result-title">Sources</h3>
@@ -115,7 +111,7 @@
     <ol>
       <li>Drag between card or bracket dots to connect them.</li>
       <li>Double-click a bracket to delete it or a card’s dot to detach the card.</li>
-      <li>Submit your tree. <strong>Green</strong> confirms the group and its splits. <strong>Yellow</strong> confirms the species in the group. Rings stay while their confirmed relationships still apply.</li>
+      <li>Choose <strong>Check Answer</strong> when your tree is connected. <strong>Green</strong> confirms the group and its splits. <strong>Yellow</strong> confirms the species in the group. Rings stay while their confirmed relationships still apply.</li>
     </ol>
     <form method="dialog"><button>Play</button></form>
   </dialog>
