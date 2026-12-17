@@ -166,4 +166,44 @@ assert(beside.get('source').x + 128 < packed.get('a').x);
 assert(beside.get('source').y > beside.get('target').y);
 assert.equal(layoutConflictCount([packedTree], new Map(Array.from(beside,
   ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
+
+// Inserting barley at hand-placed wheat used to collapse the whole Food
+// crops tree into one column. The deeper pair fits to the right of rice.
+const grainPair = ['barley', 'wheat'];
+const crops = [['cabbage', ['tomato', 'potato']], [[[[grainPair, 'rice'], 'sorghum'], 'oat'], 'maize']];
+const grains = new Map(Object.entries({
+  cabbage: [549, 20], tomato: [358, 171], potato: [358, 321.5], wheat: [549, 321.5],
+  rice: [549, 472.3], sorghum: [154, 552], oat: [382, 630], maize: [549, 727], barley: [474, 878],
+}).map(([id, [x, y]]) => [id, { x: 500 + x / 1.062, y: 500 + y / 1.062 }]));
+for (const manual of [new Set(), new Set(['wheat']), new Set(grains.keys())]) {
+  const placed = arrangeConnection(grainPair, grains, manual, {
+    cardWidth: 128, cardHeight: 136, branchWidth: 23, component: crops, forest: [crops],
+  });
+  const wheat = placed.get('wheat');
+  const barley = placed.get('barley');
+  assert(wheat.x > placed.get('rice').x + 128 + 23);
+  assert.equal(wheat.y, grains.get('wheat').y);
+  assert.equal(wheat.x, barley.x);
+  assert.equal(barley.y - wheat.y, 142);
+  for (const [id, point] of grains) {
+    if (!grainPair.includes(id)) assert.deepStrictEqual(placed.get(id), point);
+  }
+  assert.equal(layoutConflictCount([crops], new Map(Array.from(placed,
+    ([id, point]) => [id, { x: point.x, y: point.y + 68 }])), 128, 136, 23), 0);
+}
+
+// Even if a taller stack would be clear, prefer an available right-hand
+// column when it keeps the existing two rows.
+const fork = [pair, 'c'];
+const short = new Map([
+  ['a', { x: 790, y: 580 }], ['b', { x: 500, y: 500 }], ['c', { x: 500, y: 642 }],
+]);
+const right = arrangeConnection(pair, short, new Set(), {
+  cardWidth: 128, cardHeight: 136, branchWidth: 23, component: fork, forest: [fork],
+});
+assert.deepStrictEqual(right.get('c'), short.get('c'));
+assert.equal(right.get('a').y, right.get('c').y);
+assert.equal(right.get('b').y, short.get('b').y);
+assert.equal(right.get('a').x, right.get('b').x);
+assert(right.get('a').x > right.get('c').x + 128);
 console.log('connection layout tests passed');

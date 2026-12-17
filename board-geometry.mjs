@@ -1,3 +1,5 @@
+export const bracketClearance = 10;
+
 export function cardBoxes(points, width, height) {
   return Array.from(points.values(), point => ({
     point, left: point.x, right: point.x + width,
@@ -10,8 +12,8 @@ export function bracketPoint(a, b, boxes, spacing) {
   let x = Math.min(a.x, b.x) - spacing;
   // Keep the attachment dot clear of a card even when branches cross behind it.
   for (const box of boxes) {
-    if (y >= box.top - 10 && y <= box.bottom + 10
-        && x >= box.left - 10 && x <= box.right + 10) x = box.left - spacing;
+    if (y >= box.top - bracketClearance && y <= box.bottom + bracketClearance
+        && x >= box.left - bracketClearance && x <= box.right + bracketClearance) x = box.left - spacing;
   }
   return { x, y };
 }

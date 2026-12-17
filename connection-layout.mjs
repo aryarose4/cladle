@@ -1,5 +1,5 @@
 import { leafIds } from './tree.mjs';
-import { layoutConflictCount } from './board-geometry.mjs';
+import { bracketClearance, layoutConflictCount } from './board-geometry.mjs';
 import { untangleCards } from './untangle.mjs';
 
 /** Repair local conflicts while preserving the player's arrangement. */
@@ -70,6 +70,13 @@ export function arrangeConnection(branch, points, manualIds, layout) {
   let bestScore = score();
   const rowGap = cardHeight + clearance;
   const columnGap = cardWidth + clearance;
+  const sideGap = columnGap + branchWidth + bracketClearance;
+  const depths = new Map();
+  function measureDepth(node, depth) {
+    if (Array.isArray(node)) node.forEach(child => measureDepth(child, depth + 1));
+    else depths.set(node, depth);
+  }
+  measureDepth(component, 0);
 
   // Try inserting on both sides of the target. A clear row on the far
   // side can cost more travel than opening a gap between existing cards.
@@ -86,6 +93,18 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     });
     const neighbors = ids.filter(id => !joined.has(id))
       .sort((a, b) => Math.abs(points.get(a).y - destination.y) - Math.abs(points.get(b).y - destination.y));
+
+    // A deeper pair can sit behind a shallower card, with room for its
+    // bracket and dot. Base the column on the blocking card's actual edge.
+    const rightColumns = new Set();
+    for (const id of neighbors) {
+      if (depths.get(id) >= depths.get(target)) continue;
+      const neighbor = points.get(id);
+      const dx = neighbor.x + sideGap - destination.x;
+      if (dx > 0 && dx <= 2 * columnGap && Math.abs(neighbor.y - destination.y) <= 2 * rowGap) {
+        rightColumns.add(dx);
+      }
+    }
 
     // Sweep away from the target. Only propagate a push when the previous
     // card runs into another one, and stop as soon as there's enough slack.
@@ -108,9 +127,24 @@ export function arrangeConnection(branch, points, manualIds, layout) {
       }
       return pushed.length > 1;
     }
+    // Prefer the side column when stacking would make the cards occupy
+    // more height than they did before the connection.
+    function height(map) {
+      const ys = ids.map(id => map.get(id).y);
+      return Math.max(...ys) - Math.min(...ys);
+    }
+    const oldHeight = height(points);
+    function rankPair(cost) {
+      if (!rightColumns.size) return cost;
+      const growth = Math.max(0, height(current) - oldHeight);
+      return [cost[0], cost[1] + 12 * growth ** 2];
+    }
+    let bestRank = rankPair(bestScore);
     function considerPair() {
       const cost = score();
-      if (better(cost, bestScore)) {
+      const rank = rankPair(cost);
+      if (better(rank, bestRank)) {
+        bestRank = rank;
         bestScore = cost;
         best = new Map(current);
       }
@@ -121,6 +155,7 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     if (!manualIds.has(target) && bestScore[0]) {
       for (const gap of [columnGap + branchWidth, columnGap + 2 * branchWidth]) nudges.push(gap, -gap);
     }
+    if (bestScore[0] || !manualIds.has(target)) nudges.push(...rightColumns);
     for (const dx of nudges) {
       for (const y of rows) {
         if (Math.abs(y - destination.y) < cardHeight || y < minY || y > maxY) continue;
@@ -270,12 +305,42 @@ export function arrangeConnection(branch, points, manualIds, layout) {
   separateChildren(component);
   if (bestScore[0] > 0) improve(true);
 
-  // When individual or grouped moves are insufficient, try a compact column
-  // for this component. Leave the rest of the board where it was.
+  // If local moves failed, try splitting the ordered tree at each depth.
+  // Deeper leaves go on the right, so neighboring columns can share height.
+  // Reserve the single-column fallback for trees that still don't fit.
   if (bestScore[0] > 0) {
     const ordered = Array.from(untangleCards([component], current, rowGap, minY).keys());
-    const original = ordered.map(id => current.get(id));
     const anchorIndex = ordered.indexOf(anchor);
+    const original = ordered.map(id => current.get(id));
+    const levels = ordered.map(id => depths.get(id));
+    let split;
+    for (const level of new Set(levels)) {
+      if (level === Math.min(...levels)) continue;
+      let y = 0;
+      const offsets = levels.map((depth, i) => {
+        const right = depth >= level;
+        if (i) y += rowGap * (right === (levels[i - 1] >= level) ? 1 : 0.5);
+        return { x: right ? sideGap : 0, y };
+      });
+      if (sideGap > maxX - minX || y > maxY - minY) continue;
+      function origin(axis, min, max) {
+        const starts = ordered.map((id, i) => points.get(id)[axis] - offsets[i][axis]);
+        if (anchorIndex >= 0) return starts[anchorIndex];
+        return Math.max(min, Math.min(max, starts.reduce((sum, value) => sum + value, 0) / starts.length));
+      }
+      const left = origin('x', minX, maxX - sideGap);
+      const top = origin('y', minY, maxY - y);
+      if (left < minX || left + sideGap > maxX || top < minY || top + y > maxY) continue;
+      ordered.forEach((id, i) => current.set(id, id === anchor ? original[i]
+        : { x: left + offsets[i].x, y: top + offsets[i].y }));
+      const cost = score();
+      if (cost[0] === 0 && better(cost, bestScore)) {
+        bestScore = cost;
+        split = new Map(current);
+      }
+    }
+    if (split) return new Map(ids.map(id => [id, split.get(id)]));
+
     const span = (ordered.length - 1) * rowGap;
     const outside = Array.from(current).filter(([id]) => !affected.has(id)).map(([, point]) => point);
     const xs = new Set(original.map(point => point.x));
