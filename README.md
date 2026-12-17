@@ -28,7 +28,7 @@ Hover over a card for half a second to preview a larger image, or use its magnif
 
 The standalone theme toggle shares the website's `theme` preference. A same-origin iframe follows the parent page's `html[data-theme]` automatically. For a different origin, pass `?theme=light` or `?theme=dark` to set the initial theme and send `{ type: 'cladle-theme', theme: 'dark' }` from the parent when it changes. Cladle reports its content size with `{ type: 'cladle-height', height }`. The standalone toggle is hidden inside an iframe.
 
-After submitting, green rings confirm clades with all their splits correct. A yellow ring confirms the group contains the right species when a submission has different internal splits. Green rings stay while the confirmed splits are intact. Yellow rings stay while the same species form a group, including as you revise its splits. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
+After checking an answer, green subtrees confirm clades with all their splits correct. A yellow ring confirms the group contains the right species when an answer has different internal splits. Green subtrees stay while the confirmed splits are intact. Yellow rings stay while the same species form a group, including as you revise its splits. Branch order is interchangeable. The solution and its sources appear after a win or six attempts.
 
 ## Daily releases
 

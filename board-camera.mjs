@@ -1,5 +1,6 @@
 const minScale = 0.2;
 const maxScale = 3.2;
+const gridStep = 30;
 
 export function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
@@ -16,13 +17,13 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
     view = next;
     const { x, y, scale } = view;
     surface.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
-    const spacing = 24 * scale / 2 ** Math.floor(Math.log2(scale));
+    const spacing = gridStep * scale / 2 ** Math.floor(Math.log2(scale));
     const grid = viewport.style;
     grid.setProperty('--grid-x', `${x}px`);
     grid.setProperty('--grid-y', `${y}px`);
     grid.setProperty('--grid-step', `${spacing}px`);
     grid.setProperty('--grid-half-step', `${spacing / 2}px`);
-    grid.setProperty('--grid-fade', (spacing - 24) / 24);
+    grid.setProperty('--grid-fade', (spacing - gridStep) / gridStep);
     changed(scale <= minScale, scale >= maxScale);
   }
 

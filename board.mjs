@@ -321,14 +321,17 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     connection = null;
   }
 
-  function addDot({ tree, x, y, mark }) {
+  function addDot({ tree, x, y, mark, confirmed }) {
     const isBracket = Array.isArray(tree);
     const canDisconnect = isBracket || !state.forest.includes(tree);
-    const dot = element('button', mark ? `tree-port ${mark}` : 'tree-port');
+    const dot = element('button', 'tree-port');
+    if (confirmed) dot.classList.add('confirmed-subtree');
+    if (mark === 'partial') dot.classList.add('partial');
     dot.type = 'button';
     dot.dataset.port = cladeKey(tree);
     dot.dataset.kind = isBracket ? 'bracket' : 'card';
-    const hint = mark === 'complete' ? ', correct clade' : mark === 'partial' ? ', right species, check the splits' : '';
+    const hint = mark === 'partial' ? ', right species, check the splits'
+      : confirmed ? ', in a correct clade' : '';
     dot.setAttribute('aria-label', `${isBracket ? 'Bracket' : 'Card'} connection for ${nameOf(tree)}${hint}`);
     dot.setAttribute('aria-pressed', state.selection === tree);
     dotTrees.set(dot, tree);
@@ -459,36 +462,50 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const boxes = cardBoxes(leafPoints, layout.cardWidth, layout.cardHeight);
     const dots = [];
     const labels = [];
-    function trace(tree) {
-      if (typeof tree === 'string') return leafPoints.get(tree);
-      const [a, b] = tree.map(trace);
+    function trace(tree, confirmed = false) {
+      if (typeof tree === 'string') {
+        const point = leafPoints.get(tree);
+        point.confirmed = confirmed;
+        return point;
+      }
+      const mark = !state.solution && state.feedback.get(topologyKey(tree));
+      confirmed = confirmed || mark === 'complete';
+      const [a, b] = tree.map(child => trace(child, confirmed));
       const point = state.solution
         ? { x: Math.min(a.x, b.x) - solutionBranchWidth, y: (a.lastY + b.firstY) / 2, firstY: a.firstY, lastY: b.lastY }
         : bracketPoint(a, b, boxes, layout.branchWidth);
       bounds.left = Math.min(bounds.left, point.x);
-      const mark = !state.solution && state.feedback.get(topologyKey(tree));
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
       const bracket = svgElement('path', {
-        class: state.finished ? 'tree-line' : 'tree-line editable',
+        class: `tree-line${state.finished ? '' : ' editable'}${confirmed ? ' confirmed-subtree' : ''}`,
         d: `M ${a.x} ${a.y} H ${point.x} M ${point.x} ${high} V ${low} M ${point.x} ${b.y} H ${b.x}`
       });
       if (!state.finished) bracket.addEventListener('dblclick', () => callbacks.disconnect(tree));
       lines.append(bracket);
-      if (state.finished && mark) {
+      if (state.finished && mark === 'partial') {
         lines.append(svgElement('circle', {
           class: `tree-ring ${mark}`, cx: point.x, cy: point.y, r: 9
         }));
       }
       if (state.finished) {
-        lines.append(svgElement('circle', { class: 'tree-dot', cx: point.x, cy: point.y, r: 4 }));
+        lines.append(svgElement('circle', {
+          class: confirmed ? 'tree-dot confirmed-subtree' : 'tree-dot', cx: point.x, cy: point.y, r: 4
+        }));
         const name = state.solution && state.labels.get(cladeKey(tree));
         if (name) labels.push({ name, ...point });
-      } else dots.push({ tree, ...point, mark });
+      } else dots.push({ tree, ...point, mark, confirmed });
       return point;
     }
 
-    state.forest.forEach(trace);
+    state.forest.forEach(tree => trace(tree));
+    if (state.finished && !state.solution) {
+      leafPoints.forEach(point => {
+        if (point.confirmed) lines.append(svgElement('circle', {
+          class: 'tree-dot confirmed-subtree', cx: point.x, cy: point.y, r: 4
+        }));
+      });
+    }
     surface.style.width = `${Math.max(layout.width, bounds.right + padding)}px`;
     surface.style.height = `${bounds.bottom + padding}px`;
     if (preview) {

@@ -236,6 +236,7 @@ function diagram(tree, feedback, labels) {
   const name = labels && labels.get(cladeKey(tree));
   if (name) branch.append(node('span', '', name));
   const mark = feedback && feedback.get(topologyKey(tree));
+  if (mark === 'complete') branch.classList.add('confirmed-subtree');
   if (mark) {
     const badge = node('span', `match-mark ${mark}`, mark === 'complete' ? '✓' : '•');
     badge.setAttribute('role', 'img');
@@ -270,7 +271,7 @@ function render(resetView = false, animateLayout = false) {
   const finished = won(score) || guesses.length === limit;
   const solution = finished && showingSolution;
   $('attempts').textContent = `${guesses.length} / ${limit} attempts`;
-  let instructions = 'Drag between dots to connect species.  Double-click to detach';
+  let instructions = 'Double-click to delete connections.';
   if (finished) instructions = solution ? 'Solution' : 'Your final arrangement';
   $('instructions').textContent = instructions;
   const feedback = solution ? new Map() : retainedFeedback(forest, guesses, puzzle.answer);

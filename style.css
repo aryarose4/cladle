@@ -12,6 +12,7 @@
   --accent: #2f6fd0;
   --accent-ink: #fff;
   --branch: #171717;
+  --confirmed-branch: #28803f;
   --feedback-ink: #171717;
   --backdrop: #151a227f;
   font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -33,6 +34,7 @@ html[data-theme="dark"] {
   --accent: #2698ba;
   --accent-ink: #151a22;
   --branch: #e8e8e8;
+  --confirmed-branch: #79ce8d;
   --backdrop: #000a;
 }
 
@@ -80,8 +82,8 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to right, var(--grid-subdivision) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-subdivision) 1px, transparent 1px);
-  background-size: var(--grid-step, 24px) var(--grid-step, 24px), var(--grid-step, 24px) var(--grid-step, 24px),
-    var(--grid-half-step, 12px) var(--grid-half-step, 12px), var(--grid-half-step, 12px) var(--grid-half-step, 12px);
+  background-size: var(--grid-step, 30px) var(--grid-step, 30px), var(--grid-step, 30px) var(--grid-step, 30px),
+    var(--grid-half-step, 15px) var(--grid-half-step, 15px), var(--grid-half-step, 15px) var(--grid-half-step, 15px);
   background-position: var(--grid-x, 0px) var(--grid-y, 0px);
   container-type: inline-size;
   cursor: grab;
@@ -97,6 +99,8 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .tree-line.editable { pointer-events: stroke; }
 .connection-preview { fill: none; stroke: var(--branch); stroke-width: 2; stroke-dasharray: 5 3; }
 .tree-dot { fill: var(--branch); }
+.tree-line.confirmed-subtree { stroke: var(--confirmed-branch); }
+.tree-dot.confirmed-subtree { fill: var(--confirmed-branch); }
 .complete { --feedback: #58aa6a; }
 .partial { --feedback: #e8b92f; }
 .tree-ring { fill: none; stroke: var(--feedback); stroke-width: 4; }
@@ -142,7 +146,8 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .extinct-mark { color: var(--muted); }
 .tree-port { position: absolute; display: grid; place-items: center; width: 25px; height: 25px; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translate(-50%, -50%); touch-action: none; cursor: crosshair; }
 .tree-port::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--branch); pointer-events: none; }
-.tree-port.complete::after, .tree-port.partial::after { box-shadow: 0 0 0 4px var(--feedback); }
+.tree-port.confirmed-subtree::after { background: var(--confirmed-branch); }
+.tree-port.partial::after { box-shadow: 0 0 0 4px var(--feedback); }
 .tree-port[aria-pressed="true"], .tree-port.connecting, .tree-port.drop-target { outline: 2px dashed var(--branch); outline-offset: -2px; }
 @container (width < 420px) {
   .tree-card { width: 96px; height: 116px; }
@@ -154,6 +159,7 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
   [data-solution] .photo-zoom { left: 22px; }
 }
 .branch { position: relative; }
+.branch.confirmed-subtree { --branch: var(--confirmed-branch); }
 .branches { list-style: none; margin: 0; padding: 0 0 0 .8rem; line-height: 1.4; }
 .branches > li { position: relative; padding: .2rem 0 .2rem .65rem; }
 .branches > li::before { content: ""; position: absolute; inset: 0 auto 0 0; border-left: 1px solid var(--branch); }
