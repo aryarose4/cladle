@@ -148,6 +148,8 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .share-text { width: 100%; min-height: 8rem; margin-top: .65rem; font: inherit; }
 details { margin-top: .65rem; }
 summary { font-weight: 600; }
+#credits { margin-top: 1rem; }
+#credits-title { font-size: 1rem; }
 #credit-list { padding-left: 1.25rem; font-size: .875rem; overflow-wrap: anywhere; }
 dialog { width: min(30rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: .6rem; padding: 1.25rem; background: var(--surface); color: var(--ink); }
 dialog::backdrop { background: var(--backdrop); }

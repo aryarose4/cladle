@@ -198,10 +198,9 @@ function mediaCredit(image, label = 'Image source') {
 function renderCredits() {
   $('credit-list').replaceChildren();
   for (const entry of roster) {
-    const image = entry.images[0];
+    if (!entry.photo) continue;
     const credit = node('li');
-    const label = entry.images.length === 1 ? entry.common : `${entry.common} · ${image.caption || image.kind}`;
-    credit.append(...mediaCredit(image, label));
+    credit.append(...mediaCredit(entry.photo, entry.common));
     $('credit-list').append(credit);
   }
   $('credits').hidden = !$('credit-list').childElementCount;
