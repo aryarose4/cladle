@@ -18,7 +18,11 @@ Species cards start in a circle. Drag the cards to rearrange them and drag betwe
 
 With a keyboard, use the arrow keys to move a focused card. Activate two dots with Enter or Space to connect them. Press Delete on a dot to remove its connection.
 
-Use a card's magnifying glass to view its photo. It appears when you hover or focus the card and stays visible on touchscreens. Click outside the photo or press Escape to close it.
+Use the buttons at the bottom right of the board to zoom. Scroll the view to reach cards outside the visible area.
+
+Use a card's magnifying glass to open the image gallery. It appears when you hover or focus the card and stays visible on touchscreens. Browse images with the arrow buttons or arrow keys. Click outside the image or press Escape to close it.
+
+Choose **Deep Time** for a separate daily puzzle that includes extinct species. A dagger marks extinct species on the board. Their cards use licensed reconstructions, and galleries may include fossil photographs. Living World and Deep Time save their daily progress independently.
 
 After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
@@ -32,3 +36,4 @@ The preview rotates through a curated deck at midnight UTC. Each browser saves i
 - `photos.mjs` records the source and license of each image. Photo credits are available beside the species list. Each image retains its listed terms.
 - `photo-framing.mjs` sets the card crop for photos that need individual framing. The magnifier displays the full photo.
 - Run `node tests/tree.test.mjs` and `node tests/tree-edits.test.mjs` to check scoring, input validation, and branch edits.
+- Run `node tests/deep-time.test.mjs` to check the Deep Time rosters and the local media catalog. The gallery metadata lives in `galleries.mjs` and its imported catalogs.

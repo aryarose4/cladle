@@ -19,8 +19,15 @@
       </div>
     </header>
     <section class="intro" aria-labelledby="title">
-      <p class="mode">Living World <span id="date"></span></p>
+      <p class="mode">
+        <select id="puzzle-mode" aria-label="Puzzle mode">
+          <option value="living">Living World</option>
+          <option value="deep-time">Deep Time</option>
+        </select>
+        <span id="date"></span>
+      </p>
       <h2 id="title">Living World</h2>
+      <p id="extinct-key" class="board-note" hidden>† Extinct species</p>
     </section>
       <section class="panel workspace" aria-labelledby="tree-title">
         <div class="tree-heading">
@@ -28,11 +35,22 @@
           <p id="attempts" class="attempts"></p>
         </div>
         <p id="instructions">Drag from one dot to another to connect them.</p>
-        <div id="tree-board" class="tree-board" aria-label="Tree board" role="group">
-          <svg id="tree-lines" class="tree-lines" aria-hidden="true"></svg>
-          <div id="board-items"></div>
+        <div id="tree-viewport" class="tree-viewport" aria-label="Tree view" role="region" tabindex="0">
+          <div id="tree-stage" class="tree-stage">
+            <div id="tree-board" class="tree-board" aria-label="Tree board" role="group">
+              <svg id="tree-lines" class="tree-lines" aria-hidden="true"></svg>
+              <div id="board-items"></div>
+            </div>
+          </div>
         </div>
-        <p class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card. On touch, double-tap the dot.</p>
+        <div class="board-footer">
+          <p class="board-note">Double-click a bracket to delete it or a card’s dot to detach the card. On touch, double-tap the dot.</p>
+          <div class="board-zoom" role="group" aria-label="Board zoom">
+            <button type="button" id="zoom-out" class="quiet" aria-label="Zoom out">−</button>
+            <output id="zoom-value" aria-label="Board zoom level">100%</output>
+            <button type="button" id="zoom-in" class="quiet" aria-label="Zoom in">+</button>
+          </div>
+        </div>
         <ul id="feedback-key" class="feedback-key" hidden>
           <li class="complete">Correct clade</li>
           <li class="partial">Right species, different splits</li>
@@ -63,10 +81,16 @@
   </main>
   <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
     <figure>
-      <img id="photo-preview" alt="">
+      <div class="photo-slide">
+        <img id="photo-preview" alt="">
+        <button type="button" class="photo-prev" id="photo-prev" aria-label="Previous image">‹</button>
+        <button type="button" class="photo-next" id="photo-next" aria-label="Next image">›</button>
+      </div>
       <figcaption>
         <strong id="photo-title"></strong>
         <i id="photo-scientific"></i>
+        <p id="photo-detail" aria-live="polite"></p>
+        <div id="photo-credit"></div>
       </figcaption>
       <form method="dialog">
         <button type="submit" class="photo-close" aria-label="Close enlarged photo">×</button>
@@ -77,6 +101,7 @@
     <h2 id="help-title">How to play</h2>
     <ol>
       <li>Drag species cards to rearrange them. You can also focus a card and move it with the arrow keys.</li>
+      <li>Use the zoom buttons below the board to change its scale. Open a card image and use the gallery arrows to browse more images.</li>
       <li>Drag from one card or bracket dot to another. Drop onto a dot inside an existing clade to insert a branch there.</li>
       <li>Double-click or double-tap a bracket dot to remove the bracket. Do the same on a connected card’s dot to detach that card. With a keyboard, use Enter or Space on two dots to connect them and Delete to remove a connection.</li>
       <li>Submit your tree. Each marked branch contains exactly the same set of species as a branch in the answer.</li>

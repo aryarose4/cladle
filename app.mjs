@@ -4,6 +4,8 @@ import { photos } from './photos.mjs';
 import { photoFraming } from './photo-framing.mjs';
 import { createBoard } from './board.mjs';
 import { connect, detach, disconnect } from './tree-edits.mjs';
+import { deepTimePuzzles, deepTimePhotos, deepTimeFraming } from './deep-time.mjs';
+import { galleries } from './galleries.mjs';
 
 const limit = 6;
 const dayLength = 86400000;
@@ -37,10 +39,24 @@ function orderPractice(entries, previous = []) {
 }
 
 const newRounds = orderPractice(additions, starterDaily);
-const practiceDeck = [...newRounds, ...orderPractice(starterPuzzles, newRounds)];
-const dailyPuzzle = offset < starterDaily.length
+const livingPractice = [...newRounds, ...orderPractice(starterPuzzles, newRounds)];
+const livingDaily = offset < starterDaily.length
   ? starterDaily[((offset % starterDaily.length) + starterDaily.length) % starterDaily.length]
-  : practiceDeck[(offset - starterDaily.length) % practiceDeck.length];
+  : livingPractice[(offset - starterDaily.length) % livingPractice.length];
+function rotateIndex(index, count) {
+  return ((index % count) + count) % count;
+}
+
+const modes = {
+  living: { daily: livingDaily, practice: livingPractice },
+};
+if (deepTimePuzzles.length) {
+  modes['deep-time'] = {
+    daily: deepTimePuzzles[rotateIndex(offset, deepTimePuzzles.length)],
+    practice: deepTimePuzzles,
+  };
+}
+let mode = 'living';
 let puzzle;
 let species;
 let roster;
@@ -62,7 +78,10 @@ function validForest(value) {
     && ids.every(id => species.has(id));
 }
 
-const board = createBoard($('tree-board'), $('tree-lines'), $('board-items'), {
+const board = createBoard({
+  viewport: $('tree-viewport'), stage: $('tree-stage'), surface: $('tree-board'),
+  lines: $('tree-lines'), items: $('board-items'),
+}, {
   select(tree) {
     if (selection !== null && selection !== tree) {
       joinTrees(selection, tree);
@@ -74,18 +93,62 @@ const board = createBoard($('tree-board'), $('tree-lines'), $('board-items'), {
   },
   join: joinTrees,
   disconnect: removeConnection,
-  showPhoto(entry) {
-    $('photo-title').textContent = entry.common;
-    $('photo-scientific').textContent = entry.scientific;
-    $('photo-preview').alt = entry.common;
-    $('photo-preview').src = entry.photo.src;
-    $('photo-dialog').showModal();
-  },
+  showPhoto,
   moved: save
 });
 
+const zoomLevels = [0.6, 0.8, 1, 1.25, 1.5, 1.75, 2];
+let zoomIndex = zoomLevels.indexOf(1);
+function updateZoom(step) {
+  zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + step));
+  const scale = zoomLevels[zoomIndex];
+  board.setScale(scale);
+  $('zoom-value').value = `${Math.round(scale * 100)}%`;
+  $('zoom-out').disabled = zoomIndex === 0;
+  $('zoom-in').disabled = zoomIndex === zoomLevels.length - 1;
+}
+$('zoom-in').addEventListener('click', () => updateZoom(1));
+$('zoom-out').addEventListener('click', () => updateZoom(-1));
+
 const photoDialog = $('photo-dialog');
 let pressedBackdrop = false;
+let slides = [];
+let photoIndex = 0;
+
+function showPhoto(entry) {
+  slides = roster.flatMap(species => species.images.map(image => ({ species, image })));
+  photoIndex = slides.findIndex(slide => slide.species === entry);
+  if (photoIndex === -1) return;
+  renderPhoto();
+  photoDialog.showModal();
+}
+
+function renderPhoto() {
+  const { species, image } = slides[photoIndex];
+  $('photo-title').textContent = species.common;
+  $('photo-scientific').textContent = species.scientific;
+  $('photo-preview').alt = image.caption || `${image.kind} of ${species.common}`;
+  $('photo-preview').src = image.src;
+  $('photo-detail').textContent = [`${photoIndex + 1} of ${slides.length}`, image.kind, image.caption]
+    .filter(Boolean).join(' · ');
+  $('photo-credit').replaceChildren(...mediaCredit(image));
+  $('photo-prev').hidden = slides.length < 2;
+  $('photo-next').hidden = slides.length < 2;
+}
+
+function changePhoto(step) {
+  if (!photoDialog.open || slides.length < 2) return;
+  photoIndex = rotateIndex(photoIndex + step, slides.length);
+  renderPhoto();
+}
+$('photo-prev').addEventListener('click', () => changePhoto(-1));
+$('photo-next').addEventListener('click', () => changePhoto(1));
+photoDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    changePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
 photoDialog.addEventListener('pointerdown', event => {
   pressedBackdrop = event.target === photoDialog;
 });
@@ -138,14 +201,18 @@ function link(text, href) {
   return anchor;
 }
 
+function mediaCredit(image, label = 'Image source') {
+  return [link(label, image.url), ` by ${image.creator} · `,
+    image.licenseUrl ? link(image.license, image.licenseUrl) : image.license];
+}
+
 function renderCredits() {
   $('credit-list').replaceChildren();
-  for (const entry of puzzle.species) {
-    const photo = photos[entry.id];
-    if (photo) {
+  for (const entry of roster) {
+    for (const image of entry.images) {
       const credit = node('li');
-      credit.append(link(entry.common, photo.url), ` by ${photo.creator} · `,
-        photo.licenseUrl ? link(photo.license, photo.licenseUrl) : photo.license);
+      const label = entry.images.length === 1 ? entry.common : `${entry.common} · ${image.caption || image.kind}`;
+      credit.append(...mediaCredit(image, label));
       $('credit-list').append(credit);
     }
   }
@@ -272,7 +339,8 @@ $('share').addEventListener('click', async () => {
       + '⬜'.repeat(result.total - result.correct);
   });
   const label = practice ? `Practice · ${puzzle.title}` : now.toISOString().slice(0, 10);
-  const heading = `Cladle · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
+  const modeLabel = mode === 'deep-time' ? ' · Deep Time' : '';
+  const heading = `Cladle${modeLabel} · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
   try {
     await navigator.clipboard.writeText([heading, ...rows].join('\n'));
     $('status').textContent = 'Result copied.';
@@ -299,11 +367,12 @@ function openPuzzle(nextPuzzle, isPractice) {
   puzzle = nextPuzzle;
   practice = isPractice;
   key = `cladle:v1:${day}:${puzzle.id}`;
-  roster = puzzle.species.map(entry => ({
-    ...entry,
-    photo: photos[entry.id],
-    framing: photoFraming[entry.id],
-  }));
+  roster = puzzle.species.map(entry => {
+    const source = deepTimePhotos[entry.id] || photos[entry.id];
+    const photo = source && { kind: 'Photo', ...source };
+    const images = [photo, ...(galleries[entry.id] || [])].filter(Boolean);
+    return { ...entry, photo, images, framing: deepTimeFraming[entry.id] || photoFraming[entry.id] };
+  });
   species = new Map(roster.map(entry => [entry.id, entry]));
   names = new Map(roster.map(entry => [entry.id, entry.common]));
   forest = initialForest();
@@ -332,6 +401,7 @@ function openPuzzle(nextPuzzle, isPractice) {
     }
   }
   $('title').textContent = puzzle.title;
+  $('extinct-key').hidden = !roster.some(entry => entry.extinct);
   $('date').textContent = practice ? 'Practice' : dateLabel;
   $('daily-puzzle').hidden = !practice;
   $('status').textContent = '';
@@ -344,12 +414,30 @@ function openPuzzle(nextPuzzle, isPractice) {
 }
 
 $('new-puzzle').addEventListener('click', () => {
-  const nextIndex = practice ? (practiceDeck.indexOf(puzzle) + 1) % practiceDeck.length : 0;
-  openPuzzle(practiceDeck[nextIndex], true);
+  const deck = modes[mode].practice;
+  const nextIndex = practice || mode === 'deep-time' ? rotateIndex(deck.indexOf(puzzle) + 1, deck.length) : 0;
+  openPuzzle(deck[nextIndex], true);
   $('status').textContent = `Practice puzzle loaded. ${puzzle.title}.`;
 });
 $('daily-puzzle').addEventListener('click', () => {
-  openPuzzle(dailyPuzzle, false);
+  openPuzzle(modes[mode].daily, false);
   $('new-puzzle').focus();
 });
-openPuzzle(dailyPuzzle, false);
+const modePicker = $('puzzle-mode');
+modePicker.options[1].disabled = !modes['deep-time'];
+try {
+  if (localStorage.getItem('cladle:mode') === 'deep-time' && modes['deep-time']) mode = 'deep-time';
+} catch {
+  // Use the default mode when storage is unavailable.
+}
+modePicker.value = mode;
+modePicker.addEventListener('change', () => {
+  mode = modePicker.value;
+  try {
+    localStorage.setItem('cladle:mode', mode);
+  } catch {
+    // Switching modes still works without storage.
+  }
+  openPuzzle(modes[mode].daily, false);
+});
+openPuzzle(modes[mode].daily, false);

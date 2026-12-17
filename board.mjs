@@ -38,17 +38,29 @@ function ringRadius(points, radiusX, cardWidth, cardHeight) {
   return radiusY;
 }
 
-function scrollDuringDrag(getY, update) {
+function scrollDuringDrag(viewport, getPointer, update) {
   const margin = 64;
   let frame;
+  function edgeStep(value, low, high) {
+    if (high <= low) return 0;
+    const inset = Math.min(margin, (high - low) / 3);
+    if (value < low + inset) return -clamp((low + inset - value) / 3, 0, 22);
+    if (value > high - inset) return clamp((value - high + inset) / 3, 0, 22);
+    return 0;
+  }
   function scroll() {
-    const y = getY();
-    let step = 0;
-    if (y < margin) step = -clamp((margin - y) / 3, 0, 22);
-    else if (y > window.innerHeight - margin) step = clamp((y - window.innerHeight + margin) / 3, 0, 22);
-    const before = window.scrollY;
-    if (step) window.scrollBy(0, step);
-    if (window.scrollY !== before) update();
+    const { clientX, clientY } = getPointer();
+    const bounds = viewport.getBoundingClientRect();
+    const left = viewport.scrollLeft;
+    const top = viewport.scrollTop;
+    const pageTop = window.scrollY;
+    viewport.scrollLeft += edgeStep(clientX, bounds.left, bounds.right);
+    viewport.scrollTop += edgeStep(clientY, Math.max(0, bounds.top), Math.min(window.innerHeight, bounds.bottom));
+    if (viewport.scrollTop === top) {
+      const step = edgeStep(clientY, 0, window.innerHeight);
+      if (step) window.scrollBy(0, step);
+    }
+    if (window.scrollY !== pageTop || viewport.scrollLeft !== left || viewport.scrollTop !== top) update();
     frame = requestAnimationFrame(scroll);
   }
   frame = requestAnimationFrame(scroll);
@@ -66,7 +78,7 @@ function bracketPoint(a, b, boxes, spacing) {
   return { x, y };
 }
 
-export function createBoard(surface, lines, items, callbacks) {
+export function createBoard({ viewport, stage, surface, lines, items }, callbacks) {
   const cards = new Map();
   const controls = element('div', 'board-controls');
   items.append(controls);
@@ -75,6 +87,27 @@ export function createBoard(surface, lines, items, callbacks) {
   let connection;
   let lastTap;
   let ringPoints = [];
+  let scale = 1;
+  let inset = 0;
+
+  function sizeView() {
+    const width = viewport.offsetWidth;
+    surface.style.width = `${width}px`;
+    const height = surface.offsetHeight;
+    const scaledHeight = Math.ceil(height * scale);
+    const scaledWidth = Math.ceil(width * scale);
+    inset = Math.max(0, (width - scaledWidth) / 2);
+    surface.style.left = `${inset}px`;
+    surface.style.transform = `scale(${scale})`;
+    stage.style.width = `${Math.max(width, scaledWidth)}px`;
+    stage.style.height = `${scaledHeight}px`;
+    viewport.style.height = `${Math.min(height, scaledHeight)}px`;
+  }
+
+  function boardPoint(event) {
+    const bounds = surface.getBoundingClientRect();
+    return { x: (event.clientX - bounds.left) / scale, y: (event.clientY - bounds.top) / scale };
+  }
 
   function dimensions() {
     const width = surface.clientWidth;
@@ -156,19 +189,25 @@ export function createBoard(surface, lines, items, callbacks) {
       card.append(zoom);
     }
     const name = element('span', 'card-name');
-    name.append(element('strong', '', entry.common), element('i', '', entry.scientific));
+    const title = element('strong', '', entry.common);
+    if (entry.extinct) {
+      const mark = element('span', 'extinct-mark', ' †');
+      mark.title = 'Extinct';
+      mark.setAttribute('aria-label', 'Extinct');
+      title.append(mark);
+    }
+    name.append(title, element('i', '', entry.scientific));
     handle.append(name);
 
     let drag;
     function followCard() {
-      const dx = drag.clientX - drag.x;
-      const dy = drag.clientY - drag.y + window.scrollY - drag.scrollY;
-      moveCard(entry.id, drag.point.x + dx, drag.point.y + dy);
+      const cursor = boardPoint(drag);
+      moveCard(entry.id, drag.point.x + cursor.x - drag.origin.x, drag.point.y + cursor.y - drag.origin.y);
     }
     handle.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0 || drag) return;
       const point = cardPosition(entry.id, index);
-      drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, scrollY: window.scrollY };
+      drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, origin: boardPoint(event) };
       handle.setPointerCapture(event.pointerId);
     });
     handle.addEventListener('pointermove', event => {
@@ -177,7 +216,7 @@ export function createBoard(surface, lines, items, callbacks) {
       drag.clientY = event.clientY;
       if (!drag.stopScroll) {
         if (Math.hypot(drag.clientX - drag.x, drag.clientY - drag.y) < 5) return;
-        drag.stopScroll = scrollDuringDrag(() => drag.clientY, followCard);
+        drag.stopScroll = scrollDuringDrag(viewport, () => drag, followCard);
       }
       followCard();
     });
@@ -270,8 +309,8 @@ export function createBoard(surface, lines, items, callbacks) {
       connection.target = target;
       if (target) target.classList.add('drop-target');
       const rectangle = lines.getBoundingClientRect();
-      const endX = target ? parseFloat(target.style.left) : connection.clientX - rectangle.left;
-      const endY = target ? parseFloat(target.style.top) : connection.clientY - rectangle.top;
+      const endX = target ? parseFloat(target.style.left) : (connection.clientX - rectangle.left) / scale;
+      const endY = target ? parseFloat(target.style.top) : (connection.clientY - rectangle.top) / scale;
       connection.line.setAttribute('d', `M ${x} ${y} L ${endX} ${endY}`);
     }
     dot.addEventListener('pointermove', event => {
@@ -281,7 +320,7 @@ export function createBoard(surface, lines, items, callbacks) {
       if (!connection.moved) {
         if (Math.hypot(event.clientX - connection.startX, event.clientY - connection.startY) < 5) return;
         connection.moved = true;
-        connection.stopScroll = scrollDuringDrag(() => connection.clientY, followConnection);
+        connection.stopScroll = scrollDuringDrag(viewport, () => connection, followConnection);
       }
       followConnection();
     });
@@ -323,6 +362,7 @@ export function createBoard(surface, lines, items, callbacks) {
   function draw(updateControls = true) {
     if (!state) return;
     clearConnection();
+    surface.style.width = `${viewport.offsetWidth}px`;
     const layout = dimensions();
     const count = state.roster.length;
     const rows = layout.twoColumns ? Math.ceil(count / 2) : count;
@@ -330,6 +370,7 @@ export function createBoard(surface, lines, items, callbacks) {
       ? rows * (layout.cardHeight + 12) + (layout.twoColumns ? 48 : 16)
       : 2 * layout.radiusY + layout.cardHeight + 2 * padding;
     surface.style.height = `${height}px`;
+    sizeView();
     const leafPoints = new Map();
     state.roster.forEach((entry, index) => {
       const card = cards.get(entry.id);
@@ -382,7 +423,12 @@ export function createBoard(surface, lines, items, callbacks) {
     dots.forEach(addDot);
   }
 
-  new ResizeObserver(() => draw()).observe(surface);
+  let lastWidth;
+  new ResizeObserver(() => {
+    if (viewport.offsetWidth === lastWidth) return;
+    lastWidth = viewport.offsetWidth;
+    draw();
+  }).observe(viewport);
 
   return {
     render(next) {
@@ -402,6 +448,18 @@ export function createBoard(surface, lines, items, callbacks) {
         });
       }
       draw();
+      if (changedRoster) {
+        viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+        viewport.scrollTop = 0;
+      }
+    },
+    setScale(next) {
+      const x = (viewport.scrollLeft + viewport.clientWidth / 2 - inset) / scale;
+      const y = (viewport.scrollTop + viewport.clientHeight / 2) / scale;
+      scale = next;
+      sizeView();
+      viewport.scrollLeft = x * scale + inset - viewport.clientWidth / 2;
+      viewport.scrollTop = y * scale - viewport.clientHeight / 2;
     },
     focus(tree) {
       const candidate = Array.from(dotTrees).find(([, value]) => value === tree);
