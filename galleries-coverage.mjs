@@ -976,5 +976,105 @@ export const coverageGalleries = {
       "url": "https://commons.wikimedia.org/wiki/File:Allosaurus_fragilis_skeleton_in_Bergamo.jpg",
       "kind": "Fossil specimen"
     }
+  ],
+  "dt-dino-gorgosaurus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-gorgosaurus-commons.jpg",
+      "creator": "Daderot",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Gorgosaurus_libratus_-_AMNH_-_DSC06294.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-daspletosaurus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-daspletosaurus-commons.jpg",
+      "creator": "T-Rex Taylor",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Daspletosaurus_torosus_FMNH.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-styracosaurus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-styracosaurus-commons.jpg",
+      "creator": "Claire Houck from New York City, USA",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Styracosaurus_albertensis_skull.JPG",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-psittacosaurus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-psittacosaurus-commons.jpg",
+      "creator": "Daderot",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Psittacosaurus_mongoliensis_-_AMNH_-_DSC06310.JPG",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-diabloceratops": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-diabloceratops-commons.jpg",
+      "creator": "David Waldron",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Diabloceratops_eatoni_skull.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-protoceratops": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-protoceratops-commons.jpg",
+      "creator": "Tadek Kurpaski from London, Poland",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Andrewsi.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-anchiceratops": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-anchiceratops-commons.jpg",
+      "creator": "D. Gordon E. Robertson",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anchiceratops_ornatus_skeleton.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-centrosaurus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-centrosaurus-commons.jpg",
+      "creator": "Etemenanki3",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Centrosaurus_apertus_skull_Royal_Tyrrell.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "dt-dino-yutyrannus": [
+    {
+      "src": "./assets/photos/coverage-dt-dino-yutyrannus-commons.jpg",
+      "creator": "★Kumiko★ from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Yutyrannus_skeleton.jpg",
+      "kind": "Fossil specimen"
+    }
+  ],
+  "sf-spinosaurus": [
+    {
+      "src": "./assets/photos/coverage-sf-spinosaurus-commons.jpg",
+      "creator": "Christophe Hendrickx",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Spinobones.jpg",
+      "kind": "Fossil specimen"
+    }
   ]
 };
