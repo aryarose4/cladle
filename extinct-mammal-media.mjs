@@ -106,6 +106,39 @@ export const extinctMammalGalleries = {
       "kind": "Fossil",
       "caption": "American mastodon skeleton on display at the Royal BC Museum."
     }
+  ],
+  "dt-mammal-megatherium": [
+    {
+      "src": "./assets/photos/dt-mammal-megatherium-fossil.jpg",
+      "creator": "Ghedoghedo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Megatherium_americanum.JPG",
+      "kind": "Fossil",
+      "caption": "Giant ground sloth skeleton at the Paleontological Museum in Zurich."
+    }
+  ],
+  "dt-mammal-mylodon": [
+    {
+      "src": "./assets/photos/dt-mammal-mylodon-fossil.jpg",
+      "creator": "J. T. Reinhardt",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mylodon_skull.jpg",
+      "kind": "Fossil",
+      "caption": "Side view of a fossil skull of Darwin’s ground sloth, illustrated in Reinhardt’s 1879 description."
+    }
+  ],
+  "dt-mammal-shasta-sloth": [
+    {
+      "src": "./assets/photos/dt-mammal-shasta-sloth-fossil.jpg",
+      "creator": "Jeremy Thompson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Nothrotheriops_shastensis_La_Brea.jpg",
+      "kind": "Fossil",
+      "caption": "Shasta ground sloth skeletal mount at the La Brea Tar Pits Museum."
+    }
   ]
 };
 
