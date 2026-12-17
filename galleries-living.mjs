@@ -19,6 +19,16 @@ export const livingGalleries = {
       "kind": "Photo"
     }
   ],
+  "amp-frog": [
+    {
+      "src": "./assets/photos/gallery-amp-frog-312824467.jpg",
+      "creator": "Edoardo Razzetti",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/312824467",
+      "kind": "Photo"
+    }
+  ],
   "anole": [
     {
       "src": "./assets/photos/gallery-anole-110327262.jpg",
@@ -163,6 +173,57 @@ export const livingGalleries = {
       "kind": "Photo"
     }
   ],
+  "mammal-harbor-seal": [
+    {
+      "src": "./assets/photos/gallery-mammal-harbor-seal-7517869.jpg",
+      "creator": "David Badke",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://www.inaturalist.org/photos/7517869",
+      "kind": "Photo"
+    }
+  ],
+  "mammal-sea-otter": [
+    {
+      "src": "./assets/photos/gallery-mammal-sea-otter-58965959.jpg",
+      "creator": "benjchristensen",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/58965959",
+      "kind": "Photo"
+    }
+  ],
+  "monarch": [
+    {
+      "src": "./assets/photos/gallery-monarch-1181829.jpg",
+      "creator": "Jon Sullivan",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/1181829",
+      "kind": "Photo",
+      "caption": "Monarch chrysalis"
+    }
+  ],
+  "narrow-chickadee": [
+    {
+      "src": "./assets/photos/gallery-narrow-chickadee-155785894.jpg",
+      "creator": "Blake Ross",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/155785894",
+      "kind": "Photo"
+    }
+  ],
+  "narrow-eagle": [
+    {
+      "src": "./assets/photos/gallery-narrow-eagle-339495354.jpg",
+      "creator": "Matt Felperin",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/339495354",
+      "kind": "Photo"
+    }
+  ],
   "puma": [
     {
       "src": "./assets/photos/gallery-puma-157091812.jpg",
@@ -198,6 +259,37 @@ export const livingGalleries = {
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "url": "https://www.inaturalist.org/photos/87657032",
+      "kind": "Photo"
+    }
+  ],
+  "wide-nautilus": [
+    {
+      "src": "./assets/photos/gallery-wide-nautilus-237114360.jpg",
+      "creator": "Tom Field",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/237114360",
+      "kind": "Photo",
+      "caption": "Chambered nautilus shell"
+    }
+  ],
+  "wide-stingray": [
+    {
+      "src": "./assets/photos/gallery-wide-stingray-176076547.jpg",
+      "creator": "Falk Viczian Solarboot-Projekte gGmbH",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/176076547",
+      "kind": "Photo"
+    }
+  ],
+  "wide-tapir": [
+    {
+      "src": "./assets/photos/gallery-wide-tapir-356637817.jpg",
+      "creator": "....Christopher Borges....",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://www.inaturalist.org/photos/356637817",
       "kind": "Photo"
     }
   ]
