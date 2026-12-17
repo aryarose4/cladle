@@ -101,9 +101,8 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .partial { --feedback: #e8b92f; }
 .tree-ring { fill: none; stroke: var(--feedback); stroke-width: 4; }
 .board-note { margin: .5rem 0; font-size: .875rem; color: var(--muted); }
-.board-zoom { position: absolute; right: .5rem; bottom: .5rem; display: flex; align-items: center; gap: .2rem; padding: .2rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); cursor: default; }
+.board-zoom { position: absolute; right: .5rem; bottom: .5rem; display: flex; flex-direction: column; gap: .2rem; cursor: default; }
 .board-zoom button { width: 2.25rem; height: 2.25rem; padding: 0; }
-#zoom-value { min-width: 3rem; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .feedback-key { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: .5rem 0; font-size: .875rem; }
 .feedback-key li::before { content: ""; display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin-right: .35rem; background: var(--feedback); }
 #board-items > * { pointer-events: auto; }

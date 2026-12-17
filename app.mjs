@@ -96,9 +96,8 @@ const board = createBoard({
   disconnect: removeConnection,
   showPhoto,
   moved: save,
-  zoomed(scale, atMinimum, atMaximum) {
+  zoomed(atMinimum, atMaximum) {
     hidePhotoHover();
-    $('zoom-value').value = `${Math.round(scale * 100)}%`;
     $('zoom-out').disabled = atMinimum;
     $('zoom-in').disabled = atMaximum;
   },

@@ -6,6 +6,7 @@ export function clamp(value, min, max) {
 }
 
 export function createCamera(viewport, surface, { editing, interrupt, changed }) {
+  const zoomControls = viewport.querySelector('.board-zoom');
   const pointers = new Map();
   let panPointer;
   let pinching = false;
@@ -22,7 +23,7 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
     grid.setProperty('--grid-step', `${spacing}px`);
     grid.setProperty('--grid-half-step', `${spacing / 2}px`);
     grid.setProperty('--grid-fade', (spacing - 24) / 24);
-    changed(scale, scale <= minScale, scale >= maxScale);
+    changed(scale <= minScale, scale >= maxScale);
   }
 
   function translate(dx, dy) {
@@ -52,7 +53,7 @@ export function createCamera(viewport, surface, { editing, interrupt, changed })
 
   function fit(bounds, max = 1) {
     const gutter = 16;
-    const height = viewport.clientHeight - 44;
+    const height = zoomControls.offsetTop;
     const scale = clamp(Math.min(max,
       (viewport.clientWidth - 2 * gutter) / (bounds.right - bounds.left),
       (height - 2 * gutter) / (bounds.bottom - bounds.top)), minScale, maxScale);
