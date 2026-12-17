@@ -1,0 +1,116 @@
+// Each entry identifies a named clade by the sampled tip IDs in its answer node.
+export const addedCladeLabels = {
+  'narrow-bird-branches': [
+    { name: 'Galliformes', members: ['junglefowl', 'narrow-turkey'] },
+    { name: 'Galloanserae', members: ['narrow-mallard', 'junglefowl', 'narrow-turkey'] },
+    { name: 'Eufalconimorphae', members: ['narrow-peregrine', 'finch'] },
+    { name: 'Aves', members: ['narrow-ostrich', 'narrow-mallard', 'junglefowl', 'narrow-turkey', 'narrow-peregrine', 'finch'] },
+  ],
+  'narrow-falcons-and-parrots': [
+    { name: 'Accipitridae', members: ['narrow-eagle', 'narrow-hawk'] },
+    { name: 'Psittacopasserae', members: ['narrow-budgerigar', 'narrow-chickadee'] },
+    { name: 'Eufalconimorphae', members: ['narrow-peregrine', 'narrow-budgerigar', 'narrow-chickadee'] },
+    { name: 'Neognathae', members: ['narrow-mallard', 'narrow-eagle', 'narrow-hawk', 'narrow-peregrine', 'narrow-budgerigar', 'narrow-chickadee'] },
+  ],
+  'narrow-crocodilians': [
+    { name: 'Alligatoridae', members: ['narrow-chinese-alligator', 'narrow-caiman'] },
+    { name: 'Gavialidae', members: ['narrow-gharial', 'narrow-tomistoma'] },
+    { name: 'Crocodylia', members: ['narrow-chinese-alligator', 'narrow-caiman', 'narrow-crocodile', 'narrow-gharial', 'narrow-tomistoma'] },
+    { name: 'Archosauria', members: ['narrow-ostrich', 'narrow-chinese-alligator', 'narrow-caiman', 'narrow-crocodile', 'narrow-gharial', 'narrow-tomistoma'] },
+  ],
+  'narrow-cereal-grasses': [
+    { name: 'Andropogoneae', members: ['corn', 'narrow-sorghum'] },
+    { name: 'Triticeae', members: ['narrow-barley', 'narrow-wheat'] },
+    { name: 'Pooideae', members: ['sn-oat', 'narrow-barley', 'narrow-wheat'] },
+    { name: 'BOP clade', members: ['rice', 'sn-oat', 'narrow-barley', 'narrow-wheat'] },
+  ],
+  'narrow-nightshade-crops': [
+    { name: 'Solanum', members: ['narrow-eggplant', 'tomato', 'potato'] },
+    { name: 'Solanoideae', members: ['narrow-pepper', 'narrow-eggplant', 'tomato', 'potato'] },
+    { name: 'Solanaceae', members: ['sn-tobacco', 'narrow-pepper', 'narrow-eggplant', 'tomato', 'potato'] },
+  ],
+  'wide-flight': [
+    { name: 'Eufalconimorphae', members: ['narrow-peregrine', 'finch', 'narrow-chickadee'] },
+    { name: 'Scrotifera', members: ['wide-flying-fox', 'mammal-striped'] },
+    { name: 'Amniota', members: ['anole', 'narrow-peregrine', 'finch', 'narrow-chickadee', 'human', 'wide-flying-fox', 'mammal-striped'] },
+    { name: 'Tetrapoda', members: ['amp-giant', 'anole', 'narrow-peregrine', 'finch', 'narrow-chickadee', 'human', 'wide-flying-fox', 'mammal-striped'] },
+  ],
+  'wide-swimmers': [
+    { name: 'Elasmobranchii', members: ['wide-shark', 'wide-stingray'] },
+    { name: 'Amniota', members: ['turtle', 'wide-tapir', 'mammal-rhino', 'orca', 'mammal-sheep'] },
+    { name: 'Osteichthyes', members: ['wide-salmon', 'wide-tuna', 'amp-axolotl', 'turtle', 'wide-tapir', 'mammal-rhino', 'orca', 'mammal-sheep'] },
+    { name: 'Gnathostomata', members: ['wide-shark', 'wide-stingray', 'wide-salmon', 'wide-tuna', 'amp-axolotl', 'turtle', 'wide-tapir', 'mammal-rhino', 'orca', 'mammal-sheep'] },
+  ],
+  'wide-seed-packaging': [
+    { name: 'Gymnospermae', members: ['wide-pine', 'ginkgo'] },
+    { name: 'Angiospermae', members: ['tomato', 'narrow-pepper', 'corn', 'rice'] },
+    { name: 'Spermatophyta', members: ['wide-pine', 'ginkgo', 'tomato', 'narrow-pepper', 'corn', 'rice'] },
+    { name: 'Tracheophyta', members: ['bracken', 'wide-pine', 'ginkgo', 'tomato', 'narrow-pepper', 'corn', 'rice'] },
+  ],
+  'wide-tentacles': [
+    { name: 'Cnidaria', members: ['wide-anemone', 'jelly'] },
+    { name: 'Protostomia', members: ['monarch', 'octopus'] },
+    { name: 'Tetrapoda', members: ['amp-frog', 'turtle', 'narrow-gharial', 'dolphin', 'cheetah'] },
+    { name: 'Bilateria', members: ['monarch', 'octopus', 'amp-frog', 'turtle', 'narrow-gharial', 'dolphin', 'cheetah'] },
+  ],
+  'wide-eyes': [
+    { name: 'Cephalopoda', members: ['wide-nautilus', 'octopus'] },
+    { name: 'Elasmobranchii', members: ['wide-stingray', 'wide-shark'] },
+    { name: 'Theria', members: ['koala', 'mammal-bear'] },
+    { name: 'Gnathostomata', members: ['wide-stingray', 'wide-shark', 'narrow-eagle', 'narrow-budgerigar', 'koala', 'mammal-bear'] },
+  ],
+  'wide-eggs-and-young': [
+    { name: 'Monotremata', members: ['mammal-platypus', 'mammal-echidna'] },
+    { name: 'Mammalia', members: ['mammal-platypus', 'mammal-echidna', 'sugar-glider', 'cat'] },
+    { name: 'Archosauria', members: ['alligator', 'narrow-caiman', 'narrow-ostrich', 'wide-wood-duck'] },
+    { name: 'Amniota', members: ['mammal-platypus', 'mammal-echidna', 'sugar-glider', 'cat', 'alligator', 'narrow-caiman', 'narrow-ostrich', 'wide-wood-duck'] },
+  ],
+  'amp-frogs': [
+    { name: 'Ranidae', members: ['amp-frog', 'sn-bullfrog'] },
+    { name: 'Hyloidea', members: ['amp-toad', 'amp-treefrog'] },
+    { name: 'Neobatrachia', members: ['amp-frog', 'sn-bullfrog', 'amp-toad', 'amp-treefrog'] },
+    { name: 'Anura', members: ['amp-firebelly', 'amp-clawed', 'amp-frog', 'sn-bullfrog', 'amp-toad', 'amp-treefrog'] },
+  ],
+  'amp-salamanders': [
+    { name: 'Cryptobranchidae', members: ['amp-giant', 'amp-hellbender'] },
+    { name: 'Ambystoma', members: ['amp-axolotl', 'amp-tiger'] },
+    { name: 'Salamandridae', members: ['amp-firesalamander', 'amp-newt'] },
+    { name: 'Caudata', members: ['amp-giant', 'amp-hellbender', 'amp-axolotl', 'amp-tiger', 'amp-firesalamander', 'amp-newt'] },
+  ],
+  'mammal-odd-and-even': [
+    { name: 'Perissodactyla', members: ['mammal-zebra', 'mammal-rhino'] },
+    { name: 'Caprini', members: ['mammal-sheep', 'mammal-goat'] },
+    { name: 'Whippomorpha', members: ['hippo', 'mammal-humpback'] },
+    { name: 'Cetartiodactyla', members: ['mammal-sheep', 'mammal-goat', 'hippo', 'mammal-humpback'] },
+  ],
+  'mammal-small-cat-lineages': [
+    { name: 'Canidae', members: ['mammal-fox', 'mammal-gray-wolf'] },
+    { name: 'Caniformia', members: ['mammal-fox', 'mammal-gray-wolf', 'mammal-bear'] },
+    { name: 'Hyaeninae', members: ['mammal-striped', 'mammal-spotted'] },
+    { name: 'Carnivora', members: ['mammal-fox', 'mammal-gray-wolf', 'mammal-bear', 'cheetah', 'mammal-striped', 'mammal-spotted'] },
+  ],
+  'mammal-cats-horses-rhinos': [
+    { name: 'Caniformia', members: ['mammal-fox', 'mammal-bear'] },
+    { name: 'Equus', members: ['mammal-horse', 'mammal-zebra'] },
+    { name: 'Perissodactyla', members: ['wide-tapir', 'mammal-horse', 'mammal-zebra'] },
+    { name: 'Fereuungulata', members: ['mammal-sheep', 'mammal-fox', 'mammal-bear', 'wide-tapir', 'mammal-horse', 'mammal-zebra'] },
+  ],
+  'mammal-egg-laying': [
+    { name: 'Monotremata', members: ['mammal-platypus', 'mammal-echidna'] },
+    { name: 'Diprotodontia', members: ['koala', 'sugar-glider'] },
+    { name: 'Theria', members: ['koala', 'sugar-glider', 'puma', 'cheetah', 'human', 'chimpanzee'] },
+    { name: 'Mammalia', members: ['mammal-platypus', 'mammal-echidna', 'koala', 'sugar-glider', 'puma', 'cheetah', 'human', 'chimpanzee'] },
+  ],
+  'mammal-elephants-and-manatees': [
+    { name: 'Elephantidae', members: ['mammal-elephant', 'mammal-asian-elephant'] },
+    { name: 'Paenungulata', members: ['mammal-manatee', 'mammal-elephant', 'mammal-asian-elephant'] },
+    { name: 'Perissodactyla', members: ['mammal-horse', 'mammal-rhino', 'wide-tapir'] },
+    { name: 'Boreoeutheria', members: ['flying-squirrel', 'mammal-horse', 'mammal-rhino', 'wide-tapir'] },
+  ],
+  'mammal-swimmers': [
+    { name: 'Monotremata', members: ['mammal-platypus', 'mammal-echidna'] },
+    { name: 'Arctoidea', members: ['mammal-sea-otter', 'mammal-harbor-seal'] },
+    { name: 'Cetacea', members: ['mammal-humpback', 'orca'] },
+    { name: 'Whippomorpha', members: ['hippo', 'mammal-humpback', 'orca'] },
+  ],
+};
