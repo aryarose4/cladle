@@ -89,6 +89,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   let savedViews = {};
   let finishCardDrag;
   let animation;
+  let morphForest;
+  let pendingFocus;
   let bounds;
   let world;
   const camera = createCamera(viewport, surface, {
@@ -555,7 +557,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       return point;
     }
 
-    state.forest.forEach(tree => trace(tree));
+    (morphForest || state.forest).forEach(tree => trace(tree));
     if (state.finished && !state.solution) {
       leafPoints.forEach(point => {
         if (point.confirmed) lines.append(svgElement('circle', {
@@ -570,7 +572,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       dots.forEach(point => points.set(point.tree, point));
       dotTrees.forEach((tree, dot) => {
         const point = points.get(tree);
-        place(dot, point.x, point.y);
+        if (point) place(dot, point.x, point.y);
       });
       return;
     }
@@ -600,12 +602,14 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     if (!animation) return;
     cancelAnimationFrame(animation);
     animation = null;
+    morphForest = null;
+    pendingFocus = null;
     controls.classList.remove('revealing-solution');
     if (keepPorts) draw(false, cardPositions());
     else draw();
   }
 
-  function animateLayout(from, movingTree) {
+  function animateLayout(from, movingTree, previousForest) {
     const to = state.solution ? solutionLayout(dimensions()).positions : cardPositions();
     const startView = camera.get();
     const endView = movingTree ? (overview ? camera.reveal(bounds) : startView)
@@ -620,6 +624,10 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       camera.set(endView);
       return;
     }
+    if (previousForest) {
+      morphForest = previousForest;
+      draw();
+    }
     if (state.solution) controls.classList.add('revealing-solution');
 
     const started = performance.now();
@@ -629,11 +637,17 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       const mix = (a, b) => a + (b - a) * progress;
       if (elapsed === 1) {
         animation = null;
+        morphForest = null;
         if (state.solution) {
           draw(false, to);
           controls.classList.remove('revealing-solution');
         } else draw();
         camera.set(endView);
+        if (pendingFocus) {
+          const candidate = Array.from(dotTrees).find(([, tree]) => tree === pendingFocus);
+          pendingFocus = null;
+          if (candidate) candidate[0].focus({ preventScroll: true });
+        }
         return;
       }
       const preview = new Map(Array.from(to, ([id, goal]) => {
@@ -690,6 +704,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     render(next, resetView = false, animate = false, movingTree = null) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;
+      const previousForest = state && movingTree && state.forest !== next.forest ? state.forest : null;
       const from = animate && !changedRoster ? displayedPositions() : null;
       stopAnimation();
       if (changedView && !resetView) savedViews[Number(state.solution)] = { view: camera.get(), overview };
@@ -714,10 +729,11 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         overview = previous ? previous.overview : true;
         camera.set(overview ? camera.fit(bounds) : previous.view);
       }
-      if (from) animateLayout(from, movingTree);
+      if (from) animateLayout(from, movingTree, previousForest);
     },
     zoomBy: camera.zoomBy,
     focus(tree) {
+      if (animation && morphForest) { pendingFocus = tree; return; }
       const candidate = Array.from(dotTrees).find(([, value]) => value === tree);
       if (candidate) candidate[0].focus({ preventScroll: true });
     }
