@@ -1,7 +1,7 @@
 import { cladeKey, leafIds, topologyKey } from './tree.mjs';
 import { bracketPoint, cardBoxes, layoutOverlaps } from './board-geometry.mjs';
 import { untangleCards } from './untangle.mjs';
-import { createCamera } from './board-camera.mjs';
+import { clamp, createCamera } from './board-camera.mjs';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const padding = 12;
@@ -24,17 +24,24 @@ function place(item, x, y) {
   item.style.top = `${y}px`;
 }
 
-function ringRadius(points, radiusX, cardWidth, cardHeight) {
+function ringRadii(points, preferredX, cardWidth, cardHeight) {
+  let ratio = 0;
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const dx = Math.abs(points[i].x - points[j].x);
+      const dy = Math.abs(points[i].y - points[j].y);
+      ratio = Math.max(ratio, 1 / Math.max(dx, dy));
+    }
+  }
+  const radiusX = Math.max(preferredX, ratio * (cardWidth + padding));
   let radiusY = Math.min(radiusX, 225);
   for (let i = 0; i < points.length; i++) {
     for (let j = i + 1; j < points.length; j++) {
-      const dx = Math.abs(points[i].x - points[j].x) * radiusX;
-      if (dx >= cardWidth + padding) continue;
-      const dy = Math.abs(points[i].y - points[j].y);
-      radiusY = Math.max(radiusY, (cardHeight + padding) / dy);
+      if (Math.abs(points[i].x - points[j].x) * radiusX >= cardWidth + padding - 0.001) continue;
+      radiusY = Math.max(radiusY, (cardHeight + padding) / Math.abs(points[i].y - points[j].y));
     }
   }
-  return radiusY;
+  return { radiusX, radiusY };
 }
 
 function panDuringDrag(viewport, camera, getPointer, update) {
@@ -92,17 +99,18 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   });
 
   function dimensions() {
-    const width = state.solution ? viewport.clientWidth
-      : Math.max(viewport.clientWidth, 520 + Math.max(0, state.roster.length - 6) * 34);
-    const compact = viewport.clientWidth < 420;
+    const visibleWidth = viewport.clientWidth;
+    const compact = visibleWidth < 420;
     const card = cards.values().next().value;
     const cardWidth = card.offsetWidth;
     const cardHeight = card.offsetHeight;
     const branchWidth = compact ? 12 : 23;
     const margin = branchWidth * (state.roster.length - 1) + padding;
+    const preferredX = Math.min(225 + Math.max(0, ringPoints.length - 6) * 24,
+      (visibleWidth - cardWidth - 2 * margin) / 2);
+    const { radiusX, radiusY } = ringRadii(ringPoints, preferredX, cardWidth, cardHeight);
+    const width = state.solution ? visibleWidth : Math.max(visibleWidth, 2 * radiusX + cardWidth + 2 * margin);
     const extent = Math.max(1, width - cardWidth - 2 * margin);
-    const radiusX = Math.min(225 + Math.max(0, ringPoints.length - 6) * 24, extent / 2);
-    const radiusY = ringRadius(ringPoints, radiusX, cardWidth, cardHeight);
     return { width, cardWidth, cardHeight, branchWidth, margin, extent, radiusX, radiusY };
   }
 
@@ -136,7 +144,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   function untangle() {
     const layout = dimensions();
     const { cardWidth, cardHeight, branchWidth } = layout;
-    const points = new Map(state.roster.map(({ id }, index) => [id, cardPosition(id, index, layout)]));
+    const points = cardPositions(layout);
     function overlaps(forest, positions) {
       const centers = new Map(Array.from(positions, ([id, point]) => [
         id, { x: point.x, y: point.y + cardHeight / 2 },
@@ -145,10 +153,11 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     }
     if (!overlaps(state.forest, points)) return null;
 
-    const rowGap = cardHeight + padding;
+    const rowGap = cardHeight + 8;
     let ordered = untangleCards(Array.from(points.keys()), points, rowGap, padding);
+    const cladeLayout = untangleCards(state.forest, points, rowGap, padding);
     if (overlaps(state.forest, ordered)) {
-      ordered = untangleCards(state.forest, points, rowGap, padding);
+      ordered = cladeLayout;
       for (const tree of state.forest) {
         if (typeof tree === 'string') continue;
         const component = new Map(leafIds(tree).map(id => [id, ordered.get(id)]));
@@ -160,6 +169,32 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       }
     }
 
+    const centerX = bounds.left + (bounds.right - bounds.left - cardWidth) / 2;
+    const leftX = Math.max(layout.margin, centerX - (cardWidth + 8) / 2);
+    const rightX = leftX + cardWidth + 8;
+    const staggered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, {
+      x: index % 2 ? rightX : leftX,
+      y: padding + index * cardHeight * 0.64,
+    }]));
+    function fittedScale(candidate) {
+      const entries = Array.from(candidate.values());
+      const xs = entries.map(point => point.x);
+      const ys = entries.map(point => point.y);
+      return camera.fit({
+        left: Math.min(...xs) - branchWidth * Math.max(...state.forest.map(treeDepth)),
+        right: Math.max(...xs) + cardWidth,
+        top: Math.min(...ys), bottom: Math.max(...ys) + cardHeight,
+      }).scale;
+    }
+    const tangled = overlaps(state.forest, ordered);
+    if ((tangled || fittedScale(staggered) > fittedScale(ordered) * 1.08)
+        && !overlaps(state.forest, staggered)) {
+      ordered = staggered;
+    } else if (tangled) {
+      const x = Math.max(layout.margin, centerX);
+      ordered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, { x, y: padding + index * rowGap }]));
+    }
+
     const updated = Object.assign(Object.create(null), state.positions);
     for (const [id, point] of ordered) {
       const original = points.get(id);
@@ -168,6 +203,10 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       }
     }
     return updated;
+  }
+
+  function cardPositions(layout = dimensions()) {
+    return new Map(state.roster.map(({ id }, index) => [id, cardPosition(id, index, layout)]));
   }
 
   function makeCard(entry, index) {
@@ -220,8 +259,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     }
     handle.addEventListener('pointerdown', event => {
       if (state.finished || !event.isPrimary || event.button !== 0 || drag) return;
-      const point = cardPosition(entry.id, index);
       stopAnimation();
+      const point = cardPosition(entry.id, index);
       overview = false;
       drag = { pointer: event.pointerId, x: event.clientX, y: event.clientY, point, origin: camera.worldPoint(event) };
       finishCardDrag = finishDrag;
@@ -297,7 +336,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     controls.append(dot);
 
     dot.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || connection) return;
+      if (!event.isPrimary || event.button !== 0 || connection || animation) return;
       dot.setPointerCapture(event.pointerId);
       const line = svgElement('path', { class: 'connection-preview' });
       lines.append(line);
@@ -452,6 +491,15 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     state.forest.forEach(trace);
     surface.style.width = `${Math.max(layout.width, bounds.right + padding)}px`;
     surface.style.height = `${bounds.bottom + padding}px`;
+    if (preview) {
+      const points = new Map(leafPoints);
+      dots.forEach(point => points.set(point.tree, point));
+      dotTrees.forEach((tree, dot) => {
+        const point = points.get(tree);
+        place(dot, point.x, point.y);
+      });
+      return;
+    }
     if (!updateControls) {
       controls.hidden = true;
       return;
@@ -479,6 +527,44 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     cancelAnimationFrame(animation);
     animation = null;
     draw();
+  }
+
+  function animateLayout(from) {
+    const to = cardPositions();
+    const startView = camera.get();
+    const endView = camera.fit(bounds, Math.max(1, startView.scale));
+    overview = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      camera.set(endView);
+      return;
+    }
+
+    const started = performance.now();
+    function frame(now) {
+      const elapsed = Math.min(1, (now - started) / 380);
+      const progress = elapsed * elapsed * (3 - 2 * elapsed);
+      const mix = (a, b) => a + (b - a) * progress;
+      if (elapsed === 1) {
+        animation = null;
+        draw();
+        camera.set(endView);
+        return;
+      }
+      const preview = new Map(Array.from(to, ([id, goal]) => {
+        const start = from.get(id);
+        return [id, { x: mix(start.x, goal.x), y: mix(start.y, goal.y) }];
+      }));
+      draw(false, preview);
+      // Interpolate the viewport edges in board coordinates to keep the cards framed.
+      const scale = 1 / mix(1 / startView.scale, 1 / endView.scale);
+      camera.set({
+        x: scale * mix(startView.x / startView.scale, endView.x / endView.scale),
+        y: scale * mix(startView.y / startView.scale, endView.y / endView.scale),
+        scale,
+      });
+      animation = requestAnimationFrame(frame);
+    }
+    frame(started);
   }
 
   let lastWidth;
@@ -510,10 +596,15 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
   return {
     untangle,
-    render(next, resetView = false) {
+    frame() {
+      stopAnimation();
+      animateLayout(cardPositions());
+    },
+    render(next, resetView = false, animate = false) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;
       stopAnimation();
+      const from = animate ? cardPositions() : null;
       if (changedView && !resetView) savedViews[Number(state.solution)] = { view: camera.get(), overview };
       state = next;
       if (changedRoster || resetView) savedViews = {};
@@ -536,6 +627,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         overview = previous ? previous.overview : true;
         camera.set(overview ? camera.fit(bounds) : previous.view);
       }
+      if (from) animateLayout(from);
     },
     zoomBy: camera.zoomBy,
     focus(tree) {

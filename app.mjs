@@ -97,6 +97,7 @@ const board = createBoard({
   showPhoto,
   moved: save,
   zoomed(scale, atMinimum, atMaximum) {
+    hidePhotoHover();
     $('zoom-value').value = `${Math.round(scale * 100)}%`;
     $('zoom-out').disabled = atMinimum;
     $('zoom-in').disabled = atMaximum;
@@ -265,7 +266,7 @@ function describeScore(score) {
   return score.partial.length ? `${full}, ${score.partial.length} with the right species` : full;
 }
 
-function render(resetView = false) {
+function render(resetView = false, animateLayout = false) {
   const score = lastScore();
   const finished = won(score) || guesses.length === limit;
   const solution = finished && showingSolution;
@@ -279,7 +280,7 @@ function render(resetView = false) {
   board.render({
     roster, names, positions, forest: solution ? [puzzle.answer] : forest,
     selection, finished, feedback, solution, labels: solutionLabels,
-  }, resetView);
+  }, resetView, animateLayout);
   const toggle = $('tree-view-toggle');
   toggle.hidden = !finished;
   toggle.textContent = solution ? 'Show My Arrangement' : 'Show Solution';
@@ -290,7 +291,6 @@ function render(resetView = false) {
   $('feedback-key').hidden = !score || solution;
   $('undo').hidden = finished;
   $('untangle').hidden = finished;
-  $('reset').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
   const hasBranches = forest.some(Array.isArray);
   $('untangle').disabled = !hasBranches;
@@ -321,13 +321,14 @@ function renderHistory() {
 }
 
 function edit(next, focus = next[0], nextPositions = positions) {
-  undoStack.push(nextPositions === positions ? { forest } : { forest, positions });
+  const layoutChanged = nextPositions !== positions;
+  undoStack.push(layoutChanged ? { forest, positions } : { forest });
   forest = next;
   positions = nextPositions;
   selection = null;
   $('status').textContent = '';
   save();
-  render();
+  render(false, layoutChanged);
   if (focus !== null) board.focus(focus);
 }
 
@@ -347,6 +348,7 @@ $('reset').addEventListener('click', () => {
   positions = Object.create(null);
   selection = null;
   undoStack = [];
+  showingSolution = false;
   save();
   render(true);
   $('status').textContent = 'Board reset.';
@@ -354,6 +356,7 @@ $('reset').addEventListener('click', () => {
 $('untangle').addEventListener('click', () => {
   const next = board.untangle();
   if (next) edit(forest, null, next);
+  else board.frame();
   $('status').textContent = next ? 'Branches untangled.' : 'The branches are already clear.';
 });
 $('tree-view-toggle').addEventListener('click', () => {
@@ -373,6 +376,7 @@ $('submit').addEventListener('click', () => {
   guesses.push(forest[0]);
   const score = lastScore();
   selection = null;
+  showingSolution = true;
   save();
   render();
   if (won(score) || guesses.length === limit) $('tree-view-toggle').focus();
