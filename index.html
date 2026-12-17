@@ -14,10 +14,11 @@
     <header class="masthead">
       <h1 class="brand">Cladle</h1>
       <div class="header-actions">
-        <button type="button" id="daily-puzzle" class="quiet" hidden>Daily puzzle</button>
-        <button type="button" id="new-puzzle" class="quiet">New puzzle</button>
-        <button type="button" id="help-button" class="quiet">How to play</button>
-        <button type="button" id="theme-toggle" class="quiet theme-toggle">Dark mode</button>
+        <button type="button" id="daily-puzzle" class="quiet" hidden>Daily Puzzle</button>
+        <button type="button" id="new-puzzle" class="quiet" hidden>New Puzzle</button>
+        <button type="button" id="past-puzzles" class="quiet">Past Puzzles</button>
+<button type="button" id="help-button" class="quiet">How to Play</button>
+        <button type="button" id="theme-toggle" class="quiet theme-toggle">Dark Mode</button>
       </div>
     </header>
     <section class="intro" aria-label="Puzzle options">
@@ -34,7 +35,7 @@
           <h2 id="tree-title">Build the family tree</h2>
           <div class="tree-heading-actions">
             <p id="attempts" class="attempts"></p>
-            <button type="button" id="tree-view-toggle" class="quiet" aria-controls="tree-viewport" hidden>Show my arrangement</button>
+            <button type="button" id="tree-view-toggle" class="quiet" aria-controls="tree-viewport" hidden>Show My Arrangement</button>
           </div>
         </div>
         <p id="instructions">Drag from one dot to another to connect them.</p>
@@ -64,14 +65,14 @@
         </ul>
         <div id="edit-actions" class="actions">
           <button type="button" id="undo" class="quiet">Undo</button>
-          <button type="button" id="reset" class="quiet">Reset tree</button>
+          <button type="button" id="reset" class="quiet">Reset Tree</button>
         </div>
-        <button type="button" id="submit" class="submit">Submit tree</button>
+        <button type="button" id="submit" class="submit">Submit Tree</button>
         <p id="status" role="status"></p>
         <section id="result" hidden aria-labelledby="result-title">
           <h3 id="result-title">Sources</h3>
           <ul id="sources"></ul>
-          <button type="button" id="share" class="quiet">Copy result</button>
+          <button type="button" id="share" class="quiet">Copy Result</button>
         </section>
         <section id="history" hidden aria-labelledby="history-title">
           <h3 id="history-title">Previous attempts</h3>
@@ -85,6 +86,7 @@
     <noscript>Enable JavaScript to play Cladle.</noscript>
   </main>
   <div id="hover-preview" class="photo-hover" aria-hidden="true" hidden><img alt=""></div>
+  <dialog id="archive" aria-labelledby="archive-title"><h2 id="archive-title">Past Puzzles</h2><ul id="archive-list"></ul><form method="dialog"><button>Close</button></form></dialog>
   <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
     <figure>
       <div class="photo-slide">
@@ -104,7 +106,7 @@
     </figure>
   </dialog>
   <dialog id="help" aria-labelledby="help-title">
-    <h2 id="help-title">How to play</h2>
+    <h2 id="help-title">How to Play</h2>
     <ol>
       <li>Drag between card or bracket dots to connect them.</li>
       <li>Double-click a bracket to delete it or a card’s dot to detach the card.</li>

@@ -1,5 +1,7 @@
+import { releaseQueue } from './release-queue.mjs';
+import { scheduledPuzzle, pastPuzzles } from './daily-schedule.mjs';
 import { cladeKey, leafIds, retainedFeedback, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
-import { dailyPuzzle, puzzleModes } from './puzzle-modes.mjs';
+import { puzzleCatalog, puzzleModes } from './puzzle-modes.mjs';
 import { photos } from './photos.mjs';
 import { photoFraming } from './photo-framing.mjs';
 import { createBoard } from './board.mjs';
@@ -11,11 +13,9 @@ import { fullPhotos } from './full-photos.mjs';
 import { enablePhotoHover } from './photo-hover.mjs';
 
 const limit = 6;
-const dayLength = 86400000;
-const startDay = Date.UTC(2026, 11, 16) / dayLength;
-const now = new Date();
-const day = Math.floor(now.getTime() / dayLength);
-const offset = day - startDay;
+const today = new Date().toISOString().slice(0, 10);
+let selectedDate = today;
+const devMode = new URLSearchParams(location.search).get('dev') === '1';
 function rotateIndex(index, count) {
   return ((index % count) + count) % count;
 }
@@ -27,6 +27,7 @@ let roster;
 let names;
 let positions;
 let practice = false;
+const memory = new Map();
 let key;
 const initialForest = () => puzzle.species.map(entry => entry.id);
 const $ = id => document.getElementById(id);
@@ -253,7 +254,7 @@ function render() {
   });
   const toggle = $('tree-view-toggle');
   toggle.hidden = !finished;
-  toggle.textContent = solution ? 'Show my arrangement' : 'Show solution';
+  toggle.textContent = solution ? 'Show My Arrangement' : 'Show Solution';
   const accessibleSolution = $('accessible-solution');
   accessibleSolution.hidden = !solution;
   accessibleSolution.replaceChildren();
@@ -336,7 +337,7 @@ $('share').addEventListener('click', async () => {
     return '🟩'.repeat(result.complete.length) + '🟨'.repeat(result.partial.length)
       + '⬜'.repeat(result.total - result.correct);
   });
-  const label = practice ? 'Practice' : now.toISOString().slice(0, 10);
+  const label = practice ? 'Practice' : selectedDate;
   const heading = `Cladle · ${puzzleModes[mode].label} · ${label} · ${won(score) ? guesses.length : 'X'}/${limit}`;
   try {
     await navigator.clipboard.writeText([heading, ...rows].join('\n'));
@@ -356,15 +357,14 @@ $('share').addEventListener('click', async () => {
   }
 });
 $('help-button').addEventListener('click', () => $('help').showModal());
-const dateLabel = new Intl.DateTimeFormat('en', {
-  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
-}).format(now);
-
 function openPuzzle(nextPuzzle, isPractice) {
+  document.querySelector('.workspace').hidden = !nextPuzzle;
+  $('daily-puzzle').hidden = selectedDate === today && !isPractice;
+  if (!nextPuzzle) { $('date').textContent = 'No puzzle scheduled today. Past puzzles are available.'; return; }
   hidePhotoHover();
   puzzle = nextPuzzle;
   practice = isPractice;
-  key = `cladle:v1:${day}:${puzzle.id}`;
+  key = `cladle:v1:${Date.parse(selectedDate) / 86400000}:${puzzle.id}`;
   roster = puzzle.species.map(entry => {
     const source = deepTimePhotos[entry.id] || photos[entry.id];
     const photo = source && { kind: 'Photo', ...source };
@@ -383,7 +383,7 @@ function openPuzzle(nextPuzzle, isPractice) {
     .map(({ members, name }) => [JSON.stringify(members.slice().sort()), name]));
   if (!practice) {
     try {
-      const saved = JSON.parse(localStorage.getItem(key));
+      const saved = JSON.parse(memory.get(key) || readSaved(key));
       if (saved && validForest(saved.forest) && Array.isArray(saved.guesses)
           && saved.guesses.length <= limit) {
         saved.guesses.forEach(guess => scoreTree(guess, puzzle.answer));
@@ -408,8 +408,8 @@ function openPuzzle(nextPuzzle, isPractice) {
     }
   }
   $('extinct-key').hidden = !roster.some(entry => entry.extinct);
-  $('date').textContent = practice ? 'Practice' : dateLabel;
-  $('daily-puzzle').hidden = !practice;
+  $('date').textContent = practice ? 'Practice' : selectedDate;
+  $('daily-puzzle').hidden = !practice && selectedDate === today;
   $('status').textContent = '';
   $('credits').open = false;
   const shareText = $('share-text');
@@ -420,14 +420,16 @@ function openPuzzle(nextPuzzle, isPractice) {
 }
 
 $('new-puzzle').addEventListener('click', () => {
+  if (!devMode) return;
   const rounds = puzzleModes[mode].practice;
   const nextIndex = practice ? (rounds.indexOf(puzzle) + 1) % rounds.length : 0;
   const index = rounds[nextIndex] === puzzle ? (nextIndex + 1) % rounds.length : nextIndex;
   openPuzzle(rounds[index], true);
 });
 $('daily-puzzle').addEventListener('click', () => {
-  openPuzzle(dailyPuzzle(mode, offset), false);
-  $('new-puzzle').focus();
+  selectedDate = today;
+  openScheduled(selectedDate);
+  $('past-puzzles').focus();
 });
 const modePicker = $('puzzle-mode');
 try {
@@ -443,6 +445,22 @@ modePicker.addEventListener('change', () => {
   } catch {
     // Switching modes still works without storage.
   }
-  openPuzzle(dailyPuzzle(mode, offset), false);
+  openScheduled(selectedDate);
 });
-openPuzzle(dailyPuzzle(mode, offset), false);
+openScheduled(selectedDate);
+
+function openScheduled(date) { selectedDate = date; openPuzzle(scheduledPuzzle(releaseQueue, puzzleCatalog, mode, date, today), false); }
+$('new-puzzle').hidden = !devMode;
+if (devMode) { const meta = document.createElement('meta'); meta.name = 'robots'; meta.content = 'noindex'; document.head.append(meta); }
+$('past-puzzles').addEventListener('click', () => {
+ const list = $('archive-list'); list.replaceChildren();
+ for (const entry of pastPuzzles(releaseQueue, mode, today)) {
+  const button = node('button', 'quiet', entry.date); button.type = 'button';
+  button.onclick = () => { $('archive').close(); openScheduled(entry.date); };
+  const item = node('li'); item.append(button); list.append(item);
+ }
+ if (!list.children.length) list.append(node('li', '', 'No past puzzles yet.'));
+ $('archive').showModal();
+});
+
+function readSaved(storageKey) { try { return localStorage.getItem(storageKey); } catch { return null; } }

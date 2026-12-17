@@ -24,7 +24,7 @@
   function render() {
     const theme = parentTheme || preference || (system.matches ? 'dark' : 'light');
     root.dataset.theme = theme;
-    if (toggle) toggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    if (toggle) toggle.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = theme === 'dark' ? '#1c1c1d' : '#ffffff';
   }
