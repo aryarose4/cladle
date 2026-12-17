@@ -1,5 +1,6 @@
 import assert from 'assert';
-import { dailyPuzzle, puzzleCatalog, puzzleModes } from '../puzzle-modes.mjs';
+import { puzzleCatalog, puzzleModes } from '../puzzle-modes.mjs';
+import { releaseQueue } from '../release-queue.mjs';
 import { hardExpertPuzzles } from '../puzzles-hard-expert.mjs';
 import { leafIds } from '../tree.mjs';
 
@@ -15,7 +16,7 @@ const rosters = new Set();
 for (const puzzle of all) {
   const ids = puzzle.species.map(entry => entry.id).sort();
   const roster = JSON.stringify(ids);
-  assert(ids.length >= 6 && ids.length <= 10);
+  assert(ids.length >= 6 && ids.length <= 12);
   assert.deepStrictEqual(leafIds(puzzle.answer).sort(), ids, puzzle.id);
   assert(!rosters.has(roster), `Repeated roster in ${puzzle.id}`);
   rosters.add(roster);
@@ -33,12 +34,12 @@ for (const { id } of hardExpertPuzzles) assert(expertIds.includes(id), id);
 
 for (const [name, mode] of Object.entries(puzzleModes)) {
   assert(mode.deck.some(puzzle => puzzle.species.some(entry => entry.extinct)));
-  assert.deepStrictEqual(mode.practice.map(puzzle => puzzle.id).sort(),
+  assert.deepStrictEqual(releaseQueue.map(row => row[name]).filter(Boolean).sort(),
     mode.deck.map(puzzle => puzzle.id).sort());
-  const oneCycle = mode.deck.map((_, day) => dailyPuzzle(name, day));
-  assert.deepStrictEqual(oneCycle, mode.deck);
-  assert.strictEqual(dailyPuzzle(name, -1), mode.deck[mode.deck.length - 1]);
-  assert.strictEqual(dailyPuzzle(name, mode.deck.length), mode.deck[0]);
+  const mean = mode.deck.reduce((sum, puzzle) => sum + puzzle.species.length, 0) / mode.deck.length;
+  assert(mean >= 8 && mean <= 10, `${name} mean is ${mean}`);
 }
+assert(all.filter(puzzle => puzzle.species.length === 12).length >= 3);
+assert.deepStrictEqual(releaseQueue.map(row => row.date), [...new Set(releaseQueue.map(row => row.date))].sort());
 
 console.log('Puzzle mode tests passed');

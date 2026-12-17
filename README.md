@@ -1,6 +1,6 @@
 # Cladle
 
-Cladle is a daily game about reconstructing evolutionary trees. This standalone repository is the source for the game.
+Cladle is a daily game about reconstructing evolutionary trees. [Play Cladle](https://aryayae.com/cladle/). This repository is the source for the GitHub Pages app and the copy embedded on the project page.
 
 ## Play locally
 
@@ -30,18 +30,22 @@ The standalone theme toggle shares the website's `theme` preference. A same-orig
 
 After submitting, green rings confirm clades with all their splits correct. A yellow ring confirms the group contains the right species when a submission has different internal splits. Green rings stay while the confirmed splits are intact. Yellow rings stay while the same species form a group, including as you revise its splits. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
-Each mode switches puzzles at midnight UTC. The Standard rotation has 40 puzzles and the Expert rotation has 30. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts a practice round in the selected mode, with recently added or reclassified rounds first. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
+## Daily releases
+
+Each mode switches puzzles at midnight UTC using the browser clock. **Past Puzzles** lists released dates for the selected mode. The browser saves progress and card layout per date and puzzle ID. **Daily Puzzle** returns to today's round. Open `/dev/` inside the app to use **New Puzzle** and cycle through the catalog in practice mode.
+
+`release-queue.mjs` assigns stable puzzle IDs to UTC dates. The first five dates in each mode are a curated archive and the remaining rounds are shuffled in a fixed order. To schedule more rounds, add them to the appropriate mode catalog and assign their IDs to unused dates or empty mode slots in the queue. Keep released slots intact so existing results and shares still refer to the same puzzle. A mode with no puzzle scheduled for today still has its archive. The browser receives the release queue and answer data.
 
 ## Content and checks
 
 - `puzzles.mjs` contains the rosters, rooted binary answers, explanations, and phylogeny sources. Each answer uses the same species IDs as its roster.
 - `puzzle-modes.mjs` lists Standard rounds explicitly. Keep single-family and single-genus rounds in Expert, and review every Standard roster for species a general audience is likely to recognize.
 - Build broader rounds around a relationship that rewards comparison, such as lookalike traits that evolved independently. Reserve mixed-kingdom rosters for puzzles about early evolutionary splits.
-- Use six species for focused rounds, seven or eight for rounds that span more groups, and nine or ten for the broadest rounds. Source every split in the expanded roster.
+- Keep focused rounds compact and use up to 12 species when there is enough variety. The target deck average is 8–10 species. Source every split.
 - After a win or the final attempt, the board shows the answer with established clade names in grey. Use the toggle above the board to revisit your arrangement. The label catalogs index named nodes by their sampled species.
 - `photos.mjs` records the source and license of each image. Photo credits are available beside the species list. Each image retains its listed terms.
 - `photo-framing.mjs` sets the card crop for photos that need individual framing. The magnifier displays the full photo.
 - Run `node tests/tree.test.mjs` and `node tests/tree-edits.test.mjs` to check scoring, input validation, and branch edits.
 - Run `node tests/deep-time.test.mjs` to check the Deep Time rosters and the local media catalog. The gallery metadata lives in `galleries.mjs` and its imported catalogs.
 - Run `node tests/clade-labels.test.mjs` to verify that every label identifies a unique node in its puzzle's answer.
-- Run `node tests/puzzle-modes.test.mjs` to check that each round belongs to one difficulty and both daily rotations include extinct species.
+- Run `node tests/puzzle-modes.test.mjs` and `node tests/daily-schedule.test.mjs` to check the catalog and release schedule.

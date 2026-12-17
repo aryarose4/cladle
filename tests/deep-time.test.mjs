@@ -3,6 +3,7 @@ import { statSync } from 'fs';
 import { deepTimePhotos, deepTimePuzzles } from '../deep-time.mjs';
 import { galleries } from '../galleries.mjs';
 import { photos } from '../photos.mjs';
+import { puzzleCatalog } from '../puzzle-modes.mjs';
 import { puzzles } from '../puzzles.mjs';
 import { leafIds } from '../tree.mjs';
 
@@ -13,7 +14,7 @@ function checkImage(image) {
 }
 
 const puzzleIds = new Set(puzzles.map(puzzle => puzzle.id));
-const knownSpecies = new Set(puzzles.flatMap(puzzle => puzzle.species.map(entry => entry.id)));
+const knownSpecies = new Set(puzzleCatalog.flatMap(puzzle => puzzle.species.map(entry => entry.id)));
 assert(deepTimePuzzles.length >= 2);
 for (const puzzle of deepTimePuzzles) {
   assert(!puzzleIds.has(puzzle.id));

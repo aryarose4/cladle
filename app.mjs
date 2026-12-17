@@ -13,7 +13,13 @@ import { fullPhotos } from './full-photos.mjs';
 import { enablePhotoHover } from './photo-hover.mjs';
 
 const limit = 6;
-const today = new Date().toISOString().slice(0, 10);
+const utcDate = () => new Date().toISOString().slice(0, 10);
+const dateFormat = new Intl.DateTimeFormat('en', {
+  dateStyle: 'medium', timeZone: 'UTC',
+});
+const displayDate = date => dateFormat.format(new Date(date));
+const workspace = document.querySelector('.workspace');
+let today = utcDate();
 let selectedDate = today;
 const devMode = new URLSearchParams(location.search).get('dev') === '1';
 function rotateIndex(index, count) {
@@ -162,8 +168,10 @@ function removeConnection(tree) {
 
 function save() {
   if (practice) return;
+  const progress = JSON.stringify({ forest, guesses, positions });
+  memory.set(key, progress);
   try {
-    localStorage.setItem(key, JSON.stringify({ forest, guesses, positions }));
+    localStorage.setItem(key, progress);
   } catch {
     // The current puzzle still works when storage is unavailable.
   }
@@ -358,10 +366,18 @@ $('share').addEventListener('click', async () => {
 });
 $('help-button').addEventListener('click', () => $('help').showModal());
 function openPuzzle(nextPuzzle, isPractice) {
-  document.querySelector('.workspace').hidden = !nextPuzzle;
-  $('daily-puzzle').hidden = selectedDate === today && !isPractice;
-  if (!nextPuzzle) { $('date').textContent = 'No puzzle scheduled today. Past puzzles are available.'; return; }
   hidePhotoHover();
+  workspace.hidden = !nextPuzzle;
+  $('daily-puzzle').hidden = selectedDate === today && !isPractice;
+  if (!nextPuzzle) {
+    puzzle = null;
+    practice = false;
+    $('credits').hidden = true;
+    $('date').textContent = selectedDate === today
+      ? 'No puzzle scheduled today. Try Past Puzzles.'
+      : `No ${puzzleModes[mode].label} puzzle for ${displayDate(selectedDate)}.`;
+    return;
+  }
   puzzle = nextPuzzle;
   practice = isPractice;
   key = `cladle:v1:${Date.parse(selectedDate) / 86400000}:${puzzle.id}`;
@@ -383,7 +399,7 @@ function openPuzzle(nextPuzzle, isPractice) {
     .map(({ members, name }) => [JSON.stringify(members.slice().sort()), name]));
   if (!practice) {
     try {
-      const saved = JSON.parse(memory.get(key) || readSaved(key));
+      const saved = JSON.parse(memory.get(key) || localStorage.getItem(key));
       if (saved && validForest(saved.forest) && Array.isArray(saved.guesses)
           && saved.guesses.length <= limit) {
         saved.guesses.forEach(guess => scoreTree(guess, puzzle.answer));
@@ -408,8 +424,7 @@ function openPuzzle(nextPuzzle, isPractice) {
     }
   }
   $('extinct-key').hidden = !roster.some(entry => entry.extinct);
-  $('date').textContent = practice ? 'Practice' : selectedDate;
-  $('daily-puzzle').hidden = !practice && selectedDate === today;
+  $('date').textContent = practice ? 'Practice' : displayDate(selectedDate);
   $('status').textContent = '';
   $('credits').open = false;
   const shareText = $('share-text');
@@ -421,7 +436,7 @@ function openPuzzle(nextPuzzle, isPractice) {
 
 $('new-puzzle').addEventListener('click', () => {
   if (!devMode) return;
-  const rounds = puzzleModes[mode].practice;
+  const rounds = puzzleModes[mode].deck;
   const nextIndex = practice ? (rounds.indexOf(puzzle) + 1) % rounds.length : 0;
   const index = rounds[nextIndex] === puzzle ? (nextIndex + 1) % rounds.length : nextIndex;
   openPuzzle(rounds[index], true);
@@ -447,20 +462,48 @@ modePicker.addEventListener('change', () => {
   }
   openScheduled(selectedDate);
 });
+function openScheduled(date) {
+  selectedDate = date;
+  openPuzzle(scheduledPuzzle(releaseQueue, puzzleCatalog, mode, date, today), false);
+}
 openScheduled(selectedDate);
-
-function openScheduled(date) { selectedDate = date; openPuzzle(scheduledPuzzle(releaseQueue, puzzleCatalog, mode, date, today), false); }
 $('new-puzzle').hidden = !devMode;
-if (devMode) { const meta = document.createElement('meta'); meta.name = 'robots'; meta.content = 'noindex'; document.head.append(meta); }
-$('past-puzzles').addEventListener('click', () => {
- const list = $('archive-list'); list.replaceChildren();
- for (const entry of pastPuzzles(releaseQueue, mode, today)) {
-  const button = node('button', 'quiet', entry.date); button.type = 'button';
-  button.onclick = () => { $('archive').close(); openScheduled(entry.date); };
-  const item = node('li'); item.append(button); list.append(item);
- }
- if (!list.children.length) list.append(node('li', '', 'No past puzzles yet.'));
- $('archive').showModal();
-});
+if (devMode) {
+  const meta = document.createElement('meta');
+  meta.name = 'robots';
+  meta.content = 'noindex';
+  document.head.append(meta);
+}
 
-function readSaved(storageKey) { try { return localStorage.getItem(storageKey); } catch { return null; } }
+function renderArchive() {
+  $('archive-mode').textContent = puzzleModes[mode].label;
+  const list = $('archive-list');
+  list.replaceChildren();
+  for (const { date } of pastPuzzles(releaseQueue, mode, today)) {
+    const button = node('button', 'quiet', displayDate(date));
+    button.type = 'button';
+    if (!practice && selectedDate === date) button.setAttribute('aria-current', 'date');
+    button.addEventListener('click', () => {
+      $('archive').close();
+      openScheduled(date);
+    });
+    const item = node('li');
+    item.append(button);
+    list.append(item);
+  }
+  if (!list.children.length) list.append(node('li', '', 'No past puzzles yet.'));
+}
+$('past-puzzles').addEventListener('click', () => {
+  renderArchive();
+  $('archive').showModal();
+});
+function refreshDate() {
+  const currentDate = utcDate();
+  if (currentDate === today) return;
+  const viewingDaily = !practice && selectedDate === today;
+  today = currentDate;
+  if (viewingDaily) openScheduled(today);
+  if ($('archive').open) renderArchive();
+}
+document.addEventListener('visibilitychange', refreshDate);
+setInterval(refreshDate, 30000);

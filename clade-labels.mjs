@@ -5,6 +5,7 @@ import { standardFossilCladeLabels } from './clade-labels-standard-fossils.mjs';
 import { expertBirdCladeLabels } from './clade-labels-expert-birds.mjs';
 import { expansionCladeLabels } from './clade-labels-expansion.mjs';
 import { hardExpertCladeLabels } from './clade-labels-hard-expert.mjs';
+import { largerCladeLabels } from './clade-labels-larger.mjs';
 
 export const cladeLabels = {
   ...starterCladeLabels,
@@ -14,4 +15,5 @@ export const cladeLabels = {
   ...expertBirdCladeLabels,
   ...expansionCladeLabels,
   ...hardExpertCladeLabels,
+  ...largerCladeLabels,
 };

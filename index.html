@@ -17,7 +17,7 @@
         <button type="button" id="daily-puzzle" class="quiet" hidden>Daily Puzzle</button>
         <button type="button" id="new-puzzle" class="quiet" hidden>New Puzzle</button>
         <button type="button" id="past-puzzles" class="quiet">Past Puzzles</button>
-<button type="button" id="help-button" class="quiet">How to Play</button>
+        <button type="button" id="help-button" class="quiet">How to Play</button>
         <button type="button" id="theme-toggle" class="quiet theme-toggle">Dark Mode</button>
       </div>
     </header>
@@ -86,7 +86,12 @@
     <noscript>Enable JavaScript to play Cladle.</noscript>
   </main>
   <div id="hover-preview" class="photo-hover" aria-hidden="true" hidden><img alt=""></div>
-  <dialog id="archive" aria-labelledby="archive-title"><h2 id="archive-title">Past Puzzles</h2><ul id="archive-list"></ul><form method="dialog"><button>Close</button></form></dialog>
+  <dialog id="archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">Past Puzzles</h2>
+    <p id="archive-mode"></p>
+    <ul id="archive-list"></ul>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
   <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title">
     <figure>
       <div class="photo-slide">
