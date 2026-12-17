@@ -1,4 +1,4 @@
-// Exact-species iNaturalist observations; freely licensed alternate photos (including captive specimens).
+// Exact-species freely licensed alternate media; fossil specimen images include museum casts.
 export const coverageGalleries = {
   "bonobo": [
     {
@@ -955,6 +955,26 @@ export const coverageGalleries = {
       "url": "https://www.inaturalist.org/photos/741711813",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/403954894"
+    }
+  ],
+  "sf-velociraptor": [
+    {
+      "src": "./assets/photos/coverage-sf-velociraptor-commons.jpg",
+      "creator": "Jaime A. Headden (User:Qilong)",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Velociraptor.jpg",
+      "kind": "Skeletal reconstruction"
+    }
+  ],
+  "sf-allosaurus": [
+    {
+      "src": "./assets/photos/coverage-sf-allosaurus-commons.jpg",
+      "creator": "Giorces",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Allosaurus_fragilis_skeleton_in_Bergamo.jpg",
+      "kind": "Fossil specimen"
     }
   ]
 };
