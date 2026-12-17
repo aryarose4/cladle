@@ -28,7 +28,11 @@ for(const p of catalog){
  if(!guide)continue;
  const ids=new Set(old);
  // Add nearby relatives already supported by the same cited guide tree.
- for(const id of leaves(guide.tree)){if(ids.size>=9)break;ids.add(id);}
+ function paths(t, path = [], result = new Map()) { if (typeof t === 'string') result.set(t,path); else t.forEach((child,i)=>paths(child,path.concat(i),result)); return result; }
+ const positions=paths(guide.tree);
+ const distance=(a,b)=>{let n=0;while(n<a.length && n<b.length && a[n]===b[n])n++;return a.length+b.length-2*n;};
+ const nearby=leaves(guide.tree).sort((a,b)=>Math.min(...[...old].map(id=>distance(positions.get(a),positions.get(id))))-Math.min(...[...old].map(id=>distance(positions.get(b),positions.get(id)))));
+ for(const id of nearby){if(ids.size>=9)break;ids.add(id);}
  const added=[...ids].filter(id=>!old.has(id));
  largerReplacements.set(p.id,{...p,species:[...p.species,...added.map(id=>species.get(id))],answer:prune(guide.tree,ids),explanation:p.explanation+' The expanded roster also includes '+added.map(id=>species.get(id).common).join(', ')+'. Read every relationship as a common-ancestry comparison among the sampled species.',sources:[...(p.sources||[]),guide.round.source,...(guide.round.sources||[])]});
 }

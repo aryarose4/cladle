@@ -1,4 +1,3 @@
-// Labels expanded to the descendant closure of their original members.
 export const largerCladeLabels = {
   "great-apes": [
     {
@@ -214,7 +213,9 @@ export const largerCladeLabels = {
     {
       "name": "Perissodactyla",
       "members": [
+        "mammal-horse",
         "mammal-zebra",
+        "wide-tapir",
         "mammal-rhino"
       ]
     },
@@ -229,6 +230,7 @@ export const largerCladeLabels = {
       "name": "Whippomorpha",
       "members": [
         "hippo",
+        "blue-whale",
         "mammal-humpback"
       ]
     },
@@ -238,6 +240,7 @@ export const largerCladeLabels = {
         "mammal-sheep",
         "mammal-goat",
         "hippo",
+        "blue-whale",
         "mammal-humpback"
       ]
     }
@@ -255,6 +258,7 @@ export const largerCladeLabels = {
       "members": [
         "mammal-fox",
         "mammal-gray-wolf",
+        "hard-giant-panda",
         "mammal-bear"
       ]
     },
@@ -270,9 +274,12 @@ export const largerCladeLabels = {
       "members": [
         "mammal-striped",
         "mammal-spotted",
+        "lynx",
         "cheetah",
+        "puma",
         "mammal-fox",
         "mammal-gray-wolf",
+        "hard-giant-panda",
         "mammal-bear"
       ]
     }
@@ -281,12 +288,15 @@ export const largerCladeLabels = {
     {
       "name": "Carnivora",
       "members": [
+        "mammal-striped",
         "mammal-spotted",
         "tiger",
         "lion",
+        "leopard",
         "mammal-fox",
         "mammal-gray-wolf",
-        "mammal-harbor-seal"
+        "mammal-harbor-seal",
+        "hard-red-panda"
       ]
     },
     {
@@ -294,7 +304,8 @@ export const largerCladeLabels = {
       "members": [
         "mammal-fox",
         "mammal-gray-wolf",
-        "mammal-harbor-seal"
+        "mammal-harbor-seal",
+        "hard-red-panda"
       ]
     },
     {
@@ -307,16 +318,19 @@ export const largerCladeLabels = {
     {
       "name": "Feliformia",
       "members": [
+        "mammal-striped",
         "mammal-spotted",
         "tiger",
-        "lion"
+        "lion",
+        "leopard"
       ]
     },
     {
       "name": "Panthera",
       "members": [
         "tiger",
-        "lion"
+        "lion",
+        "leopard"
       ]
     }
   ],
@@ -326,10 +340,13 @@ export const largerCladeLabels = {
       "members": [
         "mammal-horse",
         "mammal-zebra",
+        "wide-tapir",
         "mammal-rhino",
         "mammal-sheep",
         "mammal-goat",
-        "cattle"
+        "cattle",
+        "hippo",
+        "orca"
       ]
     },
     {
@@ -337,6 +354,7 @@ export const largerCladeLabels = {
       "members": [
         "mammal-horse",
         "mammal-zebra",
+        "wide-tapir",
         "mammal-rhino"
       ]
     },
@@ -352,7 +370,9 @@ export const largerCladeLabels = {
       "members": [
         "mammal-sheep",
         "mammal-goat",
-        "cattle"
+        "cattle",
+        "hippo",
+        "orca"
       ]
     },
     {
@@ -370,11 +390,11 @@ export const largerCladeLabels = {
         "bracken",
         "wide-pine",
         "ginkgo",
-        "rice",
         "corn",
         "narrow-sorghum",
         "cabbage",
-        "tomato"
+        "tomato",
+        "potato"
       ]
     },
     {
@@ -382,11 +402,11 @@ export const largerCladeLabels = {
       "members": [
         "wide-pine",
         "ginkgo",
-        "rice",
         "corn",
         "narrow-sorghum",
         "cabbage",
-        "tomato"
+        "tomato",
+        "potato"
       ]
     },
     {
@@ -399,18 +419,19 @@ export const largerCladeLabels = {
     {
       "name": "Angiospermae",
       "members": [
-        "rice",
         "corn",
         "narrow-sorghum",
         "cabbage",
-        "tomato"
+        "tomato",
+        "potato"
       ]
     },
     {
       "name": "Pentapetalae",
       "members": [
         "cabbage",
-        "tomato"
+        "tomato",
+        "potato"
       ]
     }
   ],
