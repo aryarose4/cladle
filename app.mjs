@@ -48,7 +48,6 @@ let showingSolution = true;
 let solutionLabels = new Map();
 
 let connectionHintTimer;
-let connectionGlowTimer;
 let hasConnected = false;
 const connectionHint = document.createElement('p');
 connectionHint.className = 'connection-hint';
@@ -58,7 +57,6 @@ connectionHint.textContent = 'Drag between the dots to connect species.';
 $('tree-viewport').append(connectionHint);
 function hideConnectionHint() {
   clearTimeout(connectionHintTimer);
-  clearTimeout(connectionGlowTimer);
   connectionHint.hidden = true;
   $('tree-viewport').classList.remove('show-connection-hint');
 }
@@ -68,7 +66,6 @@ function startConnectionHint() {
   connectionHintTimer = setTimeout(() => {
     connectionHint.hidden = false;
     $('tree-viewport').classList.add('show-connection-hint');
-    connectionGlowTimer = setTimeout(() => $('tree-viewport').classList.remove('show-connection-hint'), 2400);
   }, 20000);
 }
 
@@ -271,7 +268,7 @@ function render(resetView = false, animateLayout = false, movingTree = null) {
   const finished = won(score) || guesses.length === limit;
   const solution = finished && showingSolution;
   $('attempts').textContent = `${guesses.length} / ${limit} attempts`;
-  let instructions = 'Double-click to delete connections.';
+  let instructions = 'Drag between dots to connect species. Double-click to delete connections.';
   if (finished) instructions = solution ? 'Solution' : 'Your final arrangement';
   $('instructions').textContent = instructions;
   const feedback = solution ? new Map() : retainedFeedback(forest, guesses, puzzle.answer);

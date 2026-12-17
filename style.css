@@ -201,8 +201,8 @@ dialog li + li { margin-top: .5rem; }
 
 
 .connection-hint { position: absolute; top: .5rem; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 1rem); margin: 0; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); box-shadow: 0 2px 8px #0002; font-size: .875rem; text-align: center; pointer-events: none; }
-.show-connection-hint .tree-port[data-kind="card"] { animation: connection-hint-glow 1.2s ease-in-out 2; }
+.show-connection-hint .tree-port[data-kind="card"] { animation: connection-hint-glow 1.2s ease-in-out infinite; }
 @keyframes connection-hint-glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 7px #33b6b0) drop-shadow(0 0 13px #33b6b0); } }
 @media (prefers-reduced-motion: reduce) { .show-connection-hint .tree-port[data-kind="card"] { animation: none; filter: drop-shadow(0 0 5px #33b6b0); } }
-.solved-toast { position: fixed; top: 24%; left: 50%; transform: translateX(-50%); z-index: 20; padding: .6rem 1.2rem; border-radius: .6rem; background: var(--surface); color: var(--ink); box-shadow: 0 3px 20px #0003; font-size: 2rem; font-weight: bold; pointer-events: none; animation: solved-toast 1800ms both; }
+.solved-toast { position: fixed; top: 24%; left: 50%; transform: translateX(-50%); z-index: 20; padding: .6rem 1.2rem; border-radius: .6rem; background: var(--surface); color: var(--ink); box-shadow: 0 3px 20px #0003; font-size: 2.25rem; font-weight: bold; pointer-events: none; animation: solved-toast 3600ms both; }
 @keyframes solved-toast { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
