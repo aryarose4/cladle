@@ -39,7 +39,7 @@ const memory = new Map();
 let key;
 const initialForest = () => puzzle.species.map(entry => entry.id);
 const $ = id => document.getElementById(id);
-const hidePhotoHover = enablePhotoHover($('board-items'), $('hover-preview'));
+const hidePhotoHover = enablePhotoHover($('board-items'), $('hover-preview'), $('tree-viewport'));
 let forest = [];
 let guesses = [];
 let undoStack = [];

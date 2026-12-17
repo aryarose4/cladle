@@ -1,4 +1,4 @@
-export function enablePhotoHover(boardItems, preview) {
+export function enablePhotoHover(boardItems, preview, viewport) {
   const image = preview.querySelector('img');
   const gap = 10;
   let timer;
@@ -11,20 +11,23 @@ export function enablePhotoHover(boardItems, preview) {
   function show(card, thumbnail) {
     if (!card.isConnected || !card.matches(':hover') || !thumbnail.isConnected) return;
     const cardBox = card.getBoundingClientRect();
-    const thumbBox = thumbnail.getBoundingClientRect();
-    const width = Math.min(2 * thumbBox.width, window.innerWidth - 2 * gap);
-    const height = Math.min(2 * thumbBox.height, window.innerHeight - 2 * gap);
+    const naturalWidth = thumbnail.naturalWidth || thumbnail.offsetWidth;
+    const naturalHeight = thumbnail.naturalHeight || thumbnail.offsetHeight;
+    const aspect = naturalWidth && naturalHeight ? naturalWidth / naturalHeight : 1;
+    const width = Math.min(viewport.clientWidth / 3, window.innerWidth - 2 * gap);
+    const height = Math.min(width / aspect, window.innerHeight - 2 * gap);
+    const fittedWidth = height * aspect;
     let left = cardBox.right + gap;
     let top = (cardBox.top + cardBox.bottom - height) / 2;
-    if (left + width + gap > window.innerWidth) {
-      left = cardBox.left - width - gap;
+    if (left + fittedWidth + gap > window.innerWidth) {
+      left = cardBox.left - fittedWidth - gap;
       if (left < gap) {
-        left = Math.max(gap, Math.min((cardBox.left + cardBox.right - width) / 2, window.innerWidth - width - gap));
+        left = Math.max(gap, Math.min((cardBox.left + cardBox.right - fittedWidth) / 2, window.innerWidth - fittedWidth - gap));
         top = cardBox.top >= height + 2 * gap ? cardBox.top - height - gap : cardBox.bottom + gap;
       }
     }
     image.src = thumbnail.currentSrc || thumbnail.src;
-    preview.style.width = `${width}px`;
+    preview.style.width = `${fittedWidth}px`;
     preview.style.height = `${height}px`;
     preview.style.left = `${left}px`;
     preview.style.top = `${Math.max(gap, Math.min(top, window.innerHeight - height - gap))}px`;
