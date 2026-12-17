@@ -332,6 +332,21 @@ function edit(next, focus = next[0], nextPositions = positions) {
   if (focus !== null) board.focus(focus);
 }
 
+function clearSolvedToast() {
+  const toast = document.querySelector('.solved-toast');
+  if (toast) toast.remove();
+}
+
+function showSolvedToast() {
+  clearSolvedToast();
+  const toast = document.createElement('div');
+  toast.className = 'solved-toast';
+  toast.textContent = 'Solved!';
+  toast.setAttribute('aria-hidden', 'true');
+  toast.addEventListener('animationend', () => toast.remove(), { once: true });
+  document.body.append(toast);
+}
+
 function clearProgress() {
   forest = initialForest();
   positions = Object.create(null);
@@ -344,6 +359,7 @@ function clearProgress() {
 }
 
 $('reset').addEventListener('click', () => {
+  clearSolvedToast();
   forest = initialForest();
   positions = Object.create(null);
   selection = null;
@@ -375,11 +391,13 @@ $('undo').addEventListener('click', () => {
 $('submit').addEventListener('click', () => {
   guesses.push(forest[0]);
   const score = lastScore();
+  const solved = won(score);
   selection = null;
   showingSolution = true;
   save();
-  render();
-  if (won(score) || guesses.length === limit) $('tree-view-toggle').focus();
+  render(false, solved);
+  if (solved) showSolvedToast();
+  if (solved || guesses.length === limit) $('tree-view-toggle').focus();
   else board.focus(forest[0]);
   announceScore(score);
 });
@@ -421,6 +439,7 @@ $('help-button').addEventListener('click', () => $('help').showModal());
 function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
   hidePhotoHover();
   hideConnectionHint();
+  clearSolvedToast();
   hasConnected = false;
   try {
     sessionStorage.setItem(viewKey, JSON.stringify({

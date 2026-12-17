@@ -1,4 +1,4 @@
-const minScale = 0.2;
+const minScale = 0.15;
 const maxScale = 3.2;
 const gridStep = 30;
 

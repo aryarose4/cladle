@@ -209,6 +209,17 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     return new Map(state.roster.map(({ id }, index) => [id, cardPosition(id, index, layout)]));
   }
 
+  function solutionLayout(layout) {
+    const root = state.forest[0];
+    const depth = treeDepth(root);
+    const diagramWidth = Math.min(layout.width, layout.cardWidth + 2 * padding + depth * 96);
+    const x = (layout.width + diagramWidth) / 2 - layout.cardWidth - padding;
+    return {
+      branchWidth: (diagramWidth - layout.cardWidth - 2 * padding) / depth,
+      positions: new Map(leafIds(root).map((id, index) => [id, { x, y: padding + index * (layout.cardHeight + 26) }])),
+    };
+  }
+
   function makeCard(entry, index) {
     const card = element('div', 'tree-card');
     card.dataset.leaf = entry.id;
@@ -425,30 +436,18 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     });
   }
 
-  function draw(updateControls = true, preview) {
+  function draw(updateControls = true, preview, solutionProgress = 1) {
     if (!state) return;
     clearConnection();
     surface.toggleAttribute('data-solution', state.solution);
     const layout = dimensions();
-    const solutionRows = new Map();
-    const rowSpacing = layout.cardHeight + 30;
-    let solutionX;
-    let solutionBranchWidth;
-    if (state.solution) {
-      const root = state.forest[0];
-      const depth = treeDepth(root);
-      const diagramWidth = Math.min(layout.width, layout.cardWidth + 2 * padding + depth * 96);
-      solutionBranchWidth = (diagramWidth - layout.cardWidth - 2 * padding) / depth;
-      solutionX = (layout.width + diagramWidth) / 2 - layout.cardWidth - padding;
-      leafIds(root).forEach((id, index) => solutionRows.set(id, padding + index * rowSpacing));
-    }
+    const solution = state.solution ? solutionLayout(layout) : null;
+    const positions = preview || (solution ? solution.positions : cardPositions(layout));
     bounds = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity };
     const leafPoints = new Map();
-    state.roster.forEach((entry, index) => {
+    state.roster.forEach(entry => {
       const card = cards.get(entry.id);
-      const point = state.solution
-        ? { x: solutionX, y: solutionRows.get(entry.id) }
-        : preview ? preview.get(entry.id) : cardPosition(entry.id, index, layout);
+      const point = positions.get(entry.id);
       place(card, point.x, point.y);
       bounds.left = Math.min(bounds.left, point.x);
       bounds.right = Math.max(bounds.right, point.x + layout.cardWidth);
@@ -471,9 +470,14 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       const mark = !state.solution && state.feedback.get(topologyKey(tree));
       confirmed = confirmed || mark === 'complete';
       const [a, b] = tree.map(child => trace(child, confirmed));
-      const point = state.solution
-        ? { x: Math.min(a.x, b.x) - solutionBranchWidth, y: (a.lastY + b.firstY) / 2, firstY: a.firstY, lastY: b.lastY }
+      const point = solution
+        ? { x: Math.min(a.x, b.x) - solution.branchWidth, y: (a.lastY + b.firstY) / 2, firstY: a.firstY, lastY: b.lastY }
         : bracketPoint(a, b, boxes, layout.branchWidth);
+      if (state.solution && preview) {
+        const start = bracketPoint(a, b, boxes, layout.branchWidth);
+        point.x = start.x + (point.x - start.x) * solutionProgress;
+        point.y = start.y + (point.y - start.y) * solutionProgress;
+      }
       bounds.left = Math.min(bounds.left, point.x);
       const high = Math.min(a.y, b.y);
       const low = Math.max(a.y, b.y);
@@ -543,11 +547,12 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     if (!animation) return;
     cancelAnimationFrame(animation);
     animation = null;
+    controls.classList.remove('revealing-solution');
     draw();
   }
 
   function animateLayout(from) {
-    const to = cardPositions();
+    const to = state.solution ? solutionLayout(dimensions()).positions : cardPositions();
     const startView = camera.get();
     const endView = camera.fit(bounds, Math.max(1, startView.scale));
     overview = true;
@@ -555,6 +560,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       camera.set(endView);
       return;
     }
+    if (state.solution) controls.classList.add('revealing-solution');
 
     const started = performance.now();
     function frame(now) {
@@ -563,7 +569,10 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       const mix = (a, b) => a + (b - a) * progress;
       if (elapsed === 1) {
         animation = null;
-        draw();
+        if (state.solution) {
+          draw(false, to);
+          controls.classList.remove('revealing-solution');
+        } else draw();
         camera.set(endView);
         return;
       }
@@ -571,7 +580,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         const start = from.get(id);
         return [id, { x: mix(start.x, goal.x), y: mix(start.y, goal.y) }];
       }));
-      draw(false, preview);
+      draw(false, preview, progress);
       // Interpolate the viewport edges in board coordinates to keep the cards framed.
       const scale = 1 / mix(1 / startView.scale, 1 / endView.scale);
       camera.set({
@@ -639,7 +648,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
         });
       }
       draw();
-      if (changedRoster || changedView || resetView) {
+      if (!from && (changedRoster || changedView || resetView)) {
         const previous = savedViews[Number(state.solution)];
         overview = previous ? previous.overview : true;
         camera.set(overview ? camera.fit(bounds) : previous.view);
