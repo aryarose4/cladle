@@ -8,9 +8,10 @@ const all = puzzleCatalog;
 const { standard, expert } = puzzleModes;
 const standardIds = standard.deck.map(puzzle => puzzle.id);
 const expertIds = expert.deck.map(puzzle => puzzle.id);
+const expertPracticeIds = expert.practice.map(puzzle => puzzle.id);
 
-assert.deepStrictEqual([...standardIds, ...expertIds].sort(), all.map(puzzle => puzzle.id).sort());
-assert.strictEqual(new Set([...standardIds, ...expertIds]).size, all.length);
+assert.deepStrictEqual([...standardIds, ...expertPracticeIds].sort(), all.map(puzzle => puzzle.id).sort());
+assert.strictEqual(new Set([...standardIds, ...expertPracticeIds]).size, all.length);
 assert(standardIds.length >= 30 && expertIds.length >= 30);
 const rosters = new Set();
 for (const puzzle of all) {
@@ -26,11 +27,15 @@ assert(standardIds.includes('sf-theropods'));
 for (const id of ['animal-body-plans', 'mammal-egg-laying', 'narrow-bird-branches',
   'narrow-falcons-and-parrots', 'wide-eggs-and-young', 'wide-eyes', 'wide-flight',
   'wide-seed-packaging', 'wide-swimmers', 'wide-tentacles']) assert(standardIds.includes(id), id);
-for (const id of ['great-apes', 'wild-cats', 'narrow-crocodilians', 'narrow-cereal-grasses',
+for (const id of ['wild-cats', 'narrow-crocodilians',
   'dt-dino-tyrannosauroids', 'dt-dino-ceratopsians', 'dt-mammal-ground-sloths',
   'xb-waterfowl', 'xb-shorebirds']) assert(expertIds.includes(id), id);
 assert(hardExpertPuzzles.length >= 10);
 for (const { id } of hardExpertPuzzles) assert(expertIds.includes(id), id);
+for (const id of ['great-apes', 'land-plant-lineages', 'narrow-cereal-grasses', 'narrow-nightshade-crops']) {
+  assert(expertPracticeIds.includes(id) && !expertIds.includes(id), id);
+}
+assert.strictEqual(releaseQueue.find(row => row.date === '2026-12-14').expert, 'dt-dino-ceratopsians');
 
 for (const [name, mode] of Object.entries(puzzleModes)) {
   assert(mode.deck.some(puzzle => puzzle.species.some(entry => entry.extinct)));

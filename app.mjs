@@ -436,7 +436,7 @@ function openPuzzle(nextPuzzle, isPractice) {
 
 $('new-puzzle').addEventListener('click', () => {
   if (!devMode) return;
-  const rounds = puzzleModes[mode].deck;
+  const rounds = puzzleModes[mode].practice;
   const nextIndex = practice ? (rounds.indexOf(puzzle) + 1) % rounds.length : 0;
   const index = rounds[nextIndex] === puzzle ? (nextIndex + 1) % rounds.length : nextIndex;
   openPuzzle(rounds[index], true);
