@@ -150,18 +150,7 @@ details { margin-top: .65rem; }
 summary { font-weight: 600; }
 #credits { margin-top: 1rem; }
 #credits-title { font-size: 1rem; }
-#credit-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: .35rem .75rem;
-  margin: .35rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: .8rem;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-#credit-list li { min-width: 0; }
+#credit-list { padding-left: 1.25rem; font-size: .875rem; overflow-wrap: anywhere; }
 dialog { width: min(30rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: .6rem; padding: 1.25rem; background: var(--surface); color: var(--ink); }
 dialog::backdrop { background: var(--backdrop); }
 #archive { max-height: calc(100% - 2rem); }
