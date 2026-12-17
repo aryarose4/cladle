@@ -31,8 +31,21 @@ function onlyAt(area, point) {
 
 /** Ignore the shared endpoint between a parent and its child. */
 export function layoutOverlaps(forest, points, width, height, spacing) {
+  return countConflicts(forest, points, width, height, spacing, true) > 0;
+}
+
+export function layoutConflictCount(forest, points, width, height, spacing) {
+  return countConflicts(forest, points, width, height, spacing, false);
+}
+
+function countConflicts(forest, points, width, height, spacing, stopAtFirst) {
   const boxes = cardBoxes(points, width, height);
   const branches = [];
+  let count = 0;
+  function recordConflict() {
+    count++;
+    return stopAtFirst;
+  }
   function trace(tree) {
     if (typeof tree === 'string') return points.get(tree);
     const [a, b] = tree.map(trace);
@@ -50,26 +63,26 @@ export function layoutOverlaps(forest, points, width, height, spacing) {
   for (let i = 0; i < boxes.length; i++) {
     for (let j = i + 1; j < boxes.length; j++) {
       const area = intersection(boxes[i], boxes[j]);
-      if (area && area.left < area.right && area.top < area.bottom) return true;
+      if (area && area.left < area.right && area.top < area.bottom && recordConflict()) return count;
     }
   }
 
   for (let i = 0; i < branches.length; i++) {
     const branch = branches[i];
-    if (branch.point.x < 0 || branch.children[0].y === branch.children[1].y) return true;
+    if ((branch.point.x < 0 || branch.children[0].y === branch.children[1].y) && recordConflict()) return count;
     for (const segment of branch.segments) {
       for (const box of boxes) {
         const area = intersection(segment, box);
-        if (area && !(branch.children.includes(box.point) && onlyAt(area, box.point))) return true;
+        if (area && !(branch.children.includes(box.point) && onlyAt(area, box.point)) && recordConflict()) return count;
       }
       for (let j = 0; j < i; j++) {
         const other = branches[j];
         for (const otherSegment of other.segments) {
           const area = intersection(segment, otherSegment);
-          if (area && !(branch.children.includes(other.point) && onlyAt(area, other.point))) return true;
+          if (area && !(branch.children.includes(other.point) && onlyAt(area, other.point)) && recordConflict()) return count;
         }
       }
     }
   }
-  return false;
+  return count;
 }

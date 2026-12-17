@@ -172,7 +172,7 @@ function joinTrees(source, target) {
   if (result) {
     hasConnected = true;
     hideConnectionHint();
-    edit(result.forest, result.branch, board.layoutConnection(result.branch), result.branch);
+    edit(result.forest, result.branch, board.layoutConnection(result.branch, result.forest), result.branch);
   } else {
     selection = null;
     render();

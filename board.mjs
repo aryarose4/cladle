@@ -143,11 +143,11 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     };
   }
 
-  function layoutConnection(branch) {
+  function layoutConnection(branch, forest) {
     const layout = dimensions();
     const points = cardPositions(layout);
     const manualIds = new Set(Object.keys(state.positions).filter(id => state.positions[id].manual));
-    const arranged = arrangeConnection(branch, points, manualIds, { ...layout, minX: layout.margin, minY: padding });
+    const arranged = arrangeConnection(branch, points, manualIds, { ...layout, minX: layout.margin, minY: padding, forest });
     let updated = state.positions;
     arranged.forEach((point, id) => {
       const previous = points.get(id);
@@ -374,7 +374,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     controls.append(dot);
 
     dot.addEventListener('pointerdown', event => {
-      if (!event.isPrimary || event.button !== 0 || connection || animation) return;
+      if (!event.isPrimary || event.button !== 0 || connection) return;
+      stopAnimation(true);
       dot.setPointerCapture(event.pointerId);
       const line = svgElement('path', { class: 'connection-preview' });
       lines.append(line);
@@ -569,29 +570,20 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     dots.forEach(addDot);
   }
 
-  function stopAnimation() {
+  function stopAnimation(keepPorts = false) {
     if (!animation) return;
     cancelAnimationFrame(animation);
     animation = null;
     controls.classList.remove('revealing-solution');
-    draw();
+    if (keepPorts) draw(false, cardPositions());
+    else draw();
   }
 
   function animateLayout(from, movingTree) {
     const to = state.solution ? solutionLayout(dimensions()).positions : cardPositions();
     const startView = camera.get();
-    let frameBounds = bounds;
-    if (movingTree && !overview) {
-      const { cardWidth, cardHeight, branchWidth } = dimensions();
-      const moving = leafIds(movingTree).map(id => to.get(id));
-      frameBounds = {
-        left: Math.min(...moving.map(point => point.x)) - treeDepth(movingTree) * branchWidth,
-        right: Math.max(...moving.map(point => point.x)) + cardWidth,
-        top: Math.min(...moving.map(point => point.y)),
-        bottom: Math.max(...moving.map(point => point.y)) + cardHeight,
-      };
-    }
-    const endView = movingTree ? camera.reveal(frameBounds) : camera.fit(bounds, Math.max(1, startView.scale));
+    const endView = movingTree ? (overview ? camera.reveal(bounds) : startView)
+      : camera.fit(bounds, Math.max(1, startView.scale));
     if (!movingTree) overview = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       camera.set(endView);
@@ -601,7 +593,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
     const started = performance.now();
     function frame(now) {
-      const elapsed = Math.min(1, (now - started) / (movingTree ? 300 : 380));
+      const elapsed = Math.min(1, (now - started) / (movingTree ? 720 : 380));
       const progress = elapsed * elapsed * (3 - 2 * elapsed);
       const mix = (a, b) => a + (b - a) * progress;
       if (elapsed === 1) {
