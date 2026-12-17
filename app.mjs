@@ -19,6 +19,8 @@ const dateFormat = new Intl.DateTimeFormat('en', {
 });
 const displayDate = date => dateFormat.format(new Date(date));
 const workspace = document.querySelector('.workspace');
+const embedded = window.parent !== window;
+const viewKey = embedded ? 'cladle:embedded-view' : 'cladle:standalone-view';
 let today = utcDate();
 let selectedDate = today;
 const devMode = new URLSearchParams(location.search).get('dev') === '1';
@@ -72,12 +74,15 @@ const board = createBoard({
 });
 
 const zoomLevels = [0.6, 0.8, 1, 1.25, 1.5, 1.75, 2];
-let zoomIndex = zoomLevels.indexOf(1);
+const initialZoom = zoomLevels.indexOf(1);
+let zoomIndex = initialZoom;
 function updateZoom(step) {
   zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, zoomIndex + step));
-  const scale = zoomLevels[zoomIndex];
-  board.setScale(scale);
-  $('zoom-value').value = `${Math.round(scale * 100)}%`;
+  board.setScale(zoomLevels[zoomIndex]);
+  renderZoom();
+}
+function renderZoom() {
+  $('zoom-value').value = `${Math.round(zoomLevels[zoomIndex] * 100)}%`;
   $('zoom-out').disabled = zoomIndex === 0;
   $('zoom-in').disabled = zoomIndex === zoomLevels.length - 1;
 }
@@ -241,7 +246,7 @@ function describeScore(score) {
   return score.partial.length ? `${full}, ${score.partial.length} with the right species` : full;
 }
 
-function render() {
+function render(resetView = false) {
   const score = lastScore();
   const finished = won(score) || guesses.length === limit;
   const solution = finished && showingSolution;
@@ -255,7 +260,7 @@ function render() {
   board.render({
     roster, names, positions, forest: solution ? [puzzle.answer] : forest,
     selection, finished, feedback, solution, labels: solutionLabels,
-  });
+  }, resetView);
   const toggle = $('tree-view-toggle');
   toggle.hidden = !finished;
   toggle.textContent = solution ? 'Show My Arrangement' : 'Show Solution';
@@ -264,11 +269,11 @@ function render() {
   accessibleSolution.replaceChildren();
   if (solution) accessibleSolution.append(diagram(puzzle.answer, null, solutionLabels));
   $('feedback-key').hidden = !score || solution;
-  $('edit-actions').hidden = finished;
+  $('undo').hidden = finished;
+  $('untangle').hidden = finished;
   $('undo').disabled = undoStack.length === 0;
   const hasBranches = forest.some(Array.isArray);
   $('untangle').disabled = !hasBranches;
-  $('reset').disabled = !hasBranches;
   $('submit').disabled = forest.length !== 1;
   $('submit').hidden = finished;
   $('result').hidden = !finished;
@@ -306,7 +311,25 @@ function edit(next, focus = next[0], nextPositions = positions) {
   if (focus !== null) board.focus(focus);
 }
 
-$('reset').addEventListener('click', () => edit(initialForest()));
+function clearProgress() {
+  forest = initialForest();
+  positions = Object.create(null);
+  guesses = [];
+  selection = null;
+  undoStack = [];
+  showingSolution = true;
+  const shareText = $('share-text');
+  if (shareText) shareText.remove();
+}
+
+$('reset').addEventListener('click', () => {
+  clearProgress();
+  zoomIndex = initialZoom;
+  save();
+  render(true);
+  renderZoom();
+  $('status').textContent = 'Puzzle reset.';
+});
 $('untangle').addEventListener('click', () => {
   const next = board.untangle();
   if (next) edit(forest, null, next);
@@ -370,8 +393,15 @@ $('share').addEventListener('click', async () => {
   }
 });
 $('help-button').addEventListener('click', () => $('help').showModal());
-function openPuzzle(nextPuzzle, isPractice) {
+function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
   hidePhotoHover();
+  try {
+    sessionStorage.setItem(viewKey, JSON.stringify({
+      mode, date: selectedDate, practiceId: isPractice ? nextPuzzle.id : null,
+    }));
+  } catch {
+    // Game selection still works without session storage.
+  }
   workspace.hidden = !nextPuzzle;
   $('daily-puzzle').hidden = selectedDate === today && !isPractice;
   if (!nextPuzzle) {
@@ -394,15 +424,12 @@ function openPuzzle(nextPuzzle, isPractice) {
   });
   species = new Map(roster.map(entry => [entry.id, entry]));
   names = new Map(roster.map(entry => [entry.id, entry.common]));
-  forest = initialForest();
-  positions = Object.create(null);
-  guesses = [];
-  selection = null;
-  undoStack = [];
-  showingSolution = true;
+  clearProgress();
   solutionLabels = new Map((cladeLabels[puzzle.id] || [])
     .map(({ members, name }) => [JSON.stringify(members.slice().sort()), name]));
-  if (!practice) {
+  if (resetSaved) {
+    save();
+  } else if (!practice) {
     try {
       const saved = JSON.parse(memory.get(key) || localStorage.getItem(key));
       if (saved && validForest(saved.forest) && Array.isArray(saved.guesses)
@@ -431,8 +458,6 @@ function openPuzzle(nextPuzzle, isPractice) {
   $('extinct-key').hidden = !roster.some(entry => entry.extinct);
   $('date').textContent = practice ? 'Practice' : displayDate(selectedDate);
   $('status').textContent = '';
-  const shareText = $('share-text');
-  if (shareText) shareText.remove();
   renderCredits();
   render();
   announceScore(lastScore());
@@ -451,10 +476,32 @@ $('daily-puzzle').addEventListener('click', () => {
   $('past-puzzles').focus();
 });
 const modePicker = $('puzzle-mode');
+function isReload() {
+  const reloaded = frame => frame.performance.getEntriesByType('navigation').some(entry => entry.type === 'reload');
+  if (reloaded(window)) return true;
+  try {
+    return embedded && reloaded(window.parent);
+  } catch {
+    return false;
+  }
+}
+const reload = isReload();
+let previousView = {};
 try {
   if (localStorage.getItem('cladle:mode') === 'expert') mode = 'expert';
 } catch {
   // Use the default mode when storage is unavailable.
+}
+if (reload) {
+  try {
+    previousView = JSON.parse(sessionStorage.getItem(viewKey)) || {};
+  } catch {
+    // Start with the current daily round if the active view is unavailable.
+  }
+  if (previousView.mode === 'standard' || previousView.mode === 'expert') mode = previousView.mode;
+  if (releaseQueue.some(row => row.date === previousView.date && row.date <= today)) {
+    selectedDate = previousView.date;
+  }
 }
 modePicker.value = mode;
 modePicker.addEventListener('change', () => {
@@ -466,11 +513,14 @@ modePicker.addEventListener('change', () => {
   }
   openScheduled(selectedDate);
 });
-function openScheduled(date) {
+function openScheduled(date, resetSaved = false) {
   selectedDate = date;
-  openPuzzle(scheduledPuzzle(releaseQueue, puzzleCatalog, mode, date, today), false);
+  openPuzzle(scheduledPuzzle(releaseQueue, puzzleCatalog, mode, date, today), false, resetSaved);
 }
-openScheduled(selectedDate);
+const previousPractice = devMode && previousView.practiceId
+  && puzzleModes[mode].practice.find(round => round.id === previousView.practiceId);
+if (previousPractice) openPuzzle(previousPractice, true);
+else openScheduled(selectedDate, reload);
 $('new-puzzle').hidden = !devMode;
 if (devMode) {
   const meta = document.createElement('meta');

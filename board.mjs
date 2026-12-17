@@ -511,15 +511,20 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
 
   return {
     untangle,
-    render(next) {
+    render(next, resetView = false) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;
-      if (changedView) viewScroll[Number(state.solution)] = [viewport.scrollLeft / scale, viewport.scrollTop / scale];
+      if (changedView && !resetView) {
+        viewScroll[Number(state.solution)] = [viewport.scrollLeft / scale, viewport.scrollTop / scale];
+      }
       state = next;
-      if (changedRoster) {
+      if (resetView) scale = 1;
+      if (changedRoster || resetView) {
         viewScroll = {};
         extraWidth = 0;
         extraHeight = 0;
+      }
+      if (changedRoster) {
         ringPoints = state.roster.map((_, i) => {
           const angle = -5 * Math.PI / 12 + i * 2 * Math.PI / state.roster.length;
           return { x: Math.cos(angle), y: Math.sin(angle) };
@@ -533,7 +538,7 @@ export function createBoard({ viewport, stage, surface, lines, items }, callback
         });
       }
       draw();
-      if (changedRoster || changedView) {
+      if (changedRoster || changedView || resetView) {
         const previous = viewScroll[Number(state.solution)];
         viewport.scrollLeft = previous ? previous[0] * scale : state.solution ? 0 : (viewport.scrollWidth - viewport.clientWidth) / 2;
         viewport.scrollTop = previous ? previous[1] * scale : 0;

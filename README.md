@@ -32,7 +32,7 @@ After submitting, green rings confirm clades with all their splits correct. A ye
 
 ## Daily releases
 
-Each mode switches puzzles at midnight UTC using the browser clock. **Past Puzzles** lists released dates for the selected mode. The browser saves progress and card layout per date and puzzle ID. **Daily Puzzle** returns to today's round. Open `/dev/` inside the app to use **New Puzzle** and cycle through the catalog in practice mode.
+Each mode switches puzzles at midnight UTC using the browser clock. **Past Puzzles** lists released dates for the selected mode. The browser saves progress and card layout per date and puzzle ID. **Reset Puzzle** and a browser refresh restart the current round. **Daily Puzzle** returns to today's round. Open `/dev/` inside the app to use **New Puzzle** and cycle through the catalog in practice mode.
 
 `release-queue.mjs` assigns stable puzzle IDs to UTC dates. The first five dates in each mode are a curated archive and the remaining rounds are shuffled in a fixed order. To schedule more rounds, add them to the appropriate mode catalog and assign their IDs to unused dates or empty mode slots in the queue. Keep released slots intact so existing results and shares still refer to the same puzzle. A mode with no puzzle scheduled for today still has its archive. The browser receives the release queue and answer data.
 
