@@ -30,7 +30,7 @@ The standalone theme toggle shares the website's `theme` preference. A same-orig
 
 After submitting, green rings indicate clades with all their splits correct. Yellow rings indicate that the group contains the right species and some of its internal splits differ from the answer. Branch order is interchangeable. The solution and its sources appear after a win or six submissions.
 
-Each mode rotates through its own deck at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts a practice round in the selected mode. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
+Each mode rotates through 30 puzzles at midnight UTC. Each browser saves its own progress for each day, including the card layout. **New puzzle** starts a practice round in the selected mode, with the newest rounds first. **Daily puzzle** returns to the saved daily game. The browser receives the answer data for scoring.
 
 ## Content and checks
 

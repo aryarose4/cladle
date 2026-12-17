@@ -420,9 +420,10 @@ function openPuzzle(nextPuzzle, isPractice) {
 }
 
 $('new-puzzle').addEventListener('click', () => {
-  const { deck } = puzzleModes[mode];
-  const nextIndex = (deck.indexOf(puzzle) + 1) % deck.length;
-  openPuzzle(deck[nextIndex], true);
+  const rounds = puzzleModes[mode].practice;
+  const nextIndex = practice ? (rounds.indexOf(puzzle) + 1) % rounds.length : 0;
+  const index = rounds[nextIndex] === puzzle ? (nextIndex + 1) % rounds.length : nextIndex;
+  openPuzzle(rounds[index], true);
 });
 $('daily-puzzle').addEventListener('click', () => {
   openPuzzle(dailyPuzzle(mode, offset), false);

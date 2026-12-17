@@ -1,15 +1,24 @@
 import assert from 'assert';
-import { puzzles } from '../puzzles.mjs';
-import { deepTimePuzzles } from '../deep-time.mjs';
-import { dailyPuzzle, puzzleModes } from '../puzzle-modes.mjs';
+import { dailyPuzzle, puzzleCatalog, puzzleModes } from '../puzzle-modes.mjs';
+import { leafIds } from '../tree.mjs';
 
-const all = [...puzzles, ...deepTimePuzzles];
+const all = puzzleCatalog;
 const { standard, expert } = puzzleModes;
 const standardIds = standard.deck.map(puzzle => puzzle.id);
 const expertIds = expert.deck.map(puzzle => puzzle.id);
 
 assert.deepStrictEqual([...standardIds, ...expertIds].sort(), all.map(puzzle => puzzle.id).sort());
 assert.strictEqual(new Set([...standardIds, ...expertIds]).size, all.length);
+assert(standardIds.length >= 30 && expertIds.length >= 30);
+const rosters = new Set();
+for (const puzzle of all) {
+  const ids = puzzle.species.map(entry => entry.id).sort();
+  const roster = JSON.stringify(ids);
+  assert(ids.length >= 6 && ids.length <= 10);
+  assert.deepStrictEqual(leafIds(puzzle.answer).sort(), ids, puzzle.id);
+  assert(!rosters.has(roster), `Repeated roster in ${puzzle.id}`);
+  rosters.add(roster);
+}
 assert(standardIds.includes('dt-mammal-elephant-relatives'));
 assert(standardIds.includes('sf-theropods'));
 for (const id of ['great-apes', 'wild-cats', 'narrow-crocodilians', 'narrow-cereal-grasses',
@@ -18,6 +27,8 @@ for (const id of ['great-apes', 'wild-cats', 'narrow-crocodilians', 'narrow-cere
 
 for (const [name, mode] of Object.entries(puzzleModes)) {
   assert(mode.deck.some(puzzle => puzzle.species.some(entry => entry.extinct)));
+  assert.deepStrictEqual(mode.practice.map(puzzle => puzzle.id).sort(),
+    mode.deck.map(puzzle => puzzle.id).sort());
   const oneCycle = mode.deck.map((_, day) => dailyPuzzle(name, day));
   assert.deepStrictEqual(oneCycle, mode.deck);
   assert.strictEqual(dailyPuzzle(name, -1), mode.deck[mode.deck.length - 1]);
