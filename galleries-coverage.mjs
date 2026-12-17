@@ -1,4 +1,4 @@
-// Research-grade observations matched to the exact species; freely licensed alternate photos.
+// Exact-species iNaturalist observations; freely licensed alternate photos (including captive specimens).
 export const coverageGalleries = {
   "bonobo": [
     {
@@ -878,6 +878,83 @@ export const coverageGalleries = {
       "url": "https://www.inaturalist.org/photos/761215681",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/413580707"
+    }
+  ],
+  "hippo": [
+    {
+      "src": "./assets/photos/coverage-hippo-774269071.jpg",
+      "creator": "Bob",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/774269071",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/420065921"
+    }
+  ],
+  "hard-red-panda": [
+    {
+      "src": "./assets/photos/coverage-hard-red-panda-774588187.jpg",
+      "creator": "Bob",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/774588187",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/420221995"
+    }
+  ],
+  "mammal-manatee": [
+    {
+      "src": "./assets/photos/coverage-mammal-manatee-722829163.jpg",
+      "creator": "vere",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://www.inaturalist.org/photos/722829163",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/394294312"
+    }
+  ],
+  "gorilla": [
+    {
+      "src": "./assets/photos/coverage-gorilla-740380958.jpg",
+      "creator": "Coralie",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/740380958",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/403256214"
+    }
+  ],
+  "human": [
+    {
+      "src": "./assets/photos/coverage-human-775114672.jpg",
+      "creator": "Henry Label",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://www.inaturalist.org/photos/775114672",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/420489664"
+    }
+  ],
+  "hard-giant-panda": [
+    {
+      "src": "./assets/photos/coverage-hard-giant-panda-774269348.jpg",
+      "creator": "Bob",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/774269348",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/420066460"
+    }
+  ],
+  "amp-hellbender": [
+    {
+      "src": "./assets/photos/coverage-amp-hellbender-741711813.jpg",
+      "creator": "Matthew Inabinett",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/741711813",
+      "kind": "Photo",
+      "observationUrl": "https://www.inaturalist.org/observations/403954894"
     }
   ]
 };
