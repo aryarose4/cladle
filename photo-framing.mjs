@@ -1,5 +1,8 @@
+import { expansionFraming } from './photos-queue-expansion.mjs';
+
 // Card thumbnails use centered cover unless a subject needs a different framing.
 export const photoFraming = {
+  ...expansionFraming,
   'amp-firesalamander': { position: '50% 0%' },
   'blue-whale': { fit: 'contain' },
   'flying-squirrel': { position: '50% 70%' },

@@ -10,7 +10,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/115704",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/78172",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-adelie-penguin": {
     "src": "./assets/photos/queue-adelie-penguin-278395816.jpg",
@@ -20,7 +20,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/278395816",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/161077364",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-chinstrap-penguin": {
     "src": "./assets/photos/queue-chinstrap-penguin-248703.jpg",
@@ -30,7 +30,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/248703",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/194786",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-gentoo-penguin": {
     "src": "./assets/photos/queue-gentoo-penguin-256591093.jpg",
@@ -40,7 +40,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/256591093",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/148949367",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-african-penguin": {
     "src": "./assets/photos/queue-african-penguin-281363432.jpg",
@@ -50,7 +50,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/281363432",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/162713087",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-little-penguin": {
     "src": "./assets/photos/queue-little-penguin-269158377.jpg",
@@ -60,7 +60,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/269158377",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/155693116",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-yellow-eyed-penguin": {
     "src": "./assets/photos/queue-yellow-eyed-penguin-340184024.jpg",
@@ -70,7 +70,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/340184024",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/193641023",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-macaroni-penguin": {
     "src": "./assets/photos/queue-macaroni-penguin-504949320.jpg",
@@ -80,7 +80,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/504949320",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/281112227",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-american-black-bear": {
     "src": "./assets/photos/queue-american-black-bear-232740211.jpg",
@@ -90,7 +90,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/232740211",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/136375884",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-asiatic-black-bear": {
     "src": "./assets/photos/queue-asiatic-black-bear-55470356.jpg",
@@ -100,7 +100,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/55470356",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/35194588",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-sun-bear": {
     "src": "./assets/photos/queue-sun-bear-69206984.jpg",
@@ -110,7 +110,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/69206984",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/43626911",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-sloth-bear": {
     "src": "./assets/photos/queue-sloth-bear-278694615.jpg",
@@ -120,7 +120,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/278694615",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/161244420",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-gray-fox": {
     "src": "./assets/photos/queue-gray-fox-356106279.jpg",
@@ -130,7 +130,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/356106279",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/201708090",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-dhole": {
     "src": "./assets/photos/queue-dhole-224468651.jpg",
@@ -140,7 +140,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/224468651",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/131865570",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-coyote": {
     "src": "./assets/photos/queue-coyote-61403705.jpg",
@@ -150,7 +150,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/61403705",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/38619550",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-arctic-fox": {
     "src": "./assets/photos/queue-arctic-fox-9202.jpg",
@@ -160,7 +160,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/9202",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/4785",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-maned-wolf": {
     "src": "./assets/photos/queue-maned-wolf-732600245.jpg",
@@ -170,7 +170,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/732600245",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/399314621",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-bush-dog": {
     "src": "./assets/photos/queue-bush-dog-57250748.jpg",
@@ -180,7 +180,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/57250748",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/36232816",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-snow-leopard": {
     "src": "./assets/photos/queue-snow-leopard-84758626.jpg",
@@ -190,7 +190,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/84758626",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/53295937",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-clouded-leopard": {
     "src": "./assets/photos/queue-clouded-leopard-544317503.jpg",
@@ -200,7 +200,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/544317503",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/302041475",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-polar-bear": {
     "src": "./assets/photos/queue-polar-bear-109439406.jpg",
@@ -210,7 +210,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/109439406",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/67694709",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-spectacled-bear": {
     "src": "./assets/photos/queue-spectacled-bear-714756563.jpg",
@@ -220,7 +220,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/714756563",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/390158858",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-african-wild-dog": {
     "src": "./assets/photos/queue-african-wild-dog-530342946.jpg",
@@ -230,7 +230,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/530342946",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/294640556",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-jaguar": {
     "src": "./assets/photos/queue-jaguar-526232036.jpg",
@@ -240,7 +240,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/526232036",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/292428315",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-caracal": {
     "src": "./assets/photos/queue-caracal-109451869.jpg",
@@ -250,7 +250,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/109451869",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/67701843",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-serval": {
     "src": "./assets/photos/queue-serval-15186182.jpg",
@@ -260,7 +260,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/15186182",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/10834746",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-ocelot": {
     "src": "./assets/photos/queue-ocelot-551946198.jpg",
@@ -270,7 +270,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/551946198",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/306086653",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   },
   "q-fennec": {
     "src": "./assets/photos/queue-fennec-174371955.jpg",
@@ -280,7 +280,7 @@ export const expansionPhotos = {
     "url": "https://www.inaturalist.org/photos/174371955",
     "kind": "Photo",
     "observationUrl": "https://www.inaturalist.org/observations/104092347",
-    "changes": "Resized and converted to JPEG; framing preserved."
+    "changes": "Resized and converted to JPEG with original framing."
   }
 };
 
@@ -294,7 +294,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/278800780",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/161303276",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-adelie-penguin": [
@@ -306,7 +306,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/436873722",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/244872535",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-chinstrap-penguin": [
@@ -318,7 +318,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/67125901",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/42281390",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-gentoo-penguin": [
@@ -330,7 +330,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/453537454",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/253310597",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-african-penguin": [
@@ -342,7 +342,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/510126816",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/283875333",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-little-penguin": [
@@ -354,7 +354,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/761965912",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/413953773",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-yellow-eyed-penguin": [
@@ -366,7 +366,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/551776284",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/305998047",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-macaroni-penguin": [
@@ -378,7 +378,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/466892988",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/260030519",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-american-black-bear": [
@@ -390,7 +390,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/184578489",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/109507987",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-asiatic-black-bear": [
@@ -402,7 +402,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/187821237",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/111271985",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-sun-bear": [
@@ -414,7 +414,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/245798442",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/143331894",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-sloth-bear": [
@@ -426,7 +426,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/348945855",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/198038805",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-gray-fox": [
@@ -438,7 +438,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/280763558",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/162379551",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-dhole": [
@@ -450,7 +450,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/224469104",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/131865574",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-coyote": [
@@ -462,7 +462,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/256573146",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/148939620",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-arctic-fox": [
@@ -474,7 +474,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/198568610",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/117580015",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-maned-wolf": [
@@ -486,7 +486,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/573248986",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/317249373",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-bush-dog": [
@@ -498,7 +498,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/177484065",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/105740174",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-snow-leopard": [
@@ -510,7 +510,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/157788625",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/95073460",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-clouded-leopard": [
@@ -522,7 +522,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/415542439",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/233798388",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-polar-bear": [
@@ -534,7 +534,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/312611076",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/179552115",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-spectacled-bear": [
@@ -546,7 +546,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/715650361",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/390617745",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-african-wild-dog": [
@@ -558,7 +558,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/120818440",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/73959967",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-jaguar": [
@@ -570,7 +570,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/248975005",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/144990093",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-caracal": [
@@ -582,7 +582,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/73094645",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/46086851",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-serval": [
@@ -594,7 +594,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/111320699",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/68706943",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-ocelot": [
@@ -606,7 +606,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/393454571",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/222135165",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ],
   "q-fennec": [
@@ -618,7 +618,7 @@ export const expansionGalleries = {
       "url": "https://www.inaturalist.org/photos/104290596",
       "kind": "Photo",
       "observationUrl": "https://www.inaturalist.org/observations/64830268",
-      "changes": "Resized and converted to JPEG; framing preserved."
+      "changes": "Resized and converted to JPEG with original framing."
     }
   ]
 };

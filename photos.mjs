@@ -8,6 +8,8 @@ import { starterSizePhotos } from './photos-size-starters.mjs';
 import { refreshedPhotos } from './photos-refresh.mjs';
 import { expertBirdPhotos } from './photos-expert-birds.mjs';
 import { hardExpertPhotos } from './photos-hard-expert.mjs';
+import { expansionPhotos } from './photos-queue-expansion.mjs';
+import { expansionPhotosB } from './photos-queue-expansion-b.mjs';
 
 export const photos = {
   ...mammalPhotos,
@@ -20,6 +22,8 @@ export const photos = {
   ...refreshedPhotos,
   ...expertBirdPhotos,
   ...hardExpertPhotos,
+  ...expansionPhotos,
+  ...expansionPhotosB,
   'mammal-gray-wolf': {
     src: './assets/photos/mammal-gray-wolf.jpg',
     creator: 'Derek Bakken',

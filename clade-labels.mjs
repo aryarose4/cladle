@@ -7,6 +7,7 @@ import { expansionCladeLabels } from './clade-labels-expansion.mjs';
 import { hardExpertCladeLabels } from './clade-labels-hard-expert.mjs';
 import { largerCladeLabels } from './clade-labels-larger.mjs';
 import { highThresholdCladeLabels } from './clade-labels-high-threshold.mjs';
+import { queueCladeLabels } from './puzzle-modes.mjs';
 
 export const cladeLabels = {
   ...starterCladeLabels,
@@ -18,4 +19,5 @@ export const cladeLabels = {
   ...hardExpertCladeLabels,
   ...largerCladeLabels,
   ...highThresholdCladeLabels,
+  ...queueCladeLabels,
 };

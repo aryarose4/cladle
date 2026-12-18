@@ -3,6 +3,8 @@ import { livingGalleries } from './galleries-living.mjs';
 import { hardExpertAlternatePhotos } from './photos-hard-expert.mjs';
 import { coverageGalleries } from './galleries-coverage.mjs';
 import { remainingGalleries } from './galleries-remaining.mjs';
+import { expansionGalleries } from './photos-queue-expansion.mjs';
+import { expansionGalleriesB } from './photos-queue-expansion-b.mjs';
 
 export const galleries = {
   ...livingGalleries,
@@ -10,4 +12,6 @@ export const galleries = {
   ...hardExpertAlternatePhotos,
   ...coverageGalleries,
   ...remainingGalleries,
+  ...expansionGalleries,
+  ...expansionGalleriesB,
 };
