@@ -52,5 +52,7 @@ const behindCard = new Map([
   ['c', { x: 200, y: 68 }],
   ['d', { x: 60, y: 68 }],
 ]);
-assert(layoutOverlaps([['a', ['b', 'c']], 'd'], behindCard, 18, 18, 12));
+assert(!layoutOverlaps([['a', ['b', 'c']], 'd'], behindCard, 18, 18, 12));
+behindCard.set('e', { x: 60, y: 108 });
+assert(layoutOverlaps([['a', ['b', 'c']], ['d', 'e']], behindCard, 18, 18, 12));
 console.log('Untangle layout tests passed');

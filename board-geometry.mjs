@@ -1,5 +1,14 @@
 export const bracketClearance = 10;
 
+// Standalone leaves float over the drawing and never divert a branch.
+export function connectedCards(forest, points) {
+  const loose = forest.filter(tree => typeof tree === 'string');
+  if (!loose.length) return points;
+  const connected = new Map(points);
+  loose.forEach(id => connected.delete(id));
+  return connected;
+}
+
 export function cardBoxes(points, width, height) {
   return Array.from(points.values(), point => ({
     point, left: point.x, right: point.x + width,
@@ -41,13 +50,7 @@ export function layoutConflictCount(forest, points, width, height, spacing) {
 }
 
 function countConflicts(forest, points, width, height, spacing, stopAtFirst) {
-  const connected = new Set();
-  function collect(tree) {
-    if (typeof tree === 'string') connected.add(tree);
-    else tree.forEach(collect);
-  }
-  forest.filter(Array.isArray).forEach(collect);
-  const boxes = cardBoxes(new Map(Array.from(points).filter(([id]) => connected.has(id))), width, height);
+  const boxes = cardBoxes(connectedCards(forest, points), width, height);
   const branches = [];
   let count = 0;
   function recordConflict() {

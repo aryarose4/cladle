@@ -12,6 +12,9 @@ const stacked = arrangeConnection(pair, clear, new Set(), dimensions);
 assert.equal(stacked.get('a').x, stacked.get('b').x);
 assert.equal(stacked.get('b').y, clear.get('b').y);
 assert(!stacked.has('c'));
+const covered = new Map([...clear, ['c', { x: 160, y: 145 }]]);
+assert.deepStrictEqual(arrangeConnection(pair, covered, new Set(['c']),
+  { ...dimensions, forest: [pair, 'c'] }), stacked);
 assert.equal(JSON.stringify(Array.from(clear)), before);
 assert.deepStrictEqual(arrangeConnection(pair, clear, new Set(pair), dimensions),
   new Map(Array.from(clear).slice(0, 2)));

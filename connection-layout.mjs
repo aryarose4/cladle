@@ -5,14 +5,18 @@ import { untangleCards } from './untangle.mjs';
 /** Repair local conflicts while preserving the player's arrangement. */
 export function arrangeConnection(branch, points, manualIds, layout) {
   const { cardWidth, cardHeight, branchWidth, clearance = 6,
-    minX = 0, minY = 0, maxX = Infinity, maxY = Infinity, forest = [branch],
+    minX = 0, minY = 0, maxX = Infinity, maxY = Infinity,
     alignPair = true, anchor = null, component = branch } = layout;
+  // Free cards float above the drawing. Exclude them from placement,
+  // including candidate rows, bracket routing and the fallback columns.
+  const forest = (layout.forest || [component]).filter(Array.isArray);
+  const connected = new Set(forest.flatMap(leafIds));
   const joined = new Set(leafIds(branch));
   const ids = leafIds(component);
   const affected = new Set(ids);
   const nestedPair = alignPair && component !== branch && Array.isArray(branch)
     && branch.every(id => typeof id === 'string');
-  const current = new Map(points);
+  const current = new Map(Array.from(points).filter(([id]) => connected.has(id)));
   const targets = new Map(points);
   function withinBounds({ x, y }) {
     return { x: Math.max(minX, Math.min(maxX, x)), y: Math.max(minY, Math.min(maxY, y)) };
@@ -88,7 +92,7 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     const start = points.get(source);
     const insertions = new Set([start.y, destination.y - rowGap, destination.y + rowGap]);
     const rows = new Set(insertions);
-    points.forEach((point, id) => {
+    current.forEach((point, id) => {
       if (!joined.has(id)) rows.add(point.y - rowGap).add(point.y + rowGap);
     });
     const neighbors = ids.filter(id => !joined.has(id))
@@ -346,7 +350,7 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     const xs = new Set(original.map(point => point.x));
     const ys = new Set([original.reduce((sum, point, i) => sum + point.y - i * rowGap, 0) / original.length]);
     outside.forEach(point => {
-      const branchRoom = forest.length > 1 ? points.size * branchWidth : 0;
+      const branchRoom = forest.length > 1 ? current.size * branchWidth : 0;
       xs.add(point.x - columnGap - branchRoom).add(point.x + columnGap + branchRoom);
       ys.add(point.y - rowGap - span).add(point.y + rowGap);
     });

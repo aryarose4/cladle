@@ -131,9 +131,11 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 @media (hover: none) {
   .tree-card .photo-zoom { opacity: 1; pointer-events: auto; }
 }
-.board-controls { position: absolute; inset: 0; z-index: 2; }
+.board-controls { position: absolute; inset: 0; }
 #board-items > .board-controls { pointer-events: none; }
-.board-controls > button { pointer-events: auto; }
+.board-controls > button { pointer-events: auto; z-index: 2; }
+.tree-card.loose-card { z-index: 3; }
+.tree-port.loose-port { z-index: 4; }
 .species-photo { flex: none; width: 100%; height: 72px; object-fit: cover; border-radius: .25rem; }
 .card-name, .tree-card i { display: block; font-size: 12px; line-height: 1.12; overflow-wrap: anywhere; }
 .tree-card i { color: var(--muted); font-weight: 400; }
@@ -216,6 +218,3 @@ dialog li + li { margin-top: .5rem; }
 @media (prefers-reduced-motion: reduce) { .show-connection-hint .tree-port[data-kind="card"] { animation: none; filter: drop-shadow(0 0 5px #33b6b0); } }
 .solved-toast { position: fixed; top: 24%; left: 50%; transform: translateX(-50%); z-index: 20; padding: .6rem 1.2rem; border-radius: .6rem; background: var(--surface); color: var(--ink); box-shadow: 0 3px 20px #0003; font-size: 2.25rem; font-weight: bold; pointer-events: none; animation: solved-toast 3600ms both; }
 @keyframes solved-toast { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-
-.tree-card.loose-card, .tree-card.loose-card:active { z-index: 2; }
-.tree-port.loose-port { z-index: 3; }

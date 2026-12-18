@@ -1,5 +1,5 @@
 import { cladeKey, leafIds, topologyKey } from './tree.mjs';
-import { bracketPoint, cardBoxes, layoutOverlaps } from './board-geometry.mjs';
+import { bracketPoint, cardBoxes, connectedCards, layoutOverlaps } from './board-geometry.mjs';
 import { untangleCards } from './untangle.mjs';
 import { clamp, createCamera } from './board-camera.mjs';
 import { arrangeConnection } from './connection-layout.mjs';
@@ -181,8 +181,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const layout = dimensions();
     const { cardWidth, cardHeight, branchWidth } = layout;
     const forest = state.forest.filter(Array.isArray);
-    const connected = new Set(forest.reduce((ids, tree) => ids.concat(leafIds(tree)), []));
-    const points = new Map(Array.from(cardPositions(layout)).filter(([id]) => connected.has(id)));
+    const points = connectedCards(state.forest, cardPositions(layout));
     function overlaps(forest, positions) {
       const centers = new Map(Array.from(positions, ([id, point]) => [
         id, { x: point.x, y: point.y + cardHeight / 2 },
@@ -192,7 +191,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     if (!overlaps(forest, points)) return null;
 
     const rowGap = cardHeight + 8;
-    const top = clamp(bounds.top, layout.minY, layout.maxY - (points.size - 1) * rowGap);
+    const top = clamp(Math.min(...Array.from(points.values(), p => p.y)),
+      layout.minY, layout.maxY - (points.size - 1) * rowGap);
     let ordered = untangleCards(Array.from(points.keys()), points, rowGap, top, layout.maxY);
     const cladeLayout = untangleCards(forest, points, rowGap, top, layout.maxY);
     if (overlaps(forest, ordered)) {
@@ -208,7 +208,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       }
     }
 
-    const centerX = bounds.left + (bounds.right - bounds.left - cardWidth) / 2;
+    const columns = Array.from(points.values(), p => p.x);
+    const centerX = (Math.min(...columns) + Math.max(...columns)) / 2;
     const leftX = Math.max(layout.margin, centerX - (cardWidth + 8) / 2);
     const rightX = leftX + cardWidth + 8;
     const staggered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, {
@@ -393,7 +394,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const isBracket = Array.isArray(tree);
     const canDisconnect = isBracket || !state.forest.includes(tree);
     const dot = element('button', 'tree-port');
-    if (!isBracket && state.forest.includes(tree)) dot.classList.add('loose-port');
+    if (!isBracket && (morphForest || state.forest).includes(tree)) dot.classList.add('loose-port');
     if (confirmed) dot.classList.add('confirmed-subtree');
     if (mark === 'partial') dot.classList.add('partial');
     dot.type = 'button';
@@ -514,7 +515,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     state.roster.forEach(entry => {
       const card = cards.get(entry.id);
       const point = positions.get(entry.id);
-      card.classList.toggle('loose-card', state.forest.includes(entry.id));
+      card.classList.toggle('loose-card', (morphForest || state.forest).includes(entry.id));
       place(card, point.x, point.y);
       bounds.left = Math.min(bounds.left, point.x);
       bounds.right = Math.max(bounds.right, point.x + layout.cardWidth);
@@ -525,9 +526,8 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       card.querySelector('.card-move').disabled = state.finished;
     });
     lines.replaceChildren();
-    const loose = new Set(state.forest.filter(tree => typeof tree === 'string'));
-    if (morphForest) morphForest.filter(Array.isArray).forEach(tree => leafIds(tree).forEach(id => loose.delete(id)));
-    const boxes = cardBoxes(new Map(Array.from(leafPoints).filter(([id]) => !loose.has(id))), layout.cardWidth, layout.cardHeight);
+    const boxesFor = forest => cardBoxes(connectedCards(forest, leafPoints), layout.cardWidth, layout.cardHeight);
+    let boxes = boxesFor(morphForest || state.forest);
     const dots = [];
     const labels = [];
     let measuring = morphForest && !preview;
@@ -575,7 +575,10 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
 
     // Include the final bracket in the camera fit without painting it yet.
     if (measuring) {
+      const visibleBoxes = boxes;
+      boxes = boxesFor(state.forest);
       state.forest.forEach(tree => trace(tree));
+      boxes = visibleBoxes;
       measuring = false;
     }
     (morphForest || state.forest).forEach(tree => trace(tree));
