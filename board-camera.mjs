@@ -117,7 +117,7 @@ export function createCamera(viewport, surface, { editing, interrupt, changed, w
   }
 
   viewport.addEventListener('pointerdown', event => {
-    if (event.button !== 0 || event.target.closest('.auto-untangle')) return;
+    if (event.button !== 0) return;
     if (event.pointerType === 'touch') {
       pointers.set(event.pointerId, point(event));
       if (pointers.size >= 2) {

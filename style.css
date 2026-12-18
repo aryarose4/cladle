@@ -174,7 +174,9 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .branches > li::after { content: ""; position: absolute; left: 0; width: .5rem; top: .9rem; border-top: 1px solid var(--branch); }
 .tip { overflow-wrap: anywhere; }
 .match-mark { position: absolute; left: -.5rem; top: .2rem; width: 1rem; height: 1rem; background: var(--feedback); color: var(--feedback-ink); border-radius: 50%; line-height: 1rem; text-align: center; font-size: .8rem; font-weight: 800; z-index: 1; }
-.actions { display: flex; flex-wrap: wrap; gap: .35rem; margin: .7rem 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .7rem 0; }
+.auto-untangle { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .75rem; color: var(--ink); background: var(--surface); border: 1px solid var(--control-line); border-radius: .4rem; cursor: pointer; }
+.auto-untangle input { width: 1rem; height: 1rem; margin: 0; }
 .submit { width: 100%; margin-top: .25rem; }
 #status { margin: .65rem 0 0; font-weight: 600; }
 #status:empty { display: none; }
@@ -218,6 +220,3 @@ dialog li + li { margin-top: .5rem; }
 @media (prefers-reduced-motion: reduce) { .show-connection-hint .tree-port[data-kind="card"] { animation: none; filter: drop-shadow(0 0 5px #33b6b0); } }
 .solved-toast { position: fixed; top: 24%; left: 50%; transform: translateX(-50%); z-index: 20; padding: .6rem 1.2rem; border-radius: .6rem; background: var(--surface); color: var(--ink); box-shadow: 0 3px 20px #0003; font-size: 2.25rem; font-weight: bold; pointer-events: none; animation: solved-toast 3600ms both; }
 @keyframes solved-toast { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-
-.auto-untangle { position: absolute; right: 3.25rem; bottom: .5rem; display: flex; align-items: center; gap: .35rem; padding: .45rem .6rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
-.auto-untangle input { width: 1rem; height: 1rem; margin: 0; }
