@@ -166,6 +166,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const component = forest.find(tree => leafIds(tree).includes(first));
     const arranged = arrangeConnection(branch, points, manualIds, {
       ...layout, forest, component, anchor, alignPair: anchor === null,
+      aspectRatio: viewport.clientWidth / viewport.clientHeight,
     });
     let updated = state.positions;
     arranged.forEach((point, id) => {

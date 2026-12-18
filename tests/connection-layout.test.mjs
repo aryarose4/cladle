@@ -209,4 +209,24 @@ assert.equal(right.get('a').y, right.get('c').y);
 assert.equal(right.get('b').y, short.get('b').y);
 assert.equal(right.get('a').x, right.get('b').x);
 assert(right.get('a').x > right.get('c').x + 128);
+
+// A tall join should open another column without tightening sibling gaps.
+const tower = [[['a', 'b'], ['c', 'd']], [['e', 'f'], ['g', 'h']]];
+const ordinary = [[['a', 'b'], 'c'], ['d', ['e', 'f']]];
+const columnOf = tree => new Map(tree.flat(Infinity).map((id, i) => [id, { x: 900, y: 500 + 142 * i }]));
+const wideView = { cardWidth: 128, cardHeight: 136, branchWidth: 23, aspectRatio: 2 };
+const towerStart = columnOf(tower);
+const spread = arrangeConnection(tower, towerStart, new Set(), wideView);
+const rows = Array.from(spread.values(), point => point.y);
+const columns = Array.from(spread.values(), point => point.x);
+assert(Math.max(...rows) - Math.min(...rows) <= 5 * 142);
+assert(Math.max(...columns) - Math.min(...columns) > 128 + 23);
+for (const [a, b] of tower.flat()) {
+  assert.equal(spread.get(a).x, spread.get(b).x);
+  assert.equal(spread.get(b).y - spread.get(a).y, 142);
+}
+assert.equal(layoutConflictCount([tower], spread, 128, 136, 23), 0);
+assert.deepStrictEqual(arrangeConnection(ordinary, columnOf(ordinary), new Set(), wideView), columnOf(ordinary));
+assert.deepStrictEqual(arrangeConnection(tower, towerStart, new Set(), { ...wideView, minX: 900, maxX: 900 }), towerStart);
+assert.deepStrictEqual(arrangeConnection(tower, towerStart, new Set(), { ...wideView, alignPair: false, anchor: 'a' }), towerStart);
 console.log('connection layout tests passed');

@@ -1,6 +1,7 @@
 import { leafIds } from './tree.mjs';
 import { bracketClearance, layoutConflictCount } from './board-geometry.mjs';
 import { untangleCards } from './untangle.mjs';
+import { balanceHeight } from './balance-height.mjs';
 
 /** Repair local conflicts while preserving the player's arrangement. */
 export function arrangeConnection(branch, points, manualIds, layout) {
@@ -343,7 +344,7 @@ export function arrangeConnection(branch, points, manualIds, layout) {
         split = new Map(current);
       }
     }
-    if (split) return new Map(ids.map(id => [id, split.get(id)]));
+    if (split) return finish(split);
 
     const span = (ordered.length - 1) * rowGap;
     const outside = Array.from(current).filter(([id]) => !affected.has(id)).map(([, point]) => point);
@@ -377,5 +378,15 @@ export function arrangeConnection(branch, points, manualIds, layout) {
     }
     ordered.forEach((id, i) => current.set(id, best[i]));
   }
-  return new Map(ids.map(id => [id, current.get(id)]));
+  return finish(current);
+
+  function finish(positions) {
+    if (alignPair && !anchor && !bestScore[0] && ids.length >= 6) {
+      balanceHeight(positions, points, manualIds, {
+        ids, depths, component, forest, cardWidth, cardHeight, branchWidth, rowGap, sideGap,
+        minX, minY, maxX, maxY, aspectRatio: layout.aspectRatio,
+      });
+    }
+    return new Map(ids.map(id => [id, positions.get(id)]));
+  }
 }
