@@ -175,7 +175,7 @@ html[data-embedded] .page { padding: 0 0 .5rem; }
 .tip { overflow-wrap: anywhere; }
 .match-mark { position: absolute; left: -.5rem; top: .2rem; width: 1rem; height: 1rem; background: var(--feedback); color: var(--feedback-ink); border-radius: 50%; line-height: 1rem; text-align: center; font-size: .8rem; font-weight: 800; z-index: 1; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .7rem 0; }
-.auto-untangle { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem .75rem; color: var(--ink); background: var(--surface); border: 1px solid var(--control-line); border-radius: .4rem; cursor: pointer; }
+.auto-untangle { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; padding: .5rem .75rem; color: var(--ink); background: var(--surface); border: 1px solid var(--control-line); border-radius: .4rem; cursor: pointer; }
 .auto-untangle input { width: 1rem; height: 1rem; margin: 0; }
 .submit { width: 100%; margin-top: .25rem; }
 #status { margin: .65rem 0 0; font-weight: 600; }
