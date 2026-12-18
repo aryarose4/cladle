@@ -227,8 +227,10 @@ function link(text, href) {
 }
 
 function mediaCredit(image, label = 'Image source') {
-  return [link(label, image.url), ` by ${image.creator} · `,
+  const credit = [link(label, image.url), ` by ${image.creator} · `,
     image.licenseUrl ? link(image.license, image.licenseUrl) : image.license];
+  if (image.changes) credit.push(` · ${image.changes}`);
+  return credit;
 }
 
 function renderCredits() {
