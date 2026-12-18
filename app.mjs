@@ -1,5 +1,5 @@
 import { releaseQueue } from './release-queue.mjs';
-import { scheduledPuzzle, pastPuzzles } from './daily-schedule.mjs';
+import { scheduledPuzzle, pastPuzzles, pacificDate } from './daily-schedule.mjs';
 import { cladeKey, leafIds, retainedFeedback, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
 import { puzzleCatalog, puzzleModes } from './puzzle-modes.mjs';
 import { photos } from './photos.mjs';
@@ -13,7 +13,7 @@ import { fullPhotos } from './full-photos.mjs';
 import { enablePhotoHover } from './photo-hover.mjs';
 
 const limit = 6;
-const utcDate = () => new Date().toISOString().slice(0, 10);
+// Scheduled dates are calendar labels, so format the ISO date itself.
 const dateFormat = new Intl.DateTimeFormat('en', {
   dateStyle: 'medium', timeZone: 'UTC',
 });
@@ -21,7 +21,7 @@ const displayDate = date => dateFormat.format(new Date(date));
 const workspace = document.querySelector('.workspace');
 const embedded = window.parent !== window;
 const viewKey = embedded ? 'cladle:embedded-view' : 'cladle:standalone-view';
-let today = utcDate();
+let today = pacificDate();
 let selectedDate = today;
 const devMode = new URLSearchParams(location.search).get('dev') === '1';
 function rotateIndex(index, count) {
@@ -447,6 +447,7 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
   try {
     sessionStorage.setItem(viewKey, JSON.stringify({
       mode, date: selectedDate, practiceId: isPractice ? nextPuzzle.id : null,
+      daily: !isPractice && selectedDate === today,
     }));
   } catch {
     // Game selection still works without session storage.
@@ -552,7 +553,8 @@ if (reload) {
     // Start with the current daily round if the active view is unavailable.
   }
   if (previousView.mode === 'standard' || previousView.mode === 'expert') mode = previousView.mode;
-  if (releaseQueue.some(row => row.date === previousView.date && row.date <= today)) {
+  if (previousView.daily !== true &&
+      releaseQueue.some(row => row.date === previousView.date && row.date <= today)) {
     selectedDate = previousView.date;
   }
 }
@@ -573,7 +575,10 @@ function openScheduled(date, resetSaved = false) {
 const previousPractice = devMode && previousView.practiceId
   && puzzleModes[mode].practice.find(round => round.id === previousView.practiceId);
 if (previousPractice) openPuzzle(previousPractice, true);
-else openScheduled(selectedDate, reload);
+else {
+  const newDay = previousView.daily === true && previousView.date !== today;
+  openScheduled(selectedDate, reload && !newDay);
+}
 $('new-puzzle').hidden = !devMode;
 if (devMode) {
   const meta = document.createElement('meta');
@@ -605,7 +610,7 @@ $('past-puzzles').addEventListener('click', () => {
   $('archive').showModal();
 });
 function refreshDate() {
-  const currentDate = utcDate();
+  const currentDate = pacificDate();
   if (currentDate === today) return;
   const viewingDaily = !practice && selectedDate === today;
   today = currentDate;

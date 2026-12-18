@@ -1,4 +1,4 @@
-// Dates are UTC. Append new releases after the current queue to keep published dates stable.
+// Dates are Pacific calendar dates (America/Los_Angeles, PST/PDT). Append new releases after the current queue to keep published dates stable.
 export const releaseQueue = [
   { date: '2026-12-12', standard: 'wide-swimmers', expert: 'hard-lost-giants' },
   { date: '2026-12-13', standard: 'exp-tree-climbers', expert: 'xb-shorebirds' },
