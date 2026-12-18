@@ -24,6 +24,7 @@ const viewKey = embedded ? 'cladle:embedded-view' : 'cladle:standalone-view';
 let today = pacificDate();
 let selectedDate = today;
 const devMode = new URLSearchParams(location.search).get('dev') === '1';
+const practicePicker = document.getElementById('practice-picker');
 function rotateIndex(index, count) {
   return ((index % count) + count) % count;
 }
@@ -444,6 +445,7 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
   hideConnectionHint();
   clearSolvedToast();
   hasConnected = false;
+  if (devMode) practicePicker.value = isPractice ? nextPuzzle.id : '';
   try {
     sessionStorage.setItem(viewKey, JSON.stringify({
       mode, date: selectedDate, practiceId: isPractice ? nextPuzzle.id : null,
@@ -539,6 +541,18 @@ function isReload() {
     return false;
   }
 }
+function renderPracticePicker() {
+  if (!devMode) return;
+  const rounds = puzzleModes[mode].practice;
+  const options = rounds.map(round => {
+    const option = node('option', '', round.title);
+    option.value = round.id;
+    return option;
+  });
+  practicePicker.replaceChildren(node('option', '', 'Choose a practice puzzle'), ...options);
+  practicePicker.firstElementChild.value = '';
+  practicePicker.hidden = false;
+}
 const reload = isReload();
 let previousView = {};
 try {
@@ -559,6 +573,13 @@ if (reload) {
   }
 }
 modePicker.value = mode;
+renderPracticePicker();
+practicePicker.addEventListener('change', () => {
+  if (!devMode) return;
+  const round = puzzleModes[mode].practice.find(item => item.id === practicePicker.value);
+  if (round) openPuzzle(round, true);
+  else openScheduled(selectedDate);
+});
 modePicker.addEventListener('change', () => {
   mode = modePicker.value;
   try {
@@ -566,6 +587,7 @@ modePicker.addEventListener('change', () => {
   } catch {
     // Switching modes still works without storage.
   }
+  renderPracticePicker();
   openScheduled(selectedDate);
 });
 function openScheduled(date, resetSaved = false) {
