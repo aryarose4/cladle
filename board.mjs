@@ -428,7 +428,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       const hit = document.elementFromPoint(event.clientX, event.clientY);
       const target = hit && hit.closest('.tree-port');
       if (dotTrees.has(target)) return target === dot ? null : target;
-      if (!hit || !viewport.contains(hit) || hit.closest('.board-zoom')) return null;
+      if (!hit || !viewport.contains(hit) || hit.closest('.board-zoom, .auto-untangle')) return null;
       let nearest = null;
       let radius = 20;
       for (const candidate of dotTrees.keys()) {

@@ -172,7 +172,7 @@ function joinTrees(source, target) {
   if (result) {
     hasConnected = true;
     hideConnectionHint();
-    edit(result.forest, result.branch, board.layoutConnection(result.branch, result.forest), result.branch);
+    edit(result.forest, result.branch, $('auto-untangle').checked ? board.layoutConnection(result.branch, result.forest) : positions, result.branch);
   } else {
     selection = null;
     render();
@@ -299,7 +299,7 @@ function render(resetView = false, animateLayout = false, movingTree = null) {
   if (solution) accessibleSolution.append(diagram(puzzle.answer, null, solutionLabels));
   $('feedback-key').hidden = !score || solution;
   $('undo').hidden = finished;
-  $('untangle').hidden = finished;
+  $('auto-untangle').disabled = finished;
   $('undo').disabled = undoStack.length === 0;
   const hasBranches = forest.some(Array.isArray);
   $('untangle').disabled = !hasBranches;
@@ -377,12 +377,6 @@ $('reset').addEventListener('click', () => {
   save();
   render(true);
   $('status').textContent = 'Board reset.';
-});
-$('untangle').addEventListener('click', () => {
-  const next = board.untangle();
-  if (next) edit(forest, null, next);
-  else board.frame();
-  $('status').textContent = next ? 'Branches untangled.' : 'The branches are already clear.';
 });
 $('tree-view-toggle').addEventListener('click', () => {
   showingSolution = !showingSolution;
