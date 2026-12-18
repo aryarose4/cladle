@@ -1,6 +1,5 @@
 import { cladeKey, leafIds, topologyKey } from './tree.mjs';
-import { bracketPoint, cardBoxes, connectedCards, layoutOverlaps } from './board-geometry.mjs';
-import { untangleCards } from './untangle.mjs';
+import { bracketPoint, cardBoxes, connectedCards } from './board-geometry.mjs';
 import { clamp, createCamera } from './board-camera.mjs';
 import { arrangeConnection } from './connection-layout.mjs';
 
@@ -175,78 +174,6 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       if (updated === state.positions) updated = Object.assign(Object.create(null), state.positions);
       updated[id] = savedPosition(point.x, point.y, layout, manualIds.has(id));
     });
-    return updated;
-  }
-
-  function untangle() {
-    const layout = dimensions();
-    const { cardWidth, cardHeight, branchWidth } = layout;
-    const forest = state.forest.filter(Array.isArray);
-    const points = connectedCards(state.forest, cardPositions(layout));
-    function overlaps(forest, positions) {
-      const centers = new Map(Array.from(positions, ([id, point]) => [
-        id, { x: point.x, y: point.y + cardHeight / 2 },
-      ]));
-      return layoutOverlaps(forest, centers, cardWidth, cardHeight, branchWidth);
-    }
-    if (!overlaps(forest, points)) return null;
-
-    const rowGap = cardHeight + 8;
-    const top = clamp(Math.min(...Array.from(points.values(), p => p.y)),
-      layout.minY, layout.maxY - (points.size - 1) * rowGap);
-    let ordered = untangleCards(Array.from(points.keys()), points, rowGap, top, layout.maxY);
-    const cladeLayout = untangleCards(forest, points, rowGap, top, layout.maxY);
-    if (overlaps(forest, ordered)) {
-      ordered = cladeLayout;
-      for (const tree of forest) {
-        if (typeof tree === 'string') continue;
-        const component = new Map(leafIds(tree).map(id => [id, ordered.get(id)]));
-        if (!overlaps([tree], component)) continue;
-        // Line up just this clade if its original x positions still cause crossings.
-        const xValues = Array.from(component.values(), point => point.x).sort((a, b) => a - b);
-        const x = xValues[Math.floor(xValues.length / 2)];
-        for (const point of component.values()) point.x = x;
-      }
-    }
-
-    const columns = Array.from(points.values(), p => p.x);
-    const centerX = (Math.min(...columns) + Math.max(...columns)) / 2;
-    const leftX = Math.max(layout.margin, centerX - (cardWidth + 8) / 2);
-    const rightX = leftX + cardWidth + 8;
-    const staggered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, {
-      x: index % 2 ? rightX : leftX,
-      y: top + index * cardHeight * 0.64,
-    }]));
-    function fittedScale(candidate) {
-      const entries = Array.from(candidate.values());
-      const xs = entries.map(point => point.x);
-      const ys = entries.map(point => point.y);
-      return camera.fit({
-        left: Math.min(...xs) - branchWidth * Math.max(...forest.map(treeDepth)),
-        right: Math.max(...xs) + cardWidth,
-        top: Math.min(...ys), bottom: Math.max(...ys) + cardHeight,
-      }).scale;
-    }
-    const tangled = overlaps(forest, ordered);
-    if ((tangled || fittedScale(staggered) > fittedScale(ordered) * 1.08)
-        && !overlaps(forest, staggered)) {
-      ordered = staggered;
-    } else if (tangled) {
-      const x = Math.max(layout.margin, centerX);
-      ordered = new Map(Array.from(cladeLayout.keys(), (id, index) => [id, { x, y: top + index * rowGap }]));
-    }
-
-    const xs = Array.from(ordered.values(), point => point.x);
-    const ys = Array.from(ordered.values(), point => point.y);
-    const dx = clamp(0, layout.minX - Math.min(...xs), layout.maxX - Math.max(...xs));
-    const dy = clamp(0, layout.minY - Math.min(...ys), layout.maxY - Math.max(...ys));
-    const updated = Object.assign(Object.create(null), state.positions);
-    for (const [id, point] of ordered) {
-      const original = points.get(id);
-      if (point.x + dx !== original.x || point.y + dy !== original.y) {
-        updated[id] = savedPosition(point.x + dx, point.y + dy, layout, state.positions[id] && state.positions[id].manual);
-      }
-    }
     return updated;
   }
 
@@ -719,12 +646,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   });
 
   return {
-    untangle,
     layoutConnection,
-    frame() {
-      stopAnimation();
-      animateLayout(cardPositions());
-    },
     render(next, resetView = false, animate = false, movingTree = null) {
       const changedRoster = !state || state.roster !== next.roster;
       const changedView = !changedRoster && state.solution !== next.solution;

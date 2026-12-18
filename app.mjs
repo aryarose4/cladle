@@ -172,7 +172,9 @@ function joinTrees(source, target) {
   if (result) {
     hasConnected = true;
     hideConnectionHint();
-    edit(result.forest, result.branch, $('auto-untangle').checked ? board.layoutConnection(result.branch, result.forest) : positions, result.branch);
+    const nextPositions = $('auto-untangle').checked
+      ? board.layoutConnection(result.branch, result.forest) : positions;
+    edit(result.forest, result.branch, nextPositions, result.branch);
   } else {
     selection = null;
     render();
@@ -189,7 +191,7 @@ function removeConnection(tree) {
 
 function repairMovedCard(id) {
   const branch = id && forest.find(tree => Array.isArray(tree) && leafIds(tree).includes(id));
-  if (branch) {
+  if (branch && $('auto-untangle').checked) {
     const next = board.layoutConnection(branch, forest, id);
     if (next !== positions) {
       edit(forest, null, next, branch);
@@ -301,8 +303,6 @@ function render(resetView = false, animateLayout = false, movingTree = null) {
   $('undo').hidden = finished;
   $('auto-untangle').disabled = finished;
   $('undo').disabled = undoStack.length === 0;
-  const hasBranches = forest.some(Array.isArray);
-  $('untangle').disabled = !hasBranches;
   $('submit').disabled = forest.length !== 1;
   $('submit').hidden = finished;
   $('result').hidden = !finished;

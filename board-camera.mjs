@@ -108,7 +108,7 @@ export function createCamera(viewport, surface, { editing, interrupt, changed, w
   }, { passive: false });
 
   function isControl(event) {
-    return event.target.closest('button, .auto-untangle, .tree-card, .tree-line.editable');
+    return event.target.closest('button, .tree-card, .tree-line.editable');
   }
 
   function capture(id) {
