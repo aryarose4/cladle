@@ -180,22 +180,24 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
   function untangle() {
     const layout = dimensions();
     const { cardWidth, cardHeight, branchWidth } = layout;
-    const points = cardPositions(layout);
+    const forest = state.forest.filter(Array.isArray);
+    const connected = new Set(forest.reduce((ids, tree) => ids.concat(leafIds(tree)), []));
+    const points = new Map(Array.from(cardPositions(layout)).filter(([id]) => connected.has(id)));
     function overlaps(forest, positions) {
       const centers = new Map(Array.from(positions, ([id, point]) => [
         id, { x: point.x, y: point.y + cardHeight / 2 },
       ]));
       return layoutOverlaps(forest, centers, cardWidth, cardHeight, branchWidth);
     }
-    if (!overlaps(state.forest, points)) return null;
+    if (!overlaps(forest, points)) return null;
 
     const rowGap = cardHeight + 8;
     const top = clamp(bounds.top, layout.minY, layout.maxY - (points.size - 1) * rowGap);
     let ordered = untangleCards(Array.from(points.keys()), points, rowGap, top, layout.maxY);
-    const cladeLayout = untangleCards(state.forest, points, rowGap, top, layout.maxY);
-    if (overlaps(state.forest, ordered)) {
+    const cladeLayout = untangleCards(forest, points, rowGap, top, layout.maxY);
+    if (overlaps(forest, ordered)) {
       ordered = cladeLayout;
-      for (const tree of state.forest) {
+      for (const tree of forest) {
         if (typeof tree === 'string') continue;
         const component = new Map(leafIds(tree).map(id => [id, ordered.get(id)]));
         if (!overlaps([tree], component)) continue;
@@ -218,14 +220,14 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       const xs = entries.map(point => point.x);
       const ys = entries.map(point => point.y);
       return camera.fit({
-        left: Math.min(...xs) - branchWidth * Math.max(...state.forest.map(treeDepth)),
+        left: Math.min(...xs) - branchWidth * Math.max(...forest.map(treeDepth)),
         right: Math.max(...xs) + cardWidth,
         top: Math.min(...ys), bottom: Math.max(...ys) + cardHeight,
       }).scale;
     }
-    const tangled = overlaps(state.forest, ordered);
+    const tangled = overlaps(forest, ordered);
     if ((tangled || fittedScale(staggered) > fittedScale(ordered) * 1.08)
-        && !overlaps(state.forest, staggered)) {
+        && !overlaps(forest, staggered)) {
       ordered = staggered;
     } else if (tangled) {
       const x = Math.max(layout.margin, centerX);
@@ -391,6 +393,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     const isBracket = Array.isArray(tree);
     const canDisconnect = isBracket || !state.forest.includes(tree);
     const dot = element('button', 'tree-port');
+    if (!isBracket && state.forest.includes(tree)) dot.classList.add('loose-port');
     if (confirmed) dot.classList.add('confirmed-subtree');
     if (mark === 'partial') dot.classList.add('partial');
     dot.type = 'button';
@@ -511,6 +514,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     state.roster.forEach(entry => {
       const card = cards.get(entry.id);
       const point = positions.get(entry.id);
+      card.classList.toggle('loose-card', state.forest.includes(entry.id));
       place(card, point.x, point.y);
       bounds.left = Math.min(bounds.left, point.x);
       bounds.right = Math.max(bounds.right, point.x + layout.cardWidth);
@@ -521,7 +525,9 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
       card.querySelector('.card-move').disabled = state.finished;
     });
     lines.replaceChildren();
-    const boxes = cardBoxes(leafPoints, layout.cardWidth, layout.cardHeight);
+    const loose = new Set(state.forest.filter(tree => typeof tree === 'string'));
+    if (morphForest) morphForest.filter(Array.isArray).forEach(tree => leafIds(tree).forEach(id => loose.delete(id)));
+    const boxes = cardBoxes(new Map(Array.from(leafPoints).filter(([id]) => !loose.has(id))), layout.cardWidth, layout.cardHeight);
     const dots = [];
     const labels = [];
     let measuring = morphForest && !preview;

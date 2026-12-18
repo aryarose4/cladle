@@ -41,7 +41,13 @@ export function layoutConflictCount(forest, points, width, height, spacing) {
 }
 
 function countConflicts(forest, points, width, height, spacing, stopAtFirst) {
-  const boxes = cardBoxes(points, width, height);
+  const connected = new Set();
+  function collect(tree) {
+    if (typeof tree === 'string') connected.add(tree);
+    else tree.forEach(collect);
+  }
+  forest.filter(Array.isArray).forEach(collect);
+  const boxes = cardBoxes(new Map(Array.from(points).filter(([id]) => connected.has(id))), width, height);
   const branches = [];
   let count = 0;
   function recordConflict() {
