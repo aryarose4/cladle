@@ -7,7 +7,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/96800018",
     "observationUrl": "https://www.inaturalist.org/observations/60528912",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-green-turtle": {
     "src": "./assets/photos/q-green-turtle.jpg",
@@ -16,7 +17,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/58917865",
     "observationUrl": "https://www.inaturalist.org/observations/37190986",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-loggerhead": {
     "src": "./assets/photos/q-loggerhead.jpg",
@@ -25,7 +27,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/228915173",
     "observationUrl": "https://www.inaturalist.org/observations/134311274",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-red-eared-slider": {
     "src": "./assets/photos/q-red-eared-slider.jpg",
@@ -34,7 +37,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "url": "https://www.inaturalist.org/photos/120834277",
     "observationUrl": "https://www.inaturalist.org/observations/73968070",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-chinese-softshell": {
     "src": "./assets/photos/q-chinese-softshell.jpg",
@@ -43,7 +47,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/307067",
     "observationUrl": "https://www.inaturalist.org/observations/245665",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-matamata": {
     "src": "./assets/photos/q-matamata.jpg",
@@ -52,7 +57,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/58429910",
     "observationUrl": "https://www.inaturalist.org/observations/36913288",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-ring-tailed-lemur": {
     "src": "./assets/photos/q-ring-tailed-lemur.jpg",
@@ -61,7 +67,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/2068076",
     "observationUrl": "https://www.inaturalist.org/observations/1707124",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-aye-aye": {
     "src": "./assets/photos/q-aye-aye.jpg",
@@ -70,7 +77,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/658753882",
     "observationUrl": "https://www.inaturalist.org/observations/360985484",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-common-marmoset": {
     "src": "./assets/photos/q-common-marmoset.jpg",
@@ -79,7 +87,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/76878718",
     "observationUrl": "https://www.inaturalist.org/observations/48450959",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-white-faced-capuchin": {
     "src": "./assets/photos/q-white-faced-capuchin.jpg",
@@ -88,7 +97,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/599816857",
     "observationUrl": "https://www.inaturalist.org/observations/330737665",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-rhesus-macaque": {
     "src": "./assets/photos/q-rhesus-macaque.jpg",
@@ -97,7 +107,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/2626569",
     "observationUrl": "https://www.inaturalist.org/observations/2360798",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-olive-baboon": {
     "src": "./assets/photos/q-olive-baboon.jpg",
@@ -106,7 +117,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/423108388",
     "observationUrl": "https://www.inaturalist.org/observations/237721939",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-european-rabbit": {
     "src": "./assets/photos/q-european-rabbit.jpg",
@@ -115,7 +127,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/137362674",
     "observationUrl": "https://www.inaturalist.org/observations/83624539",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-american-pika": {
     "src": "./assets/photos/q-american-pika.jpg",
@@ -124,7 +137,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/553527839",
     "observationUrl": "https://www.inaturalist.org/observations/306915514",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-brown-rat": {
     "src": "./assets/photos/q-brown-rat.jpg",
@@ -133,7 +147,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/227790437",
     "observationUrl": "https://www.inaturalist.org/observations/133708756",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-house-mouse": {
     "src": "./assets/photos/q-house-mouse.jpg",
@@ -142,16 +157,18 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/234232917",
     "observationUrl": "https://www.inaturalist.org/observations/137177558",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-guinea-pig": {
     "src": "./assets/photos/q-guinea-pig.jpg",
-    "creator": "Anonymous (CC0)",
-    "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-    "url": "https://www.inaturalist.org/photos/512585464",
-    "observationUrl": "https://www.inaturalist.org/observations/285183662",
-    "kind": "Photo"
+    "creator": "Vladimir Atachkin",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://www.inaturalist.org/photos/160750815",
+    "observationUrl": "https://www.inaturalist.org/observations/96734705",
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-capybara": {
     "src": "./assets/photos/q-capybara.jpg",
@@ -160,7 +177,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/598573864",
     "observationUrl": "https://www.inaturalist.org/observations/330132493",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-aardvark": {
     "src": "./assets/photos/q-aardvark.jpg",
@@ -169,16 +187,18 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "url": "https://www.inaturalist.org/photos/175359469",
     "observationUrl": "https://www.inaturalist.org/observations/104628643",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-rock-hyrax": {
     "src": "./assets/photos/q-rock-hyrax.jpg",
-    "creator": "dhfischer",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "url": "https://www.inaturalist.org/photos/93377775",
-    "observationUrl": "https://www.inaturalist.org/observations/58485285",
-    "kind": "Photo"
+    "creator": "Anonymous (CC0)",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "url": "https://www.inaturalist.org/photos/569897605",
+    "observationUrl": "https://www.inaturalist.org/observations/315472470",
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-european-hedgehog": {
     "src": "./assets/photos/q-european-hedgehog.jpg",
@@ -187,7 +207,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/79670738",
     "observationUrl": "https://www.inaturalist.org/observations/50172897",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   },
   "q-european-mole": {
     "src": "./assets/photos/q-european-mole.jpg",
@@ -196,7 +217,8 @@ export const expansionPhotosB = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "url": "https://www.inaturalist.org/photos/767170618",
     "observationUrl": "https://www.inaturalist.org/observations/416555782",
-    "kind": "Photo"
+    "kind": "Photo",
+    "changes": "Resized and re-encoded from the source photograph."
   }
 };
 
@@ -209,7 +231,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/32806587",
       "observationUrl": "https://www.inaturalist.org/observations/21222974",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-green-turtle": [
@@ -220,7 +243,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "url": "https://www.inaturalist.org/photos/744735602",
       "observationUrl": "https://www.inaturalist.org/observations/405451422",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-loggerhead": [
@@ -231,7 +255,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/355273645",
       "observationUrl": "https://www.inaturalist.org/observations/201276016",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-red-eared-slider": [
@@ -242,7 +267,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "url": "https://www.inaturalist.org/photos/177836196",
       "observationUrl": "https://www.inaturalist.org/observations/105925502",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-chinese-softshell": [
@@ -253,7 +279,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "url": "https://www.inaturalist.org/photos/43600762",
       "observationUrl": "https://www.inaturalist.org/observations/27988851",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-matamata": [
@@ -264,7 +291,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/428592408",
       "observationUrl": "https://www.inaturalist.org/observations/240558852",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-ring-tailed-lemur": [
@@ -275,7 +303,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/3717208",
       "observationUrl": "https://www.inaturalist.org/observations/3210773",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-aye-aye": [
@@ -286,7 +315,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "url": "https://www.inaturalist.org/photos/386515031",
       "observationUrl": "https://www.inaturalist.org/observations/218430206",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-common-marmoset": [
@@ -297,7 +327,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/634225438",
       "observationUrl": "https://www.inaturalist.org/observations/347807585",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-white-faced-capuchin": [
@@ -308,7 +339,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/233125022",
       "observationUrl": "https://www.inaturalist.org/observations/136583389",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-rhesus-macaque": [
@@ -319,7 +351,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/541126733",
       "observationUrl": "https://www.inaturalist.org/observations/300329906",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-olive-baboon": [
@@ -330,7 +363,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/472496742",
       "observationUrl": "https://www.inaturalist.org/observations/263052896",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-european-rabbit": [
@@ -341,7 +375,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/214613218",
       "observationUrl": "https://www.inaturalist.org/observations/126483868",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-american-pika": [
@@ -352,40 +387,44 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/96018",
       "observationUrl": "https://www.inaturalist.org/observations/62432",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-brown-rat": [
     {
       "src": "./assets/photos/q-brown-rat-alt.jpg",
-      "creator": "Mara Christensen",
+      "creator": "Frederick Nunley",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "url": "https://www.inaturalist.org/photos/112123484",
-      "observationUrl": "https://www.inaturalist.org/observations/69139935",
-      "kind": "Photo"
+      "url": "https://www.inaturalist.org/photos/143760679",
+      "observationUrl": "https://www.inaturalist.org/observations/87218991",
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-house-mouse": [
     {
       "src": "./assets/photos/q-house-mouse-alt.jpg",
-      "creator": "Carrie Seltzer",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "url": "https://www.inaturalist.org/photos/324240397",
-      "observationUrl": "https://www.inaturalist.org/observations/185636752",
-      "kind": "Photo"
+      "creator": "Anonymous (CC0)",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://www.inaturalist.org/photos/380371721",
+      "observationUrl": "https://www.inaturalist.org/observations/215158414",
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-guinea-pig": [
     {
       "src": "./assets/photos/q-guinea-pig-alt.jpg",
-      "creator": "Anonymous (CC0)",
-      "license": "CC0 1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "url": "https://www.inaturalist.org/photos/322055931",
-      "observationUrl": "https://www.inaturalist.org/observations/184493411",
-      "kind": "Photo"
+      "creator": "Nico Hernandez",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/84407873",
+      "observationUrl": "https://www.inaturalist.org/observations/53079726",
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-capybara": [
@@ -396,7 +435,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/10691626",
       "observationUrl": "https://www.inaturalist.org/observations/8066919",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-aardvark": [
@@ -407,18 +447,20 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/456822752",
       "observationUrl": "https://www.inaturalist.org/observations/254971650",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-rock-hyrax": [
     {
       "src": "./assets/photos/q-rock-hyrax-alt.jpg",
-      "creator": "Anonymous (CC0)",
-      "license": "CC0 1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "url": "https://www.inaturalist.org/photos/569897605",
-      "observationUrl": "https://www.inaturalist.org/observations/315472470",
-      "kind": "Photo"
+      "creator": "dhfischer",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://www.inaturalist.org/photos/93377775",
+      "observationUrl": "https://www.inaturalist.org/observations/58485285",
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-european-hedgehog": [
@@ -429,7 +471,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "url": "https://www.inaturalist.org/photos/205239510",
       "observationUrl": "https://www.inaturalist.org/observations/121297251",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ],
   "q-european-mole": [
@@ -440,7 +483,8 @@ export const expansionGalleriesB = {
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "url": "https://www.inaturalist.org/photos/307475825",
       "observationUrl": "https://www.inaturalist.org/observations/176832034",
-      "kind": "Photo"
+      "kind": "Photo",
+      "changes": "Resized and re-encoded from the source photograph."
     }
   ]
 };
