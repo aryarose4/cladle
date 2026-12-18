@@ -38,9 +38,16 @@ function rewrite(forest, removed, target, replacement) {
 export function connect(forest, source, target) {
   const parents = parentsOf(forest);
   if (source === target || !parents.has(source) || !parents.has(target)) return null;
+  // An ancestral connection lifts the descendant in either drag direction.
+  if (isAncestor(parents, source, target)) [source, target] = [target, source];
   const sourceParent = parents.get(source);
   if (sourceParent !== null && sourceParent === parents.get(target)) return null;
-  if (isAncestor(parents, source, target) || isAncestor(parents, target, source)) return null;
+  if (sourceParent === target) return null;
+  if (isAncestor(parents, target, source)) {
+    const trimmedTarget = rewrite([target], source)[0];
+    const branch = [source, trimmedTarget];
+    return {forest: rewrite(forest, undefined, target, branch), branch};
+  }
 
   const branch = [source, target];
   return {forest: rewrite(forest, source, target, branch), branch};

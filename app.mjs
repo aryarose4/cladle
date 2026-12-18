@@ -180,7 +180,7 @@ function joinTrees(source, target) {
     selection = null;
     render();
     board.focus(target);
-    $('status').textContent = 'Choose two separate branches that do not already share a bracket.';
+    $('status').textContent = 'That connection does not change the tree. Choose another dot.';
   }
 }
 

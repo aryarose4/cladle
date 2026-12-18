@@ -14,7 +14,7 @@ Open <http://127.0.0.1:8787/>. With Python 3, `python3 -m http.server 8787 --bin
 
 ## Play
 
-Species cards start in a circle. Drag the cards to rearrange them and drag between two dots to connect them with a bracket. All card and bracket dots remain available for editing. When an endpoint already belongs to a clade, dragging it onto another dot moves it beside that target and keeps the target's surrounding branches. Double-click or double-tap a bracket dot to remove its connection. Do the same on a connected card's dot to detach just that card and reconnect its former sibling to the rest of the tree.
+Species cards start in a circle. Drag the cards to rearrange them and drag between two dots to connect them with a bracket. All card and bracket dots remain available for editing. When an endpoint already belongs to a clade, dragging it onto another dot moves it beside that target and keeps the target's surrounding branches. Connecting a species or clade to a higher ancestral bracket lifts it out of its old branch and attaches it beside the remaining ancestral group. Double-click or double-tap a bracket dot to remove its connection. Do the same on a connected card's dot to detach just that card and reconnect its former sibling to the rest of the tree.
 
 New sibling cards line up vertically. Connections move cards when branches cross, and dropping a connected card can move its neighbors out of the way. The layout favors positions you set by dragging. Undo restores the earlier connection and card layout.
 

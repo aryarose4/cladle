@@ -50,11 +50,36 @@ assert.deepStrictEqual(guess, [[['a', 'b'], 'c'], [['d', 'e'], 'f']]);
 assert.strictEqual(connect(forest, 'a', 'a'), null);
 assert.strictEqual(connect(forest, 'a', 'b'), null);
 assert.strictEqual(connect(forest, source, 'c'), null);
-assert.strictEqual(connect(forest, 'a', sourceRoot), null);
-assert.strictEqual(connect(forest, sourceRoot, 'a'), null);
+assert.strictEqual(connect(forest, 'a', source), null);
+assert.strictEqual(connect(forest, source, 'a'), null);
 assert.strictEqual(connect(forest, 'missing', source), null);
 assert.strictEqual(connect(forest, source, ['d', 'e']), null);
 assert.strictEqual(disconnect(forest, 'a'), null);
 assert.strictEqual(disconnect(forest, ['a', 'b']), null);
+
+const reptiles = Object.freeze(['saltwater crocodile', 'american alligator']);
+const inner = Object.freeze(['velociraptor', reptiles]);
+const root = Object.freeze([inner, 'anole']);
+const original = Object.freeze([root, otherRoot]);
+const expected = [['american alligator', [['velociraptor', 'saltwater crocodile'], 'anole']], otherRoot];
+for (const endpoints of [['american alligator', root], [root, 'american alligator']]) {
+  const result = connect(original, ...endpoints);
+  assert.deepStrictEqual(result.forest, expected);
+  assert.strictEqual(result.forest[0], result.branch);
+  assert.strictEqual(result.forest[1], otherRoot);
+  assert.deepStrictEqual(leafIds(result.branch).sort(), leafIds(root).sort());
+}
+assert.strictEqual(root[0], inner);
+assert.strictEqual(inner[1], reptiles);
+const nested = connect(original, 'american alligator', inner);
+assert.deepStrictEqual(nested.forest, [[['american alligator', ['velociraptor', 'saltwater crocodile']], 'anole'], otherRoot]);
+assert.strictEqual(nested.forest[0][0], nested.branch);
+const lifted = connect(original, reptiles, root);
+assert.deepStrictEqual(lifted.forest, [[reptiles, ['velociraptor', 'anole']], otherRoot]);
+assert.strictEqual(lifted.branch[0], reptiles);
+assert.strictEqual(lifted.forest[0], lifted.branch);
+assert.deepStrictEqual(connect(original, root, reptiles).forest, lifted.forest);
+assert.strictEqual(connect(original, inner, root), null);
+assert.strictEqual(connect(original, root, inner), null);
 
 console.log('Tree edit tests passed');
