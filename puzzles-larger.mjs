@@ -84,96 +84,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
         },
         {
           "label": "Price et al. (2005), phylogeny of Cetartiodactyla",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16094808/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
         }
       ]
     }
@@ -266,32 +186,20 @@ export const largerReplacements = new Map([
           "url": "https://doi.org/10.1111/nph.20263"
         },
         {
-          "label": "Ran et al. (2018), seed plant phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/"
+          "label": "Tang et al. (2022), potato and tomato relatives",
+          "url": "https://www.nature.com/articles/s41586-022-04822-x"
         },
         {
-          "label": "One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny",
-          "url": "https://www.nature.com/articles/s41586-019-1693-2"
+          "label": "Peng et al. (2022), oat genome and cereal relationships",
+          "url": "https://www.nature.com/articles/s41588-022-01127-7"
         },
         {
-          "label": "S?rkinen et al. (2013), nightshade phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/24283922/"
+          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
+          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
         },
         {
-          "label": "Grass Phylogeny Working Group III (2025), nuclear phylogeny of grasses",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.20263"
-        },
-        {
-          "label": "Soreng et al. (2017), phylogenetic classification of grasses",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jse.12262"
-        },
-        {
-          "label": "Deanna et al. (2026), phylogeny of the nightshade family",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2026), flowering plant classification",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jse.70096"
+          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
+          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
         }
       ]
     }
@@ -385,32 +293,16 @@ export const largerReplacements = new Map([
           "url": "https://www.nature.com/articles/s41586-019-1693-2"
         },
         {
-          "label": "Angiosperm Phylogeny Group (2016), flowering plant relationships",
+          "label": "APG IV (2016), flowering plant relationships",
           "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4"
-        },
-        {
-          "label": "S?rkinen et al. (2013), nightshade phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/24283922/"
-        },
-        {
-          "label": "Grass Phylogeny Working Group III (2025), nuclear phylogeny of grasses",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.20263"
-        },
-        {
-          "label": "Soreng et al. (2017), phylogenetic classification of grasses",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jse.12262"
-        },
-        {
-          "label": "Deanna et al. (2026), phylogeny of the nightshade family",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2026), flowering plant classification",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jse.70096"
         },
         {
           "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
           "url": "https://doi.org/10.1111/nph.20263"
+        },
+        {
+          "label": "Deanna et al. (2026), nightshade family phylogeny",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
         }
       ]
     }
@@ -501,26 +393,6 @@ export const largerReplacements = new Map([
         {
           "label": "Sun et al. (2017), waterfowl phylogeny",
           "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
-          "url": "https://doi.org/10.1093/molbev/msag018"
-        },
-        {
-          "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
-          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
         }
       ]
     }
@@ -609,28 +481,12 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Sun et al. (2017), waterfowl phylogeny",
-          "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
+          "label": "Wang et al. (2026), waterfowl genome phylogeny",
           "url": "https://doi.org/10.1093/molbev/msag018"
         },
         {
-          "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
-          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
+          "label": "Sun et al. (2017), waterfowl phylogeny",
+          "url": "https://doi.org/10.1371/journal.pone.0184529"
         }
       ]
     }
@@ -719,32 +575,12 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
+          "label": "Crawford et al. (2012), turtles and archosaurs",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
         },
         {
-          "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
-          "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
-        },
-        {
-          "label": "Sun et al. (2017), waterfowl phylogeny",
-          "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
-          "url": "https://doi.org/10.1093/molbev/msag018"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
+          "label": "Rio and Mannion (2021), gharial relationships",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
         }
       ]
     }
@@ -833,44 +669,28 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2026), flowering plant classification",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jse.70096"
+          "label": "One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny",
+          "url": "https://www.nature.com/articles/s41586-019-1693-2"
         },
         {
           "label": "Ran et al. (2018), seed plant phylogeny",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/"
         },
         {
-          "label": "One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny",
-          "url": "https://www.nature.com/articles/s41586-019-1693-2"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2016), flowering plant relationships",
+          "label": "APG IV (2016), flowering plant relationships",
           "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4"
         },
         {
-          "label": "S?rkinen et al. (2013), nightshade phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/24283922/"
+          "label": "Tang et al. (2022), potato and tomato relatives",
+          "url": "https://www.nature.com/articles/s41586-022-04822-x"
         },
         {
-          "label": "Grass Phylogeny Working Group III (2025), nuclear phylogeny of grasses",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.20263"
+          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
+          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
         },
         {
-          "label": "Soreng et al. (2017), phylogenetic classification of grasses",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jse.12262"
-        },
-        {
-          "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
-          "url": "https://doi.org/10.1111/nph.20263"
+          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
+          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
         }
       ]
     }
@@ -959,88 +779,24 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
+        },
+        {
+          "label": "Price et al. (2005), phylogeny of Cetartiodactyla",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16094808/"
+        },
+        {
+          "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
+        },
+        {
           "label": "McGowen et al. (2020), cetacean phylogeny",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Steiner and Ryder (2011), phylogeny of odd-toed ungulates",
+          "url": "https://academic.oup.com/zoolinnean/article/163/4/1289/2626600"
         }
       ]
     }
@@ -1129,88 +885,20 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
           "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
         },
         {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
+          "label": "Johnson et al. (2006), living cat lineages, figure 1",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
+          "label": "Lindblad-Toh et al. (2005), canid phylogeny, figure 10",
+          "url": "https://www.nature.com/articles/nature04338"
         },
         {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Chromosome-scale genomes (2025), nuclear bear species tree, figure 1",
+          "url": "https://doi.org/10.1093/gbe/evaf188"
         }
       ]
     }
@@ -1299,108 +987,24 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
+          "label": "Crawford et al. (2012), turtles and archosaurs",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
+        },
+        {
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
+        },
+        {
+          "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
+        },
+        {
           "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
           "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
           "label": "Sun et al. (2017), waterfowl phylogeny",
           "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
-          "url": "https://doi.org/10.1093/molbev/msag018"
-        },
-        {
-          "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
-          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
         }
       ]
     }
@@ -1489,88 +1093,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
           "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
         },
         {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
+          "label": "Figueiró et al. (2017), Panthera species tree, figure 1A",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517113/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Lindblad-Toh et al. (2005), canid phylogeny, figure 10",
+          "url": "https://www.nature.com/articles/nature04338"
         }
       ]
     }
@@ -1659,92 +1191,24 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Steiner and Ryder (2011), phylogeny of odd-toed ungulates",
-          "url": "https://academic.oup.com/zoolinnean/article/163/4/1289/2626600"
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
+          "label": "Price et al. (2005), phylogeny of Cetartiodactyla",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16094808/"
         },
         {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
+          "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
         },
         {
           "label": "McGowen et al. (2020), cetacean phylogeny",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
         },
         {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Steiner and Ryder (2011), phylogeny of odd-toed ungulates",
+          "url": "https://academic.oup.com/zoolinnean/article/163/4/1289/2626600"
         }
       ]
     }
@@ -1833,76 +1297,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
+          "label": "Meredith et al. (2009), diprotodontian relationships",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
         },
         {
           "label": "Yoo et al. (2025), complete ape genomes",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
         }
       ]
     }
@@ -1991,108 +1395,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
+          "label": "Crawford et al. (2012), turtles and archosaurs",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
         },
         {
           "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
         },
         {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
           "label": "Sun et al. (2017), waterfowl phylogeny",
           "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
-          "url": "https://doi.org/10.1093/molbev/msag018"
-        },
-        {
-          "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
-          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
         }
       ]
     }
@@ -2181,28 +1493,12 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
+          "label": "Wang et al. (2026), waterfowl genome phylogeny",
           "url": "https://doi.org/10.1093/molbev/msag018"
         },
         {
           "label": "Sun et al. (2017), waterfowl phylogeny",
           "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
-          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
         }
       ]
     }
@@ -2291,36 +1587,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Grass Phylogeny Working Group III (2025), nuclear phylogeny of grasses",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.20263"
+          "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
+          "url": "https://doi.org/10.1111/nph.20263"
         },
         {
-          "label": "Deanna et al. (2026), phylogeny of the nightshade family",
+          "label": "Deanna et al. (2026), nightshade family phylogeny",
           "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
         },
         {
-          "label": "Ran et al. (2018), seed plant phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/"
-        },
-        {
-          "label": "One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny",
-          "url": "https://www.nature.com/articles/s41586-019-1693-2"
-        },
-        {
-          "label": "S?rkinen et al. (2013), nightshade phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/24283922/"
-        },
-        {
-          "label": "Soreng et al. (2017), phylogenetic classification of grasses",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jse.12262"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2026), flowering plant classification",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jse.70096"
-        },
-        {
-          "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
-          "url": "https://doi.org/10.1111/nph.20263"
+          "label": "Peng et al. (2022), oat genome and cereal relationships",
+          "url": "https://www.nature.com/articles/s41588-022-01127-7"
         }
       ]
     }
@@ -2413,32 +1689,24 @@ export const largerReplacements = new Map([
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/"
         },
         {
-          "label": "Angiosperm Phylogeny Group (2016), flowering plant relationships",
+          "label": "APG IV (2016), flowering plant relationships",
           "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4"
-        },
-        {
-          "label": "S?rkinen et al. (2013), nightshade phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/24283922/"
-        },
-        {
-          "label": "Grass Phylogeny Working Group III (2025), nuclear phylogeny of grasses",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.20263"
-        },
-        {
-          "label": "Soreng et al. (2017), phylogenetic classification of grasses",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jse.12262"
-        },
-        {
-          "label": "Deanna et al. (2026), phylogeny of the nightshade family",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2026), flowering plant classification",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jse.70096"
         },
         {
           "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
           "url": "https://doi.org/10.1111/nph.20263"
+        },
+        {
+          "label": "Tang et al. (2022), potato and tomato relatives",
+          "url": "https://www.nature.com/articles/s41586-022-04822-x"
+        },
+        {
+          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
+          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
+        },
+        {
+          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
+          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
         }
       ]
     }
@@ -2527,108 +1795,20 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
-          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
         },
         {
           "label": "McGowen et al. (2020), cetacean phylogeny",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
+          "label": "Pan et al. (2021), crocodilian mitogenome phylogeny",
+          "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
         },
         {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
-          "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
-        },
-        {
-          "label": "Sun et al. (2017), waterfowl phylogeny",
-          "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
-          "url": "https://doi.org/10.1093/molbev/msag018"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Steiner and Ryder (2011), phylogeny of odd-toed ungulates",
+          "url": "https://academic.oup.com/zoolinnean/article/163/4/1289/2626600"
         }
       ]
     }
@@ -2717,32 +1897,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
+          "label": "Hime et al. (2021), amphibian phylogenomics",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
+        },
+        {
+          "label": "Stewart and Wiens (2025), salamander phylogeny",
           "url": "https://doi.org/10.1016/j.ympev.2024.108272"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
+          "label": "Irisarri et al. (2012), early frog branching order",
+          "url": "https://doi.org/10.1186/1471-2164-13-626"
         }
       ]
     }
@@ -2835,88 +1999,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Palkopoulou et al. (2018), genomes of extinct and living elephants, Figure 1",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856550/"
+          "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
         },
         {
           "label": "Presslee et al. (2019), sloth relationships from ancient collagen",
           "url": "https://www.nature.com/articles/s41559-019-0909-z"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
-          "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-        },
-        {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
+          "label": "Palkopoulou et al. (2018), elephant evolutionary history",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856550/"
         }
       ]
     }
@@ -3005,28 +2097,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
+          "label": "Crawford et al. (2012), turtles and archosaurs",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
         },
         {
-          "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
-          "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
+          "label": "Rio and Mannion (2021), gharial relationships",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
         },
         {
           "label": "Sun et al. (2017), waterfowl phylogeny",
           "url": "https://doi.org/10.1371/journal.pone.0184529"
-        },
-        {
-          "label": "Waterfowl genome phylogeny (2026), including geese and swans",
-          "url": "https://doi.org/10.1093/molbev/msag018"
-        },
-        {
-          "label": "Roos et al. (2007), mitogenomic phylogeny of crocodilians including dwarf caimans",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/17719245/"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
         }
       ]
     }
@@ -3115,36 +2195,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Grass Phylogeny Working Group III (2025), nuclear phylogeny of grasses",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.20263"
+          "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
+          "url": "https://doi.org/10.1111/nph.20263"
         },
         {
-          "label": "Deanna et al. (2026), phylogeny of the nightshade family",
+          "label": "Deanna et al. (2026), nightshade family phylogeny",
           "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
         },
         {
-          "label": "Ran et al. (2018), seed plant phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/"
-        },
-        {
-          "label": "One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny",
-          "url": "https://www.nature.com/articles/s41586-019-1693-2"
-        },
-        {
-          "label": "S?rkinen et al. (2013), nightshade phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/24283922/"
-        },
-        {
-          "label": "Soreng et al. (2017), phylogenetic classification of grasses",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jse.12262"
-        },
-        {
-          "label": "Angiosperm Phylogeny Group (2026), flowering plant classification",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1111/jse.70096"
-        },
-        {
-          "label": "Grass Phylogeny Working Group III (2025), grass phylogeny",
-          "url": "https://doi.org/10.1111/nph.20263"
+          "label": "Peng et al. (2022), oat genome and cereal relationships",
+          "url": "https://www.nature.com/articles/s41588-022-01127-7"
         }
       ]
     }
@@ -3233,88 +2293,16 @@ export const largerReplacements = new Map([
       },
       "sources": [
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-        },
-        {
           "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
         },
         {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
+          "label": "Lindblad-Toh et al. (2005), canid phylogeny, figure 10",
+          "url": "https://www.nature.com/articles/nature04338"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Chromosome-scale genomes (2025), nuclear bear species tree, figure 1",
+          "url": "https://doi.org/10.1093/gbe/evaf188"
         }
       ]
     }
@@ -3407,84 +2395,12 @@ export const largerReplacements = new Map([
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
         },
         {
-          "label": "Johnson et al. (2006), relationships among living cats, figure 1",
+          "label": "Johnson et al. (2006), living cat lineages, figure 1",
           "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
         },
         {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-        },
-        {
-          "label": "Crawford et al. (2012), turtle and archosaur relationships",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
-        },
-        {
-          "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-        },
-        {
-          "label": "How bats took flight, a review",
-          "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
-        },
-        {
-          "label": "Prum et al. (2015), bird phylogeny",
-          "url": "https://prumlab.yale.edu/sites/default/files/prum_et_al_2015.pdf#page=4"
-        },
-        {
-          "label": "Hime et al. (2021), amphibian phylogenomics",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
-        },
-        {
-          "label": "Eizirik et al. (2010), carnivoran phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-        },
-        {
-          "label": "McGowen et al. (2020), cetacean phylogeny",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-        },
-        {
-          "label": "Rio and Mannion (2021), the relationship of the two gharials",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-        },
-        {
-          "label": "Stewart and Wiens (2025), salamander species phylogeny",
-          "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-        },
-        {
-          "label": "Portik et al. (2023), frog species phylogeny",
-          "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-        },
-        {
-          "label": "Peng et al. (2022), oat genome and cereal relationships",
-          "url": "https://www.nature.com/articles/s41588-022-01127-7"
-        },
-        {
-          "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-          "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-        },
-        {
-          "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-          "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-        },
-        {
-          "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-          "url": "https://www.nature.com/articles/s41586-020-03039-0"
-        },
-        {
-          "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-        },
-        {
-          "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-          "url": "https://doi.org/10.1126/science.abn3943"
-        },
-        {
-          "label": "Yoo et al. (2025), complete ape genomes",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
+          "label": "Figueiró et al. (2017), Panthera species tree, figure 1A",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517113/"
         }
       ]
     }
@@ -3597,76 +2513,24 @@ export const largerStandard = [
     },
     "sources": [
       {
+        "label": "Foley et al. (2023), placental mammal species tree, figure 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10233747/"
+      },
+      {
+        "label": "Price et al. (2005), phylogeny of Cetartiodactyla",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16094808/"
+      },
+      {
+        "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
+      },
+      {
         "label": "McGowen et al. (2020), cetacean phylogeny",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
       },
       {
-        "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"
-      },
-      {
-        "label": "Eizirik et al. (2010), nuclear carnivoran phylogeny, figure 2",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
-      },
-      {
-        "label": "Johnson et al. (2006), relationships among living cats, figure 1",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
-      },
-      {
-        "label": "Eizirik et al. (2010), carnivoran phylogeny",
-        "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
-      },
-      {
-        "label": "Rio and Mannion (2021), the relationship of the two gharials",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-      },
-      {
-        "label": "Stewart and Wiens (2025), salamander species phylogeny",
-        "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-      },
-      {
-        "label": "Portik et al. (2023), frog species phylogeny",
-        "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-      },
-      {
-        "label": "Peng et al. (2022), oat genome and cereal relationships",
-        "url": "https://www.nature.com/articles/s41588-022-01127-7"
-      },
-      {
-        "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-        "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-      },
-      {
-        "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-        "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-      },
-      {
-        "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-        "url": "https://www.nature.com/articles/s41586-020-03039-0"
-      },
-      {
-        "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-      },
-      {
-        "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-        "url": "https://doi.org/10.1126/science.abn3943"
-      },
-      {
-        "label": "Yoo et al. (2025), complete ape genomes",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
-      },
-      {
-        "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-        "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-      },
-      {
-        "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-      },
-      {
-        "label": "How bats took flight, a review",
-        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
+        "label": "Steiner and Ryder (2011), phylogeny of odd-toed ungulates",
+        "url": "https://academic.oup.com/zoolinnean/article/163/4/1289/2626600"
       }
     ]
   }
@@ -3782,72 +2646,16 @@ export const largerExpert = [
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7034395/"
       },
       {
-        "label": "Johnson et al. (2006), relationships among living cats, figure 1",
+        "label": "Johnson et al. (2006), living cat lineages, figure 1",
         "url": "https://pubmed.ncbi.nlm.nih.gov/16400146/"
       },
       {
-        "label": "Eizirik et al. (2010), carnivoran phylogeny",
-        "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
+        "label": "Figueiró et al. (2017), Panthera species tree, figure 1A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5517113/"
       },
       {
-        "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
-      },
-      {
-        "label": "McGowen et al. (2020), cetacean phylogeny",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
-      },
-      {
-        "label": "Rio and Mannion (2021), the relationship of the two gharials",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8428266/"
-      },
-      {
-        "label": "Stewart and Wiens (2025), salamander species phylogeny",
-        "url": "https://doi.org/10.1016/j.ympev.2024.108272"
-      },
-      {
-        "label": "Portik et al. (2023), frog species phylogeny",
-        "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-      },
-      {
-        "label": "Peng et al. (2022), oat genome and cereal relationships",
-        "url": "https://www.nature.com/articles/s41588-022-01127-7"
-      },
-      {
-        "label": "Messeder et al. (2024), nuclear phylogeny of Solanum",
-        "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.19849"
-      },
-      {
-        "label": "Zhang et al. (2025), hybrid origin of the potato lineage",
-        "url": "https://doi.org/10.1016/j.cell.2025.06.034"
-      },
-      {
-        "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
-        "url": "https://www.nature.com/articles/s41586-020-03039-0"
-      },
-      {
-        "label": "Meredith et al. (2009), diprotodontian marsupial phylogeny",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/19249373/"
-      },
-      {
-        "label": "Christmas et al. (2023), placental mammal relationships, figure 1",
-        "url": "https://doi.org/10.1126/science.abn3943"
-      },
-      {
-        "label": "Yoo et al. (2025), complete ape genomes",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058530/"
-      },
-      {
-        "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
-        "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
-      },
-      {
-        "label": "Lartillot and Philippe (2008), bilaterian phylogeny",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2615818/"
-      },
-      {
-        "label": "How bats took flight, a review",
-        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/mam.12211"
+        "label": "Lindblad-Toh et al. (2005), canid phylogeny, figure 10",
+        "url": "https://www.nature.com/articles/nature04338"
       }
     ]
   },
@@ -3957,12 +2765,16 @@ export const largerExpert = [
     },
     "sources": [
       {
-        "label": "Portik et al. (2023), frog species phylogeny",
-        "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
-      },
-      {
         "label": "Hime et al. (2021), amphibian phylogenomics",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/"
+      },
+      {
+        "label": "Irisarri et al. (2012), early frog branching order",
+        "url": "https://doi.org/10.1186/1471-2164-13-626"
+      },
+      {
+        "label": "Portik et al. (2023), frog species phylogeny",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
       }
     ]
   }

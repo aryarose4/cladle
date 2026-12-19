@@ -16,6 +16,8 @@ export const queueSources = {
  wildDog: {label:'Chavez et al. (2019), African wild dog and relatives, figure 1',url:'https://www.nature.com/articles/s41598-019-44772-5#Fig1'},
  fox: {label:'Lindblad-Toh et al. (2005), canid phylogeny, figure 10',url:'https://www.nature.com/articles/nature04338'},
  whale: {label:'McGowen et al. (2020), cetacean phylogeny',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/'},
+ cetartiodactyl: {label:'Price et al. (2005), phylogeny of Cetartiodactyla',url:'https://pubmed.ncbi.nlm.nih.gov/16094808/'},
+ bovid: {label:'Bibi (2013), mitochondrial phylogeny of Bovidae',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/'},
  elephant: {label:'Palkopoulou et al. (2018), elephant evolutionary history',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5856550/'},
  reptile: {label:'Crawford et al. (2012), turtles and archosaurs',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/'},
  turtle: {label:'Thomson et al. (2021), global turtle phylogeny',url:'https://doi.org/10.1073/pnas.2012215118'},
@@ -24,9 +26,12 @@ export const queueSources = {
  bird: {label:'Stiller et al. (2024), bird family phylogeny, figure 1',url:'https://www.nature.com/articles/s41586-024-07323-1#Fig1'},
  penguin: {label:'Cole et al. (2022), genome-based penguin phylogeny, figure 1',url:'https://www.nature.com/articles/s41467-022-31508-9'},
  waterfowl: {label:'Wang et al. (2026), waterfowl genome phylogeny',url:'https://doi.org/10.1093/molbev/msag018'},
+ woodDuck: {label:'Sun et al. (2017), waterfowl phylogeny',url:'https://doi.org/10.1371/journal.pone.0184529'},
+ gadwall: {label:'Wei et al. (2019), gadwall mitochondrial genome and relationships',url:'https://doi.org/10.1080/23802359.2019.1667277'},
  shorebird: {label:'Cerny and Natale (2022), shorebird phylogeny',url:'https://doi.org/10.1016/j.ympev.2022.107620'},
  amphibian: {label:'Hime et al. (2021), amphibian phylogenomics',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC7823230/'},
  frog: {label:'Portik et al. (2023), frog species phylogeny',url:'https://www.sciencedirect.com/science/article/pii/S1055790323002075'},
+ earlyFrog: {label:'Irisarri et al. (2012), early frog branching order',url:'https://doi.org/10.1186/1471-2164-13-626'},
  salamander: {label:'Stewart and Wiens (2025), salamander phylogeny',url:'https://doi.org/10.1016/j.ympev.2024.108272'},
  vertebrate: {label:'Meyer et al. (2021), jawed vertebrate phylogeny',url:'https://doi.org/10.1038/s41586-021-03198-8'},
  fish: {label:'Betancur-R et al. (2017), bony fish phylogeny',url:'https://doi.org/10.1186/s12862-017-0958-3'},
@@ -61,7 +66,7 @@ const primates = n('primate','Primates',n('primate','Strepsirrhini',q('aye-aye')
 const rodents = n('rodent','Rodentia','flying-squirrel',n('rodent','Caviidae',q('guinea-pig'),q('capybara')),n('rodent','Murinae',q('brown-rat'),q('house-mouse')));
 const euarchontoglires = n('mammal','Euarchontoglires',n('mammal','Glires',rodents,n('mammal','Lagomorpha',q('european-rabbit'),q('american-pika'))),n('mammal','Euarchonta','ss-colugo',primates));
 const whales = n('whale','Cetacea',n('whale','Delphinidae','orca','dolphin'),n('whale','Balaenopteridae','blue-whale','mammal-humpback'));
-const hooves = n('mammal','Cetartiodactyla',n('mammal','Bovidae','cattle',n('mammal','Caprinae','mammal-sheep','mammal-goat')),n('mammal','Whippomorpha','hippo',whales));
+const hooves = n('cetartiodactyl','Cetartiodactyla',n('bovid','Bovidae','cattle',n('bovid','Caprinae','mammal-sheep','mammal-goat')),n('whale','Whippomorpha','hippo',whales));
 const oddtoes = n('mammal','Perissodactyla',n('mammal','Equus','mammal-horse','mammal-zebra'),n('mammal','Ceratomorpha','wide-tapir','mammal-rhino'));
 const laurasiatheres = n('mammal','Laurasiatheria',n('mammal','Eulipotyphla',q('european-hedgehog'),q('european-mole')),n('mammal','Scrotifera','wide-flying-fox',n('mammal','Fereuungulata',hooves,n('mammal','Zooamata',oddtoes,carnivorans))));
 const elephants = n('elephant','Proboscidea','dt-mammal-mastodon',n('elephant','Elephantidae','mammal-elephant',n('elephant','Elephantini','mammal-asian-elephant',n('elephant','Mammuthus','dt-mammal-columbian','dt-mammal-woolly'))));
@@ -71,7 +76,7 @@ const afrotheres = n('mammal','Afrotheria',q('aardvark'),n('mammal','Paenungulat
 const placentals = n('mammal','Placentalia',afrotheres,n('mammal','Boreoeutheria',euarchontoglires,laurasiatheres));
 const mammals = n('monotreme','Mammalia',n('monotreme','Monotremata','mammal-platypus','mammal-echidna'),n('monotreme','Theria',n('marsupial','Diprotodontia','koala','sugar-glider'),placentals));
 const penguins = n('penguin','Spheniscidae',n('penguin','Aptenodytes','ss-emperor-penguin',q('king-penguin')),n('penguin',null,n('penguin','Pygoscelis',q('gentoo-penguin'),q('adelie-penguin'),q('chinstrap-penguin')),n('penguin',null,n('penguin',null,q('african-penguin'),q('little-penguin')),n('penguin',null,q('yellow-eyed-penguin'),q('macaroni-penguin')))));
-const ducks = n('waterfowl','Anseriformes','xb-whistling-duck',n('waterfowl','Anatidae',n('waterfowl',null,'wide-wood-duck',n('waterfowl',null,'narrow-mallard','xb-gadwall')),n('waterfowl','Anserinae','xb-black-swan',n('waterfowl',null,'xb-canada-goose','xb-greylag'))));
+const ducks = n('waterfowl','Anseriformes','xb-whistling-duck',n('waterfowl','Anatidae',n('woodDuck',null,'wide-wood-duck',n('gadwall',null,'narrow-mallard','xb-gadwall')),n('waterfowl','Anserinae','xb-black-swan',n('waterfowl',null,'xb-canada-goose','xb-greylag'))));
 const shorebirds = n('shorebird','Charadriiformes',n('shorebird','Charadrii','xb-oystercatcher','xb-avocet'),n('shorebird',null,n('shorebird','Scolopaci','xb-jacana','xb-dunlin'),n('shorebird','Lari','xb-herring-gull','xb-puffin')));
 const telluraves = n('bird','Telluraves',n('bird','Accipitridae','narrow-eagle','narrow-hawk'),n('bird','Australaves','narrow-peregrine',n('bird','Psittacopasserae','narrow-budgerigar',n('bird','Passeriformes','finch','narrow-chickadee'))));
 // The Stiller family tree separates the sampled landbirds from Aequornithes
@@ -83,7 +88,7 @@ const ceratopsians = n('horned','Ceratopsia','dt-dino-psittacosaurus',n('horned'
 const crocs = n('croc','Crocodylia',n('croc','Alligatoridae',n('croc','Alligator','alligator','narrow-chinese-alligator'),n('croc','Caimaninae','narrow-caiman','hard-dwarf-caiman')),n('gharial','Longirostres','narrow-crocodile',n('gharial','Gavialidae','narrow-gharial','narrow-tomistoma')));
 const turtles = n('turtle','Testudines',q('matamata'),n('turtle','Cryptodira',q('chinese-softshell'),n('turtle','Durocryptodira',n('turtle','Emydidae','turtle',q('red-eared-slider')),n('turtle','Chelonioidea',q('leatherback'),n('turtle','Cheloniidae',q('green-turtle'),q('loggerhead'))))));
 const reptiles = n('reptile','Sauropsida','anole',n('reptile','Archelosauria',turtles,n('reptile','Archosauria',crocs,n('dinosaur','Dinosauria',ceratopsians,theropods))));
-const amphibians = n('amphibian','Lissamphibia',n('salamander','Caudata',n('salamander','Cryptobranchidae','amp-giant','amp-hellbender'),n('salamander','Salamandroidea',n('salamander','Ambystoma','amp-axolotl','amp-tiger'),n('salamander','Salamandridae','amp-firesalamander','amp-newt'))),n('frog','Anura','amp-firebelly',n('frog',null,'amp-clawed',n('frog','Neobatrachia',n('frog','Ranidae','amp-frog','sn-bullfrog'),n('frog','Hyloidea','amp-toad','amp-treefrog')))));
+const amphibians = n('amphibian','Lissamphibia',n('salamander','Caudata',n('salamander','Cryptobranchidae','amp-giant','amp-hellbender'),n('salamander','Salamandroidea',n('salamander','Ambystoma','amp-axolotl','amp-tiger'),n('salamander','Salamandridae','amp-firesalamander','amp-newt'))),n('earlyFrog','Anura','amp-firebelly',n('earlyFrog',null,'amp-clawed',n('frog','Neobatrachia',n('frog','Ranidae','amp-frog','sn-bullfrog'),n('frog','Hyloidea','amp-toad','amp-treefrog')))));
 const vertebrates = n('vertebrate','Gnathostomata',n('vertebrate','Chondrichthyes','wide-shark','wide-stingray'),n('vertebrate','Osteichthyes',n('fish','Teleostei','wide-salmon','wide-tuna'),n('vertebrate','Tetrapoda',amphibians,n('reptile','Amniota',mammals,reptiles))));
 const animals = n('cnidarian','Eumetazoa',n('cnidarian','Cnidaria','jelly','wide-anemone'),n('animal','Bilateria',n('animal','Protostomia',n('animal','Insecta','monarch','wide-mantis'),n('animal','Cephalopoda','octopus','wide-nautilus')),vertebrates));
 const grasses = n('grass','Poaceae',n('grass','Andropogoneae','corn','narrow-sorghum'),n('grass','BOP clade','rice',n('grass','Pooideae','sn-oat',n('grass','Triticeae','narrow-barley','narrow-wheat'))));
