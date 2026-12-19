@@ -2,7 +2,7 @@ import assert from 'assert';
 import { puzzleCatalog, puzzleModes } from '../puzzle-modes.mjs';
 import { releaseQueue } from '../release-queue.mjs';
 import { hardExpertPuzzles } from '../puzzles-hard-expert.mjs';
-import { leafIds } from '../tree.mjs';
+import { leafIds, topologyKey } from '../tree.mjs';
 
 const all = puzzleCatalog;
 const { standard, expert } = puzzleModes;
@@ -36,6 +36,18 @@ for (const id of ['great-apes', 'land-plant-lineages', 'narrow-cereal-grasses', 
   assert(expertPracticeIds.includes(id) && !expertIds.includes(id), id);
 }
 assert.strictEqual(releaseQueue.find(row => row.date === '2026-12-14').expert, 'dt-dino-ceratopsians');
+
+// These expanded rosters must keep the three bovids together, with sheep and
+// goats sharing a more recent common ancestor than either does with cattle.
+const bovids = ['cattle', ['mammal-sheep', 'mammal-goat']];
+for (const id of ['whales-and-kin', 'exp-horse-hooves', 'larger-hooves-and-whales']) {
+  const puzzle = all.find(round => round.id === id);
+  function containsBovids(tree) {
+    if (typeof tree === 'string') return false;
+    return topologyKey(tree) === topologyKey(bovids) || tree.some(containsBovids);
+  }
+  assert(containsBovids(puzzle.answer), `${id} must keep Bovidae together`);
+}
 
 for (const [name, mode] of Object.entries(puzzleModes)) {
   assert(mode.deck.some(puzzle => puzzle.species.some(entry => entry.extinct)));

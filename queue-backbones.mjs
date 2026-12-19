@@ -44,6 +44,7 @@ export const queueSources = {
  dinosaur: {label:'Madzia et al. (2021), dinosaur and ornithischian clades',url:'https://doi.org/10.7717/peerj.12362'},
  horned: {label:'Loewen et al. (2024), ceratopsian relationships, figure S5',url:'https://dfzljdn9uc3pi.cloudfront.net/2024/17224/1/SuppFigures.pdf#page=5'},
  sloth: {label:'Delsuc et al. (2019), sloth evolutionary history',url:'https://pubmed.ncbi.nlm.nih.gov/31178321/'},
+ slothCollagen: {label:'Presslee et al. (2019), sloth relationships from ancient collagen',url:'https://www.nature.com/articles/s41559-019-0909-z'},
 };
 // Keep disputed three-way relationships unresolved until sampling.
 const n = (source,name,...children) => ({source,name,children});
@@ -88,5 +89,5 @@ const animals = n('cnidarian','Eumetazoa',n('cnidarian','Cnidaria','jelly','wide
 const grasses = n('grass','Poaceae',n('grass','Andropogoneae','corn','narrow-sorghum'),n('grass','BOP clade','rice',n('grass','Pooideae','sn-oat',n('grass','Triticeae','narrow-barley','narrow-wheat'))));
 const nightshades = n('nightshade','Solanaceae','sn-tobacco',n('nightshade',null,'narrow-pepper',n('solanum','Solanum','narrow-eggplant',n('solanum',null,'tomato','potato'))));
 const plants = n('plant','Embryophyta','liverwort',n('plant','Tracheophyta','ss-clubmoss',n('plant','Euphyllophyta','bracken',n('seed','Spermatophyta',n('seed','Gymnospermae','ginkgo','wide-pine'),n('flower','Angiospermae',grasses,n('flower','Pentapetalae','cabbage',nightshades))))));
-const sloths = n('sloth','Pilosa','dt-mammal-giant-anteater',n('sloth','Folivora',n('sloth','Mylodontoidea','dt-mammal-hoffmann-sloth','dt-mammal-mylodon'),n('sloth','Megatherioidea','dt-mammal-brown-throated-sloth',n('sloth',null,'dt-mammal-megatherium','dt-mammal-shasta-sloth'))));
+const sloths = n('sloth','Pilosa','dt-mammal-giant-anteater',n('sloth','Folivora',n('sloth','Mylodontoidea','dt-mammal-hoffmann-sloth','dt-mammal-mylodon'),n('slothCollagen','Megatherioidea','dt-mammal-brown-throated-sloth',n('slothCollagen',null,'dt-mammal-megatherium','dt-mammal-shasta-sloth'))));
 export const queueBackbones = {living:n('eukaryote',null,animals,plants),sloths,slothPrimates:n('mammal','Placentalia',sloths,primates)};

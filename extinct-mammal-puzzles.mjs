@@ -48,15 +48,15 @@ export const extinctMammalPuzzles = [
         ['dt-mammal-brown-throated-sloth', ['dt-mammal-megatherium', 'dt-mammal-shasta-sloth']],
       ],
     ],
-    explanation: 'Anteaters and sloths are the two living branches of Pilosa. Ancient mitochondrial DNA and fossil collagen place two-toed sloths on the same branch as Darwin’s ground sloth. Three-toed sloths fall on the branch that includes the giant and Shasta ground sloths, which share a more recent common ancestor with each other.',
+    explanation: 'Anteaters and sloths are the two living branches of Pilosa. Ancient mitochondrial DNA and fossil collagen place two-toed sloths on the same branch as Darwin’s ground sloth. This puzzle follows the fossil collagen tree of Presslee and colleagues, in which the giant and Shasta ground sloths share a more recent ancestor with each other than with three-toed sloths. A mitochondrial DNA study instead groups the Shasta ground sloth with the three-toed sloth among these three species.',
     source: {
-      label: 'Delsuc et al. (2019), sloth evolutionary history from ancient mitochondrial genomes',
-      url: 'https://pubmed.ncbi.nlm.nih.gov/31178321/',
+      label: 'Presslee et al. (2019), sloth relationships from ancient collagen',
+      url: 'https://www.nature.com/articles/s41559-019-0909-z',
     },
     sources: [
       {
-        label: 'Presslee et al. (2019), sloth relationships from ancient collagen',
-        url: 'https://www.nature.com/articles/s41559-019-0909-z',
+        label: 'Delsuc et al. (2019), sloth evolutionary history from ancient mitochondrial genomes',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/31178321/',
       },
     ],
   },

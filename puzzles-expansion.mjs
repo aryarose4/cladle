@@ -129,8 +129,8 @@ const standard = [
 const expert = [
   ['guano-and-grazers', 'Bats, hoofed mammals, and carnivorans', [placental, carnivore],
     'In the genome-based tree of Christmas and colleagues, the flying fox branches off before the split between the even-toed hoofed mammals and the sampled odd-toed mammals and carnivorans. Hyenas, bears, and foxes share a carnivoran ancestor.',
-    ['Scrotifera', 'wide-flying-fox', ['Ferreungulata', 'mammal-goat',
-      ['Zoomata', 'wide-tapir', ['Carnivora', 'mammal-striped', ['Caniformia', 'mammal-bear', 'mammal-fox']]]]]],
+    ['Scrotifera', 'wide-flying-fox', ['Fereuungulata', 'mammal-goat',
+      ['Zooamata', 'wide-tapir', ['Carnivora', 'mammal-striped', ['Caniformia', 'mammal-bear', 'mammal-fox']]]]]],
   ['frogs-and-newts', 'Frogs, toads, and salamanders', ['amp-frogs', 'amp-salamanders'],
     'The Japanese giant salamander branches off before the axolotl and newt split. On the frog branch, the fire-bellied toad is an earlier split than the common toad and tree frog.',
     ['Lissamphibia', ['Caudata', 'amp-giant', ['Salamandroidea', 'amp-axolotl', 'amp-newt']],

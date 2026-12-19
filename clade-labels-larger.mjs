@@ -517,11 +517,26 @@ export const largerCladeLabels = {
       ]
     },
     {
-      "name": "Bovidae",
+      "name": "Cetruminantia",
       "members": [
         "mammal-sheep",
         "mammal-goat",
         "cattle",
+        "hippo",
+        "orca"
+      ]
+    },
+    {
+      "name": "Bovidae",
+      "members": [
+        "mammal-sheep",
+        "mammal-goat",
+        "cattle"
+      ]
+    },
+    {
+      "name": "Whippomorpha",
+      "members": [
         "hippo",
         "orca"
       ]
@@ -1148,6 +1163,31 @@ export const largerCladeLabels = {
         "mammal-sheep",
         "mammal-goat",
         "cattle",
+        "hippo",
+        "orca",
+        "dolphin",
+        "blue-whale",
+        "mammal-humpback"
+      ]
+    },
+    {
+      "name": "Bovidae",
+      "members": [
+        "mammal-sheep",
+        "mammal-goat",
+        "cattle"
+      ]
+    },
+    {
+      "name": "Caprini",
+      "members": [
+        "mammal-sheep",
+        "mammal-goat"
+      ]
+    },
+    {
+      "name": "Whippomorpha",
+      "members": [
         "hippo",
         "orca",
         "dolphin",

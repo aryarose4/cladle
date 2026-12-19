@@ -374,7 +374,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Liverwort and bracken both reproduce by spores. Bracken shares the vascular plant branch with all six seed plants. Pine and ginkgo are gymnosperms. Pine produces woody cones, and ginkgo produces seeds with a fleshy outer coat. The flowering plants enclose their seeds in fruits. Tomato and pepper are nightshades, and maize and rice are grasses. The expanded roster also includes Sorghum.",
+      "explanation": "Liverwort and bracken both reproduce by spores. Bracken shares the vascular plant branch with all the seed plants. Pine and ginkgo are gymnosperms. Pine produces woody cones, and ginkgo produces seeds with a fleshy outer coat. The flowering plants enclose their seeds in fruits. Tomato and pepper are nightshades. Maize, sorghum, and rice are grasses.",
       "source": {
         "label": "Ran et al. (2018), seed plant phylogeny",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030518/"
@@ -1640,19 +1640,19 @@ export const largerReplacements = new Map([
         ],
         [
           [
-            "mammal-sheep",
-            "mammal-goat"
-          ],
-          [
             "cattle",
             [
-              "hippo",
-              "orca"
+              "mammal-sheep",
+              "mammal-goat"
             ]
+          ],
+          [
+            "hippo",
+            "orca"
           ]
         ]
       ],
-      "explanation": "Horses and zebras belong to the same genus. Rhinoceroses are closer to both than cattle, sheep, or goats are. The expanded roster also includes South American tapir, Pygmy hippopotamus, Orca.",
+      "explanation": "Horses and zebras belong to the same genus, Equus. Tapirs and rhinoceroses form the other sampled branch of odd-toed ungulates. Cattle, sheep, and goats are bovids; hippos and orcas share a more recent ancestor with each other than with those ruminants.",
       "source": {
         "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
@@ -1826,7 +1826,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Koalas and sugar gliders are marsupials. The flying squirrel belongs with the primates on a separate branch, and the echidna is the only egg-laying mammal shown. The expanded roster also includes Platypus, Sumatran orangutan.",
+      "explanation": "Koalas and sugar gliders are marsupials. The flying squirrel belongs with the primates on a separate branch. The echidna and platypus are egg-laying monotremes, while the two orangutans are closely related great apes.",
       "source": {
         "label": "Zhou et al. (2021), platypus and echidna genomes, figure 1A",
         "url": "https://www.nature.com/articles/s41586-020-03039-0"
@@ -3569,22 +3569,22 @@ export const largerStandard = [
       ],
       [
         [
-          "mammal-sheep",
-          "mammal-goat"
-        ],
-        [
           "cattle",
           [
-            "hippo",
+            "mammal-sheep",
+            "mammal-goat"
+          ]
+        ],
+        [
+          "hippo",
+          [
             [
-              [
-                "orca",
-                "dolphin"
-              ],
-              [
-                "blue-whale",
-                "mammal-humpback"
-              ]
+              "orca",
+              "dolphin"
+            ],
+            [
+              "blue-whale",
+              "mammal-humpback"
             ]
           ]
         ]
@@ -3950,7 +3950,7 @@ export const largerExpert = [
         ]
       ]
     ],
-    "explanation": "Six frogs and six salamanders form two distinct branches. The axolotl and tiger salamander share Ambystoma, and the giant salamander and hellbender are cryptobranchids. The fire salamander and newt are salamandrids. Within frogs, the clawed frog branches first, followed by the fire-bellied toad; the common frog and bullfrog are ranids.",
+    "explanation": "Six frogs and six salamanders form two distinct branches. The axolotl and tiger salamander share Ambystoma, and the giant salamander and hellbender are cryptobranchids. The fire salamander and newt are salamandrids. Among the sampled frogs, the fire-bellied toad branches first, followed by the clawed frog; the common frog and bullfrog are ranids.",
     "source": {
       "label": "Stewart and Wiens (2025), salamander species phylogeny",
       "url": "https://doi.org/10.1016/j.ympev.2024.108272"
