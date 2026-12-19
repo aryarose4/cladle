@@ -4,11 +4,28 @@ export const largerCladeLabels = {
       "name": "Cetruminantia",
       "members": [
         "cattle",
+        "mammal-sheep",
+        "mammal-goat",
         "hippo",
         "orca",
         "dolphin",
         "blue-whale",
         "mammal-humpback"
+      ]
+    },
+    {
+      "name": "Bovidae",
+      "members": [
+        "cattle",
+        "mammal-sheep",
+        "mammal-goat"
+      ]
+    },
+    {
+      "name": "Caprini",
+      "members": [
+        "mammal-sheep",
+        "mammal-goat"
       ]
     },
     {

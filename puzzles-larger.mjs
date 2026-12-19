@@ -56,33 +56,41 @@ export const largerReplacements = new Map([
         "mammal-horse",
         [
           [
-            "mammal-sheep",
-            "mammal-goat"
-          ],
-          [
             "cattle",
             [
-              "hippo",
+              "mammal-sheep",
+              "mammal-goat"
+            ]
+          ],
+          [
+            "hippo",
+            [
               [
-                [
-                  "orca",
-                  "dolphin"
-                ],
-                [
-                  "blue-whale",
-                  "mammal-humpback"
-                ]
+                "orca",
+                "dolphin"
+              ],
+              [
+                "blue-whale",
+                "mammal-humpback"
               ]
             ]
           ]
         ]
       ],
-      "explanation": "Orcas and bottlenose dolphins are oceanic dolphins, part of the toothed whale branch. Blue and humpback whales belong to the baleen whale branch. Hippos are the closest living relatives of cetaceans outside the cetacean group. The expanded roster also includes Domestic sheep, Domestic goat, Domestic horse.",
+      "explanation": "Cattle, sheep, and goats form the sampled branch of Bovidae, with sheep and goats sharing a more recent common ancestor. Ruminants and the hippo–cetacean clade share a more recent ancestor with each other than with horses. Hippos are the closest living relatives of cetaceans. Orcas and bottlenose dolphins are oceanic dolphins, while blue and humpback whales are baleen whales.",
       "source": {
         "label": "McGowen et al. (2020), cetacean phylogeny",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164366/"
       },
       "sources": [
+        {
+          "label": "Bibi (2013), mitochondrial phylogeny of Bovidae",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751017/"
+        },
+        {
+          "label": "Price et al. (2005), phylogeny of Cetartiodactyla",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16094808/"
+        },
         {
           "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
           "url": "https://si.biostat.washington.edu/sites/default/files/modules/Christmas%20et%20al%202023%20Evolutionary%20constraint%20and%20innovation%20across%20hundreds%20of%20placental%20mammals.pdf#page=4"
