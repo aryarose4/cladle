@@ -17,7 +17,18 @@ const rosters = new Set();
 for (const puzzle of all) {
   const ids = puzzle.species.map(entry => entry.id).sort();
   const roster = JSON.stringify(ids);
-  assert(ids.length >= 6 && ids.length <= 12);
+  assert(ids.length >= 8 && ids.length <= 12, puzzle.id);
+  assert.equal(new Set(puzzle.species.map(s => s.scientific)).size, ids.length, puzzle.id);
+  if (puzzle.previousAnswer) {
+    // The original attempts must still describe the same relationships.
+    const original = new Set(leafIds(puzzle.previousAnswer));
+    function prune(tree) {
+      if (typeof tree === 'string') return original.has(tree) ? tree : null;
+      const children = tree.map(prune).filter(Boolean);
+      return children.length === 2 ? children : children[0];
+    }
+    assert.equal(topologyKey(prune(puzzle.answer)), topologyKey(puzzle.previousAnswer), puzzle.id);
+  }
   assert.deepStrictEqual(leafIds(puzzle.answer).sort(), ids, puzzle.id);
   assert(!rosters.has(roster), `Repeated roster in ${puzzle.id}`);
   rosters.add(roster);
@@ -55,6 +66,7 @@ for (const [name, mode] of Object.entries(puzzleModes)) {
     mode.deck.map(puzzle => puzzle.id).sort());
   const mean = mode.deck.reduce((sum, puzzle) => sum + puzzle.species.length, 0) / mode.deck.length;
   assert(mean >= 8 && mean <= 10, `${name} mean is ${mean}`);
+  assert.deepEqual([...new Set(mode.deck.map(p => p.species.length))].sort((a,b) => a-b), [8,9,10,11,12]);
 }
 assert(all.filter(puzzle => puzzle.species.length === 12).length >= 3);
 assert.deepStrictEqual(releaseQueue.map(row => row.date), [...new Set(releaseQueue.map(row => row.date))].sort());

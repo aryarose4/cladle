@@ -1,17 +1,12 @@
 import { releaseQueue } from './release-queue.mjs';
 import { scheduledPuzzle, pastPuzzles, pacificDate } from './daily-schedule.mjs';
 import { cladeKey, leafIds, retainedFeedback, scoreTree, submittedFeedback, topologyKey } from './tree.mjs';
-import { puzzleCatalog, puzzleModes } from './puzzle-modes.mjs';
-import { photos } from './photos.mjs';
-import { photoFraming } from './photo-framing.mjs';
 import { createBoard } from './board.mjs';
 import { connect, detach, disconnect } from './tree-edits.mjs';
-import { deepTimePhotos, deepTimeFraming } from './deep-time.mjs';
-import { galleries } from './galleries.mjs';
-import { cladeLabels } from './clade-labels.mjs';
-import { fullPhotos } from './full-photos.mjs';
 import { enablePhotoHover } from './photo-hover.mjs';
 
+// build.mjs embeds only titles, IDs and content versions.
+const puzzleModes = CLADLE_MODES;
 const limit = 6;
 // Scheduled dates are calendar labels, so format the ISO date itself.
 const dateFormat = new Intl.DateTimeFormat('en', {
@@ -126,12 +121,12 @@ function renderPhoto() {
   $('photo-scientific').textContent = species.scientific;
   $('photo-preview').alt = image.caption || `${image.kind} of ${species.common}`;
   $('photo-preview').src = image.src;
-  if (fullPhotos[image.src]) {
+  if (image.full) {
     const detailedImage = new Image();
     detailedImage.addEventListener('load', () => {
       if (request === photoRequest && photoDialog.open) $('photo-preview').src = detailedImage.src;
     });
-    detailedImage.src = fullPhotos[image.src];
+    detailedImage.src = image.full;
   }
   $('photo-detail').textContent = [`${photoIndex + 1} of ${slides.length}`, image.kind, image.caption]
     .filter(Boolean).join(' · ');
@@ -311,6 +306,8 @@ function render(resetView = false, animateLayout = false, movingTree = null) {
   $('result').hidden = !finished;
   $('history').hidden = guesses.length === 0;
   if (finished) {
+    $('result-title').textContent = puzzle.title;
+    $('explanation').textContent = puzzle.explanation;
     const sources = [puzzle.source, ...(puzzle.sources || [])];
     $('sources').replaceChildren(...sources.map(source => {
       const item = node('li');
@@ -318,18 +315,39 @@ function render(resetView = false, animateLayout = false, movingTree = null) {
       return item;
     }));
   }
-  renderHistory();
+  renderAttempts($('guesses'), guesses, puzzle.answer);
 }
 
-function renderHistory() {
-  $('guesses').replaceChildren();
-  guesses.forEach((guess, index) => {
-    const score = scoreTree(guess, puzzle.answer);
+function renderAttempts(list, attempts, answer) {
+  list.replaceChildren();
+  attempts.forEach((guess, index) => {
+    const score = scoreTree(guess, answer);
     const details = node('details');
     details.append(node('summary', '', `Attempt ${index + 1} · ${describeScore(score)}`),
       diagram(guess, submittedFeedback(guess, score)));
-    $('guesses').append(details);
+    list.append(details);
   });
+}
+
+// Expanded archive puzzles keep the original score and guesses available
+// without interpreting an old tree as a submission for the larger roster.
+function showOriginalAttempts(originalKey) {
+  const section = $('original-round');
+  section.hidden = true;
+  section.open = false;
+  if (practice || !puzzle.previousAnswer) return;
+  try {
+    const saved = JSON.parse(localStorage.getItem(originalKey));
+    if (!saved?.guesses?.length) return;
+    const size = leafIds(puzzle.previousAnswer).length;
+    const solved = won(scoreTree(saved.guesses.at(-1), puzzle.previousAnswer));
+    const result = solved ? 'Solved' : 'Attempts';
+    $('original-summary').textContent = `Original ${size}-species puzzle · ${result} ${saved.guesses.length}/${limit}`;
+    renderAttempts($('original-guesses'), saved.guesses, puzzle.previousAnswer);
+    section.hidden = false;
+  } catch {
+    // An inaccessible or invalid earlier save must not prevent play.
+  }
 }
 
 function edit(next, focus = next[0], nextPositions = positions, movingTree = null) {
@@ -442,7 +460,16 @@ $('share').addEventListener('click', async () => {
   }
 });
 $('help-button').addEventListener('click', () => $('help').showModal());
-function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
+let pending;
+let selectedRound;
+async function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
+  pending?.abort();
+  const request = pending = new AbortController();
+  selectedRound = nextPuzzle;
+  practice = isPractice;
+  workspace.hidden = true;
+  $('credits').hidden = true;
+  $('retry').hidden = true;
   hidePhotoHover();
   hideConnectionHint();
   clearSolvedToast();
@@ -456,30 +483,41 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
   } catch {
     // Game selection still works without session storage.
   }
-  workspace.hidden = !nextPuzzle;
   $('daily-puzzle').hidden = selectedDate === today && !isPractice;
   if (!nextPuzzle) {
     puzzle = null;
     practice = false;
-    $('credits').hidden = true;
     $('date').textContent = selectedDate === today
       ? 'No puzzle scheduled today. Try Past Puzzles.'
       : `No ${puzzleModes[mode].label} puzzle for ${displayDate(selectedDate)}.`;
     return;
   }
-  puzzle = nextPuzzle;
-  practice = isPractice;
-  key = `cladle:v1:${Date.parse(selectedDate) / 86400000}:${puzzle.id}`;
-  roster = puzzle.species.map(entry => {
-    const source = deepTimePhotos[entry.id] || photos[entry.id];
-    const photo = source && { kind: 'Photo', ...source };
-    const images = [photo, ...(galleries[entry.id] || [])].filter(Boolean);
-    return { ...entry, photo, images, framing: deepTimeFraming[entry.id] || photoFraming[entry.id] };
-  });
+  $('date').textContent = 'Loading puzzle…';
+  try {
+    const { id, version } = nextPuzzle;
+    const response = await fetch(`./play/${id}.json?v=${version}`, { signal: request.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (request.signal.aborted) return;
+    if (data.id !== id) throw new Error('Unexpected puzzle ID');
+    puzzle = data;
+  } catch (error) {
+    if (request.signal.aborted) return;
+    console.error('Could not load puzzle', error);
+    $('date').textContent = 'Could not load puzzle.';
+    $('retry').hidden = false;
+    $('retry').onclick = () => openPuzzle(nextPuzzle, isPractice, resetSaved);
+    return;
+  }
+  workspace.hidden = false;
+  const originalKey = `cladle:v1:${Date.parse(selectedDate) / 86400000}:${puzzle.id}`;
+  key = puzzle.previousAnswer ? originalKey + ':expanded' : originalKey;
+  roster = puzzle.species.map(entry => ({ ...entry, photo: entry.images[0] }));
   species = new Map(roster.map(entry => [entry.id, entry]));
   names = new Map(roster.map(entry => [entry.id, entry.common]));
+  showOriginalAttempts(originalKey);
   clearProgress();
-  solutionLabels = new Map((cladeLabels[puzzle.id] || [])
+  solutionLabels = new Map(puzzle.labels
     .map(({ members, name }) => [JSON.stringify(members.slice().sort()), name]));
   if (resetSaved) {
     save();
@@ -524,8 +562,8 @@ function openPuzzle(nextPuzzle, isPractice, resetSaved = false) {
 $('new-puzzle').addEventListener('click', () => {
   if (!devMode) return;
   const rounds = puzzleModes[mode].practice;
-  const nextIndex = practice ? (rounds.indexOf(puzzle) + 1) % rounds.length : 0;
-  const index = rounds[nextIndex] === puzzle ? (nextIndex + 1) % rounds.length : nextIndex;
+  const nextIndex = practice ? (rounds.indexOf(selectedRound) + 1) % rounds.length : 0;
+  const index = rounds[nextIndex] === selectedRound ? (nextIndex + 1) % rounds.length : nextIndex;
   openPuzzle(rounds[index], true);
 });
 $('daily-puzzle').addEventListener('click', () => {
@@ -594,7 +632,7 @@ modePicker.addEventListener('change', () => {
 });
 function openScheduled(date, resetSaved = false) {
   selectedDate = date;
-  openPuzzle(scheduledPuzzle(releaseQueue, puzzleCatalog, mode, date, today), false, resetSaved);
+  openPuzzle(scheduledPuzzle(releaseQueue, puzzleModes[mode].practice, mode, date, today), false, resetSaved);
 }
 const previousPractice = devMode && previousView.practiceId
   && puzzleModes[mode].practice.find(round => round.id === previousView.practiceId);

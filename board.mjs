@@ -210,7 +210,7 @@ export function createBoard({ viewport, surface, lines, items }, callbacks) {
     card.append(handle);
     if (entry.photo) {
       const image = element('img', 'species-photo');
-      image.src = entry.photo.src;
+      image.src = entry.photo.thumbnail || entry.photo.src;
       image.alt = '';
       image.draggable = false;
       if (entry.framing) {

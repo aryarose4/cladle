@@ -175,7 +175,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Maize, rice, and barley are grasses. Rice and barley share a more recent common ancestor with each other than with maize. Cabbage, tomato, and potato are eudicots. Tomato and potato both belong to the genus Solanum. The expanded roster also includes Sorghum, Bread wheat, Common oat.",
+      "explanation": "The grain crops form one grass branch. Wheat pairs with barley, while maize pairs with sorghum. The tomato and potato share the genus Solanum, making them closer to each other than either is to cabbage.",
       "source": {
         "label": "Angiosperm Phylogeny Group (2016), flowering plant relationships",
         "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4"
@@ -384,7 +384,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The ostrich is the only paleognath here. Among the remaining birds, the duck and the two landfowl form one branch, Galloanseres. Within that branch, the turkey and junglefowl are both galliforms. The falcon and finch represent Neoaves. The expanded roster also includes Wood duck, Black-capped chickadee, Budgerigar.",
+      "explanation": "The ostrich branches off first. The two ducks join the turkey and junglefowl on one side of the remaining tree. On the other, the budgerigar is closer to the two songbirds than to the falcon.",
       "source": {
         "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
         "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
@@ -474,7 +474,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The mallard is the waterfowl outgroup. The hawk and eagle belong to the same family, Accipitridae. The falcon shares a more recent common ancestor with parrots and songbirds than it does with hawks. Among the three, parrots and songbirds are sister branches. The expanded roster also includes Wood duck, Zebra finch, Black swan.",
+      "explanation": "The falcon shares a more recent ancestor with parrots and songbirds than with the hawk and eagle. The two ducks and black swan together form the waterfowl branch outside that group.",
       "source": {
         "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
         "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
@@ -568,7 +568,7 @@ export const largerReplacements = new Map([
           "narrow-ostrich"
         ]
       ],
-      "explanation": "The ostrich represents the bird branch outside Crocodylia. The alligator and caiman belong to Alligatoridae. The gharial and false gharial form a pair that shares a more recent common ancestor with the saltwater crocodile than with the alligator and caiman. The expanded roster also includes Cuvier’s dwarf caiman, American alligator, Painted turtle.",
+      "explanation": "The ostrich is closer to every crocodilian here than the turtle is. The alligators and caimans form one branch. On the other, the two gharials pair up before joining the saltwater crocodile.",
       "source": {
         "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
         "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
@@ -662,7 +662,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Cabbage belongs to the mustard family. The other crops are all nightshades. Tobacco represents Nicotianoideae, a separate branch from the peppers and Solanum crops in Solanoideae. Pepper is in the genus Capsicum. Eggplant shares the genus Solanum with potato and tomato, and those last two share a more recent common ancestor among the species shown. Potato also carries ancestry from a wild Solanum lineage outside this roster. The expanded roster also includes Common bracken, Scots pine, Ginkgo.",
+      "explanation": "Bracken branches off before the seed plants. Pine and ginkgo form the gymnosperm pair. Among the flowering plants, cabbage splits from the nightshades first. Tomato and potato are closest in this sampled tree, though potato also carries ancestry from another wild Solanum lineage.",
       "source": {
         "label": "Deanna et al. (2026), phylogeny of the nightshade family",
         "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/tax.70129"
@@ -772,7 +772,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Zebras and rhinos are odd-toed ungulates. Whales descend from even-toed ungulates. The humpback shares a more recent ancestor with the hippo than either shares with sheep or goats, which are both bovids. The expanded roster also includes Domestic horse, South American tapir, Blue whale.",
+      "explanation": "Horse and zebra pair up beside tapir and rhino among odd-toed mammals. The two whales belong to the even-toed branch. Their closest relative here is the hippo, with sheep and goat farther out.",
       "source": {
         "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
@@ -878,7 +878,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The fox and wolf are both canids. They share the dog-like carnivoran branch, Caniformia, with the bear. Hyenas share the other major branch, Feliformia, with the cheetah. The striped and spotted hyenas are members of the same family. The expanded roster also includes Puma, Giant panda, Canada lynx.",
+      "explanation": "The cheetah is closer to the puma than to the lynx. The hyenas join these cats on the feliform branch. The other side contains two bear relatives, the giant panda and brown bear, alongside the fox and wolf.",
       "source": {
         "label": "Eizirik et al. (2010), carnivoran phylogeny",
         "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
@@ -980,7 +980,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Red junglefowl and turkeys are closer to ducks than to any of the hoofed mammals. On the mammal branch, cattle and goats share a more recent ancestor than either does with horses. The expanded roster also includes Wood duck, Plains zebra, Domestic sheep.",
+      "explanation": "Junglefowl and turkey pair up opposite the two ducks. Among the mammals, sheep and goat are closer to each other than to cattle. All three bovids share a branch opposite horse and zebra.",
       "source": {
         "label": "Christmas et al. (2023), placental mammal phylogeny, figure 1B",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10250106/"
@@ -1086,7 +1086,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "A hyena shares a more recent ancestor with a lion or tiger than with a wolf. The harbor seal joins the wolf and fox on the other major branch of Carnivora. The expanded roster also includes Striped hyena, Leopard, Red panda.",
+      "explanation": "Hyenas are closer to the cats here than to the wolf or fox. The red panda and harbor seal form the other pair on the dog side of the tree.",
       "source": {
         "label": "Eizirik et al. (2010), carnivoran phylogeny",
         "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
@@ -1388,7 +1388,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The bald eagle and red-tailed hawk share a family. The wolf and bear sit on one branch of Carnivora, while the lynx belongs on the cat branch. The expanded roster also includes Mallard, Zebra finch.",
+      "explanation": "The hawk and eagle form one pair, and the chickadee and finch form another. Both pairs are more closely related to one another than to the ducks. Among the mammals, the bear joins the wolf before the lynx.",
       "source": {
         "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
         "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
@@ -1486,7 +1486,7 @@ export const largerReplacements = new Map([
           "narrow-eagle"
         ]
       ],
-      "explanation": "The swan and goose share a more recent ancestor with each other than either does with the mallard. Turkeys and red junglefowl together form the other major branch of the group that includes ducks and landfowl. The expanded roster also includes Wood duck, Greylag goose, Bald eagle.",
+      "explanation": "The two geese are closer to the black swan than to the ducks. The turkey and red junglefowl are the nearest relatives of the waterfowl here. The eagle branches off before those groups split.",
       "source": {
         "label": "Stiller et al. (2024), bird family phylogeny, figure 1",
         "url": "https://www.nature.com/articles/s41586-024-07323-1#Fig1"
@@ -1580,7 +1580,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Rice, oats, wheat, and maize are grasses. Tomato and bell pepper sit together on the other branch, with cabbage as their more distant relative. The expanded roster also includes Sorghum, Barley.",
+      "explanation": "Maize pairs with sorghum and wheat with barley. Oats are closer to wheat and barley than rice is. Outside the grasses, bell pepper and tomato share a more recent ancestor with each other than with cabbage.",
       "source": {
         "label": "Angiosperm Phylogeny Group (2016), flowering plant relationships",
         "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4"
@@ -1678,7 +1678,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The fern lineage branches off before the seed plants. Pine and ginkgo are gymnosperms, while maize, tomato, and cabbage are flowering plants. The expanded roster also includes Sorghum, Potato, Common liverwort.",
+      "explanation": "The liverwort branches off first, followed by the fern. Pine and ginkgo form the gymnosperm branch. Among flowering plants, tomato and potato share a closer ancestor with cabbage than with the two grasses.",
       "source": {
         "label": "One Thousand Plant Transcriptomes Initiative (2019), green plant phylogeny",
         "url": "https://www.nature.com/articles/s41586-019-1693-2"
@@ -1788,7 +1788,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Crocodiles and alligators are closer to each other than to a turtle. Among the mammals, the hippo shares a more recent ancestor with the dolphin than with the rhinoceros. The expanded roster also includes Chinese alligator, South American tapir, Orca.",
+      "explanation": "The two alligators pair up before joining the crocodile. On the mammal side, the hippo is closer to the dolphin and orca than to the rhino. The rhino pairs with the tapir.",
       "source": {
         "label": "Crawford et al. (2012), turtle phylogeny",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3440978/"
@@ -1890,7 +1890,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The Japanese giant salamander branches off before the axolotl and newt split. On the frog branch, the fire-bellied toad is an earlier split than the common toad and tree frog. The expanded roster also includes Hellbender, Eastern tiger salamander, Fire salamander.",
+      "explanation": "The giant salamander pairs with the hellbender. The axolotl and tiger salamander share a more recent ancestor with each other than with the newt. Among the frogs, the common toad is closer to the tree frog than to the fire-bellied toad.",
       "source": {
         "label": "Portik et al. (2023), frog species phylogeny",
         "url": "https://www.sciencedirect.com/science/article/pii/S1055790323002075"
@@ -1992,7 +1992,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The giant ground sloth shares a more recent ancestor with the brown-throated sloth than with Hoffmann’s two-toed sloth. On the other branch, the woolly mammoth and Asian elephant share a more recent ancestor with each other than either does with the manatee. The expanded roster also includes Darwin’s ground sloth, American mastodon.",
+      "explanation": "Each living sloth pairs with a different extinct ground sloth. On the other side of the tree, the mammoth is closer to the Asian elephant than to the mastodon. The manatee branches off before all three.",
       "source": {
         "label": "Delsuc et al. (2019), sloth evolutionary history from ancient mitochondrial genomes",
         "url": "https://pubmed.ncbi.nlm.nih.gov/31178321/"
@@ -2090,7 +2090,7 @@ export const largerReplacements = new Map([
           "wide-wood-duck"
         ]
       ],
-      "explanation": "The gharial and false gharial share a more recent ancestor than either does with the saltwater crocodile. The American alligator and spectacled caiman group together. The expanded roster also includes Cuvier’s dwarf caiman, Chinese alligator, Wood duck.",
+      "explanation": "The two gharials are closer to each other than to the saltwater crocodile. The two caimans and two alligators form the other crocodilian branch. The ducks sit just outside the crocodilians.",
       "source": {
         "label": "Pan et al. (2021), mitogenome phylogeny of living crocodilians",
         "url": "https://academic.oup.com/zoolinnean/article-abstract/191/4/1075/5868621"
@@ -2188,7 +2188,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "Maize and sorghum share a more recent ancestor with each other than either does with rice or barley. Tobacco and bell pepper are both nightshades, and together they share a more recent ancestor than either does with cabbage. The expanded roster also includes Bread wheat, Common oat.",
+      "explanation": "Maize and sorghum share a more recent ancestor with each other than with rice. Wheat pairs with barley, with oats next closest. Tobacco and bell pepper form a nightshade pair opposite cabbage.",
       "source": {
         "label": "Angiosperm Phylogeny Group (2016), flowering plant relationships",
         "url": "https://repository.naturalis.nl/pub/801236/APG-IV-A.pdf#page=4"
@@ -2286,7 +2286,7 @@ export const largerReplacements = new Map([
           ]
         ]
       ],
-      "explanation": "The giant panda is a bear. The red panda instead joins the raccoon and otter on the mustelidan branch; the raccoon and otter share the more recent sampled ancestor. Seals join that branch before the bears do. The expanded roster also includes Red fox, Gray wolf, Striped hyena.",
+      "explanation": "The giant panda pairs with the brown bear. The red panda is closer to the raccoon and otter. The seal joins their branch before the bears do. The striped hyena is outside the entire dog-like group.",
       "source": {
         "label": "Eizirik et al. (2010), carnivoran phylogeny",
         "url": "https://doi.org/10.1016/j.ympev.2010.01.033"
@@ -2384,7 +2384,7 @@ export const largerReplacements = new Map([
         ],
         "mammal-fox"
       ],
-      "explanation": "The hyenas are the closest sampled relatives of the cats. Within Panthera, the tiger branches before the lion and leopard pair. Among the smaller-cat lineages, the puma and cheetah are closer to each other than to the lynx. The expanded roster also includes Red fox.",
+      "explanation": "The red fox branches off before the hyenas and cats split. The lion pairs with the leopard, with the tiger next closest. On the other cat branch, the puma and cheetah are closer to each other than to the lynx.",
       "source": {
         "label": "Armstrong et al. (2020), lion genome and felid phylogeny",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6950864/"

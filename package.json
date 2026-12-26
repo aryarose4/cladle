@@ -1,0 +1,11 @@
+{
+  "name": "cladle",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test && node build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

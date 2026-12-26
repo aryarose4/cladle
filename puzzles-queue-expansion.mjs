@@ -59,15 +59,12 @@ function inspect(tree, labels, evidence) {
   return [inspect(tree.left,labels,evidence),inspect(tree.right,labels,evidence)];
 }
 
-/** Pass the canonical catalog BEFORE adding these rounds. No circular imports.
- * Returns 49 Standard and 60 Expert rounds, plus separate label/evidence maps.
- * Source evidence maps each exact sampled binary split to its primary study.
- */
-export function createQueueExpansion(baseCatalog) {
+// Both expanded archive rounds and new rounds use the same trees and evidence.
+export function createRoundSampler(baseCatalog) {
   const species = new Map(baseCatalog.flatMap(p => p.species.map(s => [s.id,s])));
   queueSpecies.forEach(s => species.set(s.id,s));
   const cladeLabels = {}, splitEvidence = {}, themes = {};
-  function make(row) {
+  function make(row, originalId) {
     const [slug,title,theme,roster,note] = row.split('|');
     if (!note) throw new Error('Incomplete row: '+slug);
     const ids = roster.split(/\s+/).map(resolve), wanted = new Set(ids);
@@ -75,16 +72,21 @@ export function createQueueExpansion(baseCatalog) {
     if (ids.some(id => !species.has(id))) throw new Error('Unknown species in '+slug+': '+ids.filter(id=>!species.has(id)));
     const tree = Object.values(queueBackbones).map(t=>sample(t,wanted)).find(t=>t && leaves(t).length===ids.length);
     if (!tree) throw new Error('No supported backbone for '+slug);
-    const id = 'queue-'+slug, labels = [], evidence = [];
+    const id = originalId ?? 'queue-'+slug, labels = [], evidence = [];
     const answer = inspect(tree,labels,evidence);
     const sources = [...new Map(evidence.map(e=>[e.source.url,e.source])).values()];
     cladeLabels[id] = labels; splitEvidence[id] = evidence; themes[id] = theme;
     return {id,title,theme,species:ids.slice().sort((a,b)=>hash(slug+'/'+a)-hash(slug+'/'+b)).map(id=>species.get(id)),answer,
       explanation:note, source:sources[0], sources:sources.slice(1)};
   }
+  return {make, cladeLabels, splitEvidence, themes};
+}
+
+export function createQueueExpansion(baseCatalog) {
+  const {make, cladeLabels, splitEvidence, themes} = createRoundSampler(baseCatalog);
   return {
-    standardQueueExpansion: standardQueueRows.map(make),
-    expertQueueExpansion: expertQueueRows.map(make),
+    standardQueueExpansion: standardQueueRows.map(row => make(row)),
+    expertQueueExpansion: expertQueueRows.map(row => make(row)),
     queueCladeLabels:cladeLabels, queueSplitEvidence:splitEvidence, queueThemes:themes,
   };
 }

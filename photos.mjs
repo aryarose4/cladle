@@ -10,8 +10,12 @@ import { expertBirdPhotos } from './photos-expert-birds.mjs';
 import { hardExpertPhotos } from './photos-hard-expert.mjs';
 import { expansionPhotos } from './photos-queue-expansion.mjs';
 import { expansionPhotosB } from './photos-queue-expansion-b.mjs';
+import { photos as vertebratePhotos } from './diversity-vertebrates-media.mjs';
+import { photos as otherPhotos } from './diversity-other-media.mjs';
 
 export const photos = {
+  ...vertebratePhotos,
+  ...otherPhotos,
   ...mammalPhotos,
   ...amphibianPhotos,
   ...narrowPhotos,

@@ -7,7 +7,9 @@ import { expansionCladeLabels } from './clade-labels-expansion.mjs';
 import { hardExpertCladeLabels } from './clade-labels-hard-expert.mjs';
 import { largerCladeLabels } from './clade-labels-larger.mjs';
 import { highThresholdCladeLabels } from './clade-labels-high-threshold.mjs';
-import { queueCladeLabels } from './puzzle-modes.mjs';
+import { queueCladeLabels, enlargedLabels } from './puzzle-modes.mjs';
+import { labels as vertebrateLabels } from './diversity-vertebrates.mjs';
+import { labels as otherLabels } from './diversity-other.mjs';
 
 export const cladeLabels = {
   ...starterCladeLabels,
@@ -20,4 +22,7 @@ export const cladeLabels = {
   ...largerCladeLabels,
   ...highThresholdCladeLabels,
   ...queueCladeLabels,
+  ...enlargedLabels,
+  ...vertebrateLabels,
+  ...otherLabels,
 };

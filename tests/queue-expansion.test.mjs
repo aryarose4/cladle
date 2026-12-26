@@ -17,7 +17,7 @@ const rosters = new Map(previous.map(p => [p.species.map(s => s.id).sort().join(
 for (const puzzle of additions) {
   const roster = puzzle.species.map(s => s.id).sort();
   const signature = roster.join(',');
-  assert(roster.length >= 6 && roster.length <= 12, puzzle.id);
+  assert(roster.length >= 8 && roster.length <= 12, puzzle.id);
   assert.strictEqual(new Set(roster).size, roster.length, puzzle.id);
   assert.strictEqual(new Set(puzzle.species.map(s => s.common)).size, roster.length, puzzle.id);
   assert.strictEqual(new Set(puzzle.species.map(s => s.scientific)).size, roster.length, puzzle.id);

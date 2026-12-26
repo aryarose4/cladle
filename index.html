@@ -7,7 +7,7 @@
   <title>Cladle · Daily phylogeny puzzle</title>
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./play/app.js"></script>
 </head>
 <body>
   <main class="page">
@@ -27,13 +27,14 @@
           <option value="standard">Standard</option>
           <option value="expert">Expert</option>
         </select>
-        <span id="date"></span>
+        <span id="date" role="status">Loading puzzle…</span>
+        <button id="retry" type="button" hidden>Retry</button>
         <select id="practice-picker" aria-label="Practice puzzle" hidden>
           <option value="">Choose a practice puzzle</option>
         </select>
       </p>
     </section>
-      <section class="panel workspace" aria-labelledby="tree-title">
+      <section class="panel workspace" aria-labelledby="tree-title" hidden>
         <div class="tree-heading">
           <h2 id="tree-title">Build the family tree</h2>
           <div class="tree-heading-actions">
@@ -68,7 +69,9 @@
         <button type="button" id="submit" class="submit">Check Answer</button>
         <p id="status" role="status"></p>
         <section id="result" hidden aria-labelledby="result-title">
-          <h3 id="result-title">Sources</h3>
+          <h3 id="result-title"></h3>
+          <p id="explanation"></p>
+          <h4>Sources</h4>
           <ul id="sources"></ul>
           <button type="button" id="share" class="quiet">Copy Result</button>
         </section>
@@ -76,6 +79,10 @@
           <h3 id="history-title">Previous attempts</h3>
           <div id="guesses"></div>
         </section>
+        <details id="original-round" hidden>
+          <summary id="original-summary"></summary>
+          <div id="original-guesses"></div>
+        </details>
       </section>
     <section id="credits" hidden aria-labelledby="credits-title">
       <h3 id="credits-title">Image credits</h3>

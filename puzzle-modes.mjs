@@ -5,6 +5,9 @@ import { hardExpertPuzzles } from './puzzles-hard-expert.mjs';
 import { largerReplacements, largerStandard, largerExpert } from './puzzles-larger.mjs';
 import { highThresholdPuzzles } from './puzzles-high-threshold.mjs';
 import { createQueueExpansion } from './puzzles-queue-expansion.mjs';
+import { enlarge } from './enlarged-rounds.mjs';
+import * as vertebrates from './diversity-vertebrates.mjs';
+import * as other from './diversity-other.mjs';
 
 // Standard rounds use familiar common names and span more than one family.
 // New rounds default to Expert until their roster has been reviewed.
@@ -46,9 +49,18 @@ const expert = catalog.filter(round => !standardRoster.has(round.id));
 const updated = rounds => rounds.map(round => largerReplacements.get(round.id) || round);
 const baseStandard = [...largerStandard, ...updated(standardExpansion), ...standard];
 const baseExpert = [...highThresholdPuzzles, ...largerExpert, ...updated(hardExpertPuzzles), ...updated(expertExpansion), ...expert];
-const queueExpansion = createQueueExpansion([...baseStandard, ...baseExpert]);
-const standardDeck = [...baseStandard, ...queueExpansion.standardQueueExpansion];
-const expertPractice = [...baseExpert, ...queueExpansion.expertQueueExpansion];
+const baseCatalog = [...baseStandard, ...baseExpert];
+const queueExpansion = createQueueExpansion(baseCatalog);
+const { replacements, labels } = enlarge(baseCatalog);
+export const enlargedLabels = labels;
+function expanded(round) {
+  const next = replacements.get(round.id);
+  return next ? { ...next, previousAnswer: round.answer } : round;
+}
+const standardDeck = [...baseStandard.map(expanded), ...queueExpansion.standardQueueExpansion,
+  ...vertebrates.standard, ...other.standard];
+const expertPractice = [...baseExpert.map(expanded), ...queueExpansion.expertQueueExpansion,
+  ...vertebrates.expert, ...other.expert];
 const expertDeck = expertPractice.filter(round => !practiceOnly.has(round.id));
 
 export const { queueCladeLabels, queueSplitEvidence } = queueExpansion;
