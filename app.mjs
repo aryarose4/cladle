@@ -99,6 +99,40 @@ const board = createBoard({
 $('zoom-in').addEventListener('click', () => board.zoomBy(1));
 $('zoom-out').addEventListener('click', () => board.zoomBy(-1));
 
+const viewport = $('tree-viewport');
+const fullscreen = $('fullscreen');
+function setExpanded(active) {
+  hidePhotoHover();
+  viewport.classList.toggle('expanded', active);
+  fullscreen.title = active ? 'Exit fullscreen' : 'Enter fullscreen';
+  fullscreen.setAttribute('aria-label', fullscreen.title);
+  // Native fullscreen only displays descendants of the fullscreen element.
+  (active ? viewport : document.body).append($('hover-preview'));
+}
+document.addEventListener('fullscreenchange', () => {
+  setExpanded(document.fullscreenElement === viewport);
+});
+fullscreen.addEventListener('click', async () => {
+  if (document.fullscreenElement === viewport) {
+    await document.exitFullscreen();
+  } else if (viewport.classList.contains('expanded')) {
+    setExpanded(false);
+  } else {
+    try {
+      await viewport.requestFullscreen();
+    } catch {
+      // Fill the available window when the browser or iframe disallows fullscreen.
+      setExpanded(true);
+    }
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.fullscreenElement &&
+      viewport.classList.contains('expanded') && !document.querySelector('dialog[open]')) {
+    setExpanded(false);
+  }
+});
+
 const photoDialog = $('photo-dialog');
 let pressedBackdrop = false;
 let slides = [];
